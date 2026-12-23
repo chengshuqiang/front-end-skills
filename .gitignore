@@ -6,3 +6,12 @@ dist/
 packages/registry/index.json
 packages/registry/rules/
 packages/cli/assets/
+
+# front-end-skills：安装产物（软链接与规则文件），不入库
+.claude/rules/
+.claude/skills/
+.cursor/rules/
+.trae/rules/
+.trae/skills/
+.workbuddy/rules/
+.workbuddy/skills/
