@@ -2,6 +2,7 @@
 name: vueuse
 title: VueUse
 package: "@vueuse/core"
+version: 15.x
 description: VueUse 开发规范与 composable 用法：State/Elements/Browser/Sensors/Animation/Watch/Reactivity/Component/Array/Time/Utilities/Network 各分类常用组合式函数（useStorage、useElementSize、useIntersectionObserver、useEventListener、useDebounceFn、useFetch、useVirtualList、useScroll 等）的选型、返回值处理与清理规范，以及 SSR、effectScope、性能陷阱。当项目依赖 @vueuse/core、需要防抖节流/本地存储/设备能力/观察器/虚拟列表/事件监听，或不确定该用哪个 composable 时使用。
 tags: [vue3, utils, composables, hooks]
 docs: https://vueuse.org/functions.html

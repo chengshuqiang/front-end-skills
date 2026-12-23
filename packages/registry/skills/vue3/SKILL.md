@@ -2,6 +2,7 @@
 name: vue3
 title: Vue 3
 package: vue
+version: 3.x
 description: Vue 3 开发规范与 API 用法：响应式 API（ref/shallowRef/reactive/computed/watch/toRefs...）、组合式 API（provide/inject/useTemplateRef/useModel/useId）、SFC 宏（defineProps/defineEmits/defineModel/defineExpose）、生命周期钩子、内置组件（Transition/KeepAlive/Teleport/Suspense）、内置指令（v-for/v-model/v-memo）与全局 API（createApp/h/mergeProps/app.config）。当项目使用 Vue 3、编写 .vue 组件，或需要确认某个响应式/组合式 API 的正确用法与禁止写法时使用。
 tags: [vue3, frontend, composition-api, reactivity, api]
 docs: https://cn.vuejs.org/api/

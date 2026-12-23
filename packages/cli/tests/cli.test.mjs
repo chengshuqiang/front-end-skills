@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
-import { mkdtemp } from 'node:fs/promises';
+import { mkdtemp, readFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -28,6 +28,12 @@ test('非交互安装：指定 skill 与目标端，并写入规范文件', asyn
   assert.ok(existsSync(join(cwd, '.claude', 'rules', 'code-placement.md')));
   assert.ok(existsSync(join(cwd, '.cursor', 'rules', 'code-placement.mdc')));
   assert.match(stdout, /规范/);
+
+  // 安装产物目录自动写入 .gitignore，避免软链接与规则文件入库
+  const gitignore = await readFile(join(cwd, '.gitignore'), 'utf8');
+  assert.match(gitignore, /^\.claude\/skills\/$/m);
+  assert.match(gitignore, /^\.cursor\/rules\/$/m);
+  assert.match(stdout, /\.gitignore/);
 });
 
 test('list 输出全部 skill、规范与安装标记', async () => {

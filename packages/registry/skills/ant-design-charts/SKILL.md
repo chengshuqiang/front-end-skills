@@ -2,6 +2,7 @@
 name: ant-design-charts
 title: Ant Design Charts
 package: "@ant-design/charts"
+version: 2.x
 description: Ant Design Charts 开发规范：Line/Area/Column/Bar/Pie/Scatter/Radar/DualAxes/Heatmap/WordCloud 等统计图表、Graph/FlowGraph/OrganizationGraph 等关系图、ChoroplethMap/BubbleMap 等地图的选型与写法约束，G2 5 配置项（xField/yField/colorField/shapeField/sizeField/transform/scale/axis/legend/tooltip/interaction/annotations/theme/animate）、1.x 与 2.x 差异、响应式与大数据性能、主题与 SSR。当项目依赖 @ant-design/charts 或 @ant-design/plots，需要选图、写配置或排查图表空白时使用。
 tags: [charts, react, visualization, components]
 docs: https://ant-design-charts.antgroup.com/

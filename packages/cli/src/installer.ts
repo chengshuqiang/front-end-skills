@@ -11,10 +11,10 @@ import {
   unlink,
   writeFile,
 } from 'node:fs/promises';
-import { dirname, join, relative } from 'node:path';
-import { toCursorAlwaysRule, toCursorRule } from './frontmatter.js';
-import { readRuleMarkdown } from './registry.js';
-import { getTarget, slugifySkillName } from './targets.js';
+import { dirname, join, relative, resolve } from 'node:path';
+import { toCursorAlwaysRule, toCursorRule } from './frontmatter.ts';
+import { readRuleMarkdown } from './registry.ts';
+import { getTarget, slugifySkillName } from './targets.ts';
 import type {
   InstallEntry,
   InstallStrategy,
@@ -25,7 +25,7 @@ import type {
   SkillRecord,
   TargetId,
   WriteStatus,
-} from './types.js';
+} from './types.ts';
 
 export interface ProgressEvent {
   done: number;
@@ -89,6 +89,20 @@ export function resolveDestFile(
   skillName: string
 ): string {
   return resolveSkillFileDest(target, scope, cwd, homeDir, skillName, 'SKILL.md');
+}
+
+/**
+ * skill 内容目录（index.md / references / SKILL.md 所在目录）的落位。
+ * 四个 Agent 共用同一份内容，因此只保留一份实体目录，其余用目录软链接（Windows 用 junction）。
+ */
+export function resolveSkillContentDir(
+  target: TargetId,
+  scope: Scope,
+  cwd: string,
+  homeDir: string,
+  skillName: string
+): string {
+  return join(resolveBaseDir(target, scope, cwd, homeDir), slugifySkillName(skillName));
 }
 
 /**
@@ -269,6 +283,65 @@ async function materializeIfLinked(file: string, content: string): Promise<Write
   return null;
 }
 
+/** 删除实体目录或链接本身：软链接（含 Windows junction）只删链接，不递归进目标 */
+async function removePath(target: string): Promise<boolean> {
+  const info = await lstatSafe(target);
+  if (!info) return false;
+  if (info.isSymbolicLink()) {
+    await unlink(target);
+    return true;
+  }
+  await rm(target, { recursive: true, force: true });
+  return true;
+}
+
+/** 写入一份完整的 skill 内容目录（SKILL.md / index.md / references），返回合并后的状态 */
+async function writeContentDir(
+  dir: string,
+  rels: readonly string[],
+  sources: Map<string, string>
+): Promise<WriteStatus> {
+  // 目录本身若还是上一次安装的链接，先断开，避免写进链接指向的目标
+  if ((await lstatSafe(dir))?.isSymbolicLink()) await removePath(dir);
+  const statuses: WriteStatus[] = [];
+  for (const rel of rels) {
+    statuses.push(await writeRealFile(join(dir, rel), sources.get(rel) ?? ''));
+  }
+  return mergeStatuses(statuses);
+}
+
+/**
+ * 让目标端的 skill 目录指向共享实体目录，实现「一份内容 + 多个快捷方式」：
+ * 1. 已指向同一目录 → unchanged
+ * 2. Windows 用 junction（不需要管理员权限），其他系统用相对路径软链接
+ * 3. 系统不允许建链接（部分网络盘/策略限制）→ 交给调用方回退为实体复制
+ */
+async function linkContentDir(
+  destDir: string,
+  sourceDir: string
+): Promise<'linked' | 'unchanged' | 'fallback'> {
+  await mkdir(dirname(destDir), { recursive: true });
+  const expected = resolve(sourceDir);
+  const existing = await lstatSafe(destDir);
+
+  if (existing?.isSymbolicLink()) {
+    const current = await readlink(destDir).catch(() => '');
+    if (current && resolve(dirname(destDir), current) === expected) return 'unchanged';
+    await removePath(destDir);
+  } else if (existing) {
+    // 旧版按文件逐个安装：先清掉重复副本，再建链接
+    await removePath(destDir);
+  }
+
+  try {
+    if (process.platform === 'win32') await symlink(expected, destDir, 'junction');
+    else await symlink(relative(dirname(destDir), sourceDir), destDir, 'dir');
+    return 'linked';
+  } catch {
+    return 'fallback';
+  }
+}
+
 export async function installSkills(params: InstallParams): Promise<InstallReport> {
   const { skills, targets, scope, cwd, homeDir, skillsDir, strategy = 'link', onProgress } = params;
   const entries: InstallEntry[] = [];
@@ -279,61 +352,76 @@ export async function installSkills(params: InstallParams): Promise<InstallRepor
   for (const skill of skills) {
     const skillDir = join(skillsDir, skill.dir);
     const rels = await listSkillFiles(skillDir);
+    // 共享目录统一存原始内容；只有 Cursor 的 .mdc 需要转换，单独写
     const sources = new Map<string, string>();
-    for (const rel of rels) sources.set(rel, await readFile(join(skillDir, rel), 'utf8'));
+    for (const rel of rels) {
+      const raw = await readFile(join(skillDir, rel), 'utf8');
+      sources.set(rel, raw.endsWith('\n') ? raw : `${raw}\n`);
+    }
 
-    for (const group of groupTargetsByFormat(targets, 'skill')) {
-      const primary = group[0];
-      if (!primary) continue;
+    const primary = targets[0];
+    if (!primary) continue;
+    const primaryDir = resolveSkillContentDir(primary, scope, cwd, homeDir, skill.name);
+    const primaryStatuses: WriteStatus[] = [await writeContentDir(primaryDir, rels, sources)];
+    if (getTarget(primary).format === 'cursor-mdc') {
+      primaryStatuses.push(
+        await writeRealFile(
+          resolveDestFile(primary, scope, cwd, homeDir, skill.name),
+          renderSkillFile(primary, skill, 'SKILL.md', sources.get('SKILL.md') ?? '')
+        )
+      );
+    }
+    directories.add(primaryDir);
 
-      const primaryStatuses: WriteStatus[] = [];
-      for (const rel of rels) {
-        const file = resolveSkillFileDest(primary, scope, cwd, homeDir, skill.name, rel);
-        const content = renderSkillFile(primary, skill, rel, sources.get(rel) ?? '');
-        const status =
-          strategy === 'copy'
-            ? ((await materializeIfLinked(file, content)) ?? (await writeRealFile(file, content)))
-            : await writeRealFile(file, content);
-        primaryStatuses.push(status);
-        directories.add(dirname(file));
+    entries.push({
+      skill: skill.name,
+      target: primary,
+      file: resolveDestFile(primary, scope, cwd, homeDir, skill.name),
+      status: mergeStatuses(primaryStatuses),
+    });
+    done += 1;
+    onProgress?.({ done, total, label: `${skill.name} → ${getTarget(primary).label}` });
+
+    for (const dependent of targets.slice(1)) {
+      const destDir = resolveSkillContentDir(dependent, scope, cwd, homeDir, skill.name);
+      const statuses: WriteStatus[] = [];
+      let linkTarget: string | undefined;
+
+      if (strategy === 'copy') {
+        const hadLink = (await lstatSafe(destDir))?.isSymbolicLink() ?? false;
+        if (hadLink) await removePath(destDir);
+        const status = await writeContentDir(destDir, rels, sources);
+        statuses.push(hadLink ? 'updated' : status);
+      } else {
+        const linked = await linkContentDir(destDir, primaryDir);
+        if (linked === 'fallback') {
+          statuses.push(await writeContentDir(destDir, rels, sources));
+        } else {
+          statuses.push(linked);
+          if (linked === 'linked') linkTarget = primaryDir;
+        }
       }
 
+      // Cursor 的入口是 <slug>.mdc（frontmatter 不同），必须单独一份实体文件
+      if (getTarget(dependent).format === 'cursor-mdc') {
+        statuses.push(
+          await writeRealFile(
+            resolveDestFile(dependent, scope, cwd, homeDir, skill.name),
+            renderSkillFile(dependent, skill, 'SKILL.md', sources.get('SKILL.md') ?? '')
+          )
+        );
+      }
+
+      directories.add(destDir);
       entries.push({
         skill: skill.name,
-        target: primary,
-        file: resolveDestFile(primary, scope, cwd, homeDir, skill.name),
-        status: mergeStatuses(primaryStatuses),
+        target: dependent,
+        file: resolveDestFile(dependent, scope, cwd, homeDir, skill.name),
+        status: mergeStatuses(statuses),
+        ...(linkTarget ? { linkTarget } : {}),
       });
       done += 1;
-      onProgress?.({ done, total, label: `${skill.name} → ${getTarget(primary).label}` });
-
-      for (const dependent of group.slice(1)) {
-        const statuses: WriteStatus[] = [];
-        for (const rel of rels) {
-          const source = resolveSkillFileDest(primary, scope, cwd, homeDir, skill.name, rel);
-          const file = resolveSkillFileDest(dependent, scope, cwd, homeDir, skill.name, rel);
-          const content = renderSkillFile(dependent, skill, rel, sources.get(rel) ?? '');
-          const status =
-            strategy === 'copy'
-              ? ((await materializeIfLinked(file, content)) ?? (await writeRealFile(file, content)))
-              : await linkOrFallback(file, source, content);
-          statuses.push(status);
-          directories.add(dirname(file));
-        }
-
-        const status = mergeStatuses(statuses);
-        entries.push({
-          skill: skill.name,
-          target: dependent,
-          file: resolveDestFile(dependent, scope, cwd, homeDir, skill.name),
-          status,
-          ...(status === 'linked'
-            ? { linkTarget: resolveDestFile(primary, scope, cwd, homeDir, skill.name) }
-            : {}),
-        });
-        done += 1;
-        onProgress?.({ done, total, label: `${skill.name} → ${getTarget(dependent).label}` });
-      }
+      onProgress?.({ done, total, label: `${skill.name} → ${getTarget(dependent).label}` });
     }
   }
 
@@ -411,11 +499,12 @@ export async function removeSkills(params: {
     for (const target of targets) {
       const definition = getTarget(target);
       const file = resolveDestFile(target, scope, cwd, homeDir, skill.name);
-      const auxDir = join(resolveBaseDir(target, scope, cwd, homeDir), slugifySkillName(skill.name));
-      const fileExists = existsSync(file);
-      const dirExists = existsSync(auxDir);
-      if (dirExists) await rm(auxDir, { recursive: true, force: true });
-      if (definition.format === 'cursor-mdc' && fileExists) await rm(file, { force: true });
+      const auxDir = resolveSkillContentDir(target, scope, cwd, homeDir, skill.name);
+      const fileExists = Boolean(await lstatSafe(file));
+      const dirExists = Boolean(await lstatSafe(auxDir));
+      // 链接只删链接本身，实体目录才递归删除
+      await removePath(auxDir);
+      if (definition.format === 'cursor-mdc') await removePath(file);
 
       entries.push({ skill: skill.name, target, file, removed: fileExists || dirExists });
       done += 1;

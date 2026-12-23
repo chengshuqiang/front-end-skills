@@ -1,6 +1,6 @@
 import { emitKeypressEvents } from 'node:readline';
 import { stdin, stdout } from 'node:process';
-import { style, symbol } from './ansi.js';
+import { style, symbol } from './ansi.ts';
 
 export class PromptCanceledError extends Error {
   constructor() {

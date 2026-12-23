@@ -1,5 +1,5 @@
-import { TARGETS } from './constant.js';
-import type { Scope, TargetDefinition, TargetId } from './types.js';
+import { TARGETS } from './constant.ts';
+import type { Scope, TargetDefinition, TargetId } from './types.ts';
 
 export function getTarget(id: TargetId): TargetDefinition {
   const found = TARGETS.find((target) => target.id === id);

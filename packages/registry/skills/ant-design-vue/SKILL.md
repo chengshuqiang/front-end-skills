@@ -2,6 +2,7 @@
 name: ant-design-vue
 title: Ant Design Vue
 package: ant-design-vue
+version: 4.x
 description: Ant Design Vue 开发规范与组件用法：通用/布局/导航/数据录入/数据展示/反馈六大类 a-* 组件的适用场景、关键 props 与禁止写法，Form.useForm / Form.Item.useStatus / theme.useToken / App.useApp、message/notification/Modal 静态 API、ConfigProvider 主题与国际化、@ant-design/icons-vue 图标与按需引入。当项目依赖 ant-design-vue、模板出现 a-* 组件，或需要 Vue 3 企业级组件库的选型、表单校验、表格分页、Modal 弹窗与主题定制规范时使用。
 tags: [vue3, ui, admin, form, components]
 docs: https://antdv.com/components/overview-cn

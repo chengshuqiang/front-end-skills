@@ -6,8 +6,3 @@ dist/
 packages/registry/index.json
 packages/registry/rules/
 packages/cli/assets/
-.workbuddy/
-.claude/
-.trace/
-.cursor/
-.trae/

@@ -2,6 +2,7 @@
 name: element-plus
 title: Element Plus
 package: element-plus
+version: 2.x
 description: Element Plus 开发规范与组件用法：基础/布局/配置、表单、数据展示、导航、反馈各分类组件的适用场景、关键 props 与禁止写法，服务式 API（ElMessage/ElMessageBox/ElNotification/ElLoading）、v-loading 与 v-infinite-scroll 指令、Form/Table/Tree/Upload/Select 实例方法、内部组合式工具、主题 CSS 变量与 ConfigProvider 国际化。当项目依赖 element-plus、模板出现 el-* 组件，或需要 Vue 3 桌面端组件库的选型、表单校验、表格分页、弹窗确认与主题定制规范时使用。
 tags: [vue3, ui, admin, form, components]
 docs: https://element-plus.org/zh-CN/component/overview.html

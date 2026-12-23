@@ -2,6 +2,7 @@
 name: antd-mobile
 title: Ant Design Mobile
 package: antd-mobile
+version: 5.x
 description: Ant Design Mobile（React 移动端）开发规范：Button/Form/Popup/Dialog/Toast/List/InfiniteScroll/Picker/Tabs/TabBar 等组件的选型与写法约束，命令式 API（Toast.show、Dialog.confirm、ActionSheet.show）、ConfigProvider 与 CSS 变量主题、安全区与 375 设计稿适配、长列表与图片性能、表单校验与弹层职责划分。当项目依赖 antd-mobile 或需要 React H5 组件库 API 细节时使用。
 tags: [react, mobile, h5, ui, components]
 docs: https://mobile.ant.design/zh/components/button

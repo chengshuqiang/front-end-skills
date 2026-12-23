@@ -43,7 +43,35 @@ export function parseFrontmatter(raw) {
 }
 
 const NAME_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const REQUIRED_KEYS = ['name', 'title', 'package', 'description'];
+const REQUIRED_KEYS = ['name', 'title', 'package', 'version', 'description'];
+/** 版本统一写「主版本线」，如 2.x；具体补丁版本以安装版本为准 */
+const VERSION_PATTERN = /^\d+\.x$/;
+const README_FILE = join(REPO_ROOT, 'README.md');
+
+/** 从 README 的「内容清单」表格读取 skill → 版本，作为依赖版本信息的校验依据。 */
+async function collectReadmeVersions() {
+  const raw = await readFile(README_FILE, 'utf8').catch(() => {
+    throw new Error(`找不到根目录 README.md：${README_FILE}（内容清单是版本校验依据）`);
+  });
+  const lines = raw.split(/\r?\n/);
+  const start = lines.findIndex((line) => line.trim() === '## 内容清单');
+  if (start === -1) {
+    throw new Error('README.md 缺少「## 内容清单」小节，无法校验依赖版本');
+  }
+  const versions = new Map();
+  for (const line of lines.slice(start + 1)) {
+    if (line.startsWith('## ')) break;
+    if (!line.startsWith('| `')) continue;
+    const cells = line.split('|').map((cell) => cell.trim());
+    const name = cells[1]?.replace(/`/g, '') ?? '';
+    if (!NAME_PATTERN.test(name)) continue;
+    if (versions.has(name)) {
+      throw new Error(`README.md「内容清单」中 ${name} 的版本行重复`);
+    }
+    versions.set(name, cells[3] ?? '');
+  }
+  return versions;
+}
 
 /** 从正文第一个一级标题取标题，用于规律文件展示。 */
 function pickTitle(body) {
@@ -57,6 +85,7 @@ async function collectSkills() {
 
   const skills = [];
   const problems = [];
+  const readmeVersions = await collectReadmeVersions();
 
   for (const dir of dirs) {
     const file = join(SKILLS_DIR, dir, 'SKILL.md');
@@ -92,6 +121,16 @@ async function collectSkills() {
     if (data.description && data.description.length < 40) {
       problems.push(`${dir}: description 过短，Agent 难以判断触发场景`);
     }
+    if (data.version && !VERSION_PATTERN.test(data.version)) {
+      problems.push(`${dir}: version 需写成主版本线（如 2.x），当前为 ${data.version}`);
+    }
+    // 版本以 README 的「内容清单」为准，两处不一致直接失败
+    const readmeVersion = data.name ? readmeVersions.get(data.name) : undefined;
+    if (!readmeVersion) {
+      problems.push(`${dir}: README.md「内容清单」缺少该 skill 的版本行`);
+    } else if (data.version && readmeVersion !== data.version) {
+      problems.push(`${dir}: 版本与 README.md 不一致（skill=${data.version}，README=${readmeVersion}）`);
+    }
     // 组件/hooks 已拆成单文件，必须有选型目录供 Agent 按需加载
     const indexFile = join(SKILLS_DIR, dir, 'index.md');
     const hasIndex = await stat(indexFile).then(
@@ -107,12 +146,18 @@ async function collectSkills() {
       name: data.name,
       title: data.title,
       package: data.package,
+      version: data.version,
       description: data.description,
       tags: data.tags ?? [],
       docs: data.docs ?? '',
       dir,
       characters: parsed.body.length,
     });
+  }
+
+  // README 里登记了但目录不存在的 skill，通常是删除目录后忘了同步文档
+  for (const name of readmeVersions.keys()) {
+    if (!dirs.includes(name)) problems.push(`README.md「内容清单」中的 ${name} 没有对应 skill 目录`);
   }
 
   if (problems.length) {

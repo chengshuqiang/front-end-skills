@@ -1,6 +1,37 @@
 /** 支持的 AI 编码助手（skill 目标端） */
 export type TargetId = 'claude' | 'cursor' | 'trae' | 'workbuddy';
 
+/** CLI 子命令名 */
+export type CommandName = 'add' | 'list' | 'remove' | 'help' | 'version';
+
+/** 解析后的命令行参数 */
+export interface ParsedArgs {
+  command: CommandName;
+  skills: string[];
+  targets: TargetId[];
+  scope: Scope | null;
+  yes: boolean;
+  /** 多 Agent 同内容是否用目录快捷方式共享（--no-link 关闭） */
+  link: boolean;
+  cwd: string | null;
+  homeDir: string | null;
+  errors: string[];
+}
+
+/** 一次命令执行用到的路径上下文 */
+export interface RuntimeContext {
+  cwd: string;
+  homeDir: string;
+}
+
+/** 安装/卸载结果按状态统计，用于输出汇总 */
+export interface StatusCounts {
+  created: number;
+  updated: number;
+  unchanged: number;
+  linked: number;
+}
+
 /** 安装范围：全局（用户级）或当前项目 */
 export type Scope = 'global' | 'project';
 
@@ -29,6 +60,8 @@ export interface SkillRecord {
   name: string;
   title: string;
   package: string;
+  /** 内容对齐的依赖主版本线，如 2.x */
+  version: string;
   description: string;
   tags: string[];
   docs: string;

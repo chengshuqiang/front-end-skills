@@ -2,6 +2,7 @@
 name: echarts
 title: ECharts
 package: echarts
+version: 5.x
 description: Apache ECharts 开发规范与配置索引：line/bar/pie/scatter/graph/tree/sankey/map/heatmap/candlestick 等图表类型的适用数据形态与配置要点、gl/liquidfill/wordcloud/bmap 扩展、grid/polar/geo/dataset/transform/dataZoom/visualMap 等组件键、实例 API（setOption/resize/dispose/dispatchAction/getDataURL）、按需引入与大数据性能。当项目依赖 echarts、需要选图/配图，或排查空白、内存泄漏、resize 错乱时使用。
 tags: [charts, visualization, canvas, components]
 docs: https://echarts.apache.org/zh/option.html

@@ -3,8 +3,8 @@ import { readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { HELP_TEXT, parseArgs, type ParsedArgs } from './args.js';
-import { out, style, symbol } from './ansi.js';
+import { HELP_TEXT, parseArgs } from './args.ts';
+import { out, style, symbol } from './ansi.ts';
 import {
   detectInstalledRuleTargets,
   detectInstalledTargets,
@@ -13,18 +13,24 @@ import {
   removeSkills,
   resolveBaseDir,
   resolveRulesBaseDir,
-} from './installer.js';
-import { ProgressBar } from './progress.js';
-import { confirm, multiselect, PromptCanceledError, select } from './prompts.js';
-import { loadRegistry, suggestSkills, type LoadedRegistry } from './registry.js';
-import { TARGET_IDS, TARGETS } from './constant.js';
-import { getTarget, scopeLabel } from './targets.js';
-import type { InstallEntry, RuleEntry, Scope, SkillRecord, TargetId, WriteStatus } from './types.js';
-
-interface RuntimeContext {
-  cwd: string;
-  homeDir: string;
-}
+} from './installer.ts';
+import { ProgressBar } from './progress.ts';
+import { ensureGitignore, gitignoreEntriesForTargets } from './gitignore.ts';
+import { confirm, multiselect, PromptCanceledError, select } from './prompts.ts';
+import { loadRegistry, suggestSkills, type LoadedRegistry } from './registry.ts';
+import { TARGET_IDS, TARGETS } from './constant.ts';
+import { getTarget, scopeLabel } from './targets.ts';
+import type {
+  InstallEntry,
+  ParsedArgs,
+  RuleEntry,
+  RuntimeContext,
+  Scope,
+  SkillRecord,
+  StatusCounts,
+  TargetId,
+  WriteStatus,
+} from './types.ts';
 
 function readVersion(): string {
   const pkgPath = join(dirname(fileURLToPath(import.meta.url)), '..', 'package.json');
@@ -138,13 +144,6 @@ function printSummary(params: {
     out.log(`  ${style.cyan(getTarget(target).label.padEnd(12))} ${style.dim(displayPath(scope, ctx, dir))}`);
   }
   out.log();
-}
-
-interface StatusCounts {
-  created: number;
-  updated: number;
-  unchanged: number;
-  linked: number;
 }
 
 function formatStatusDetail(counts: StatusCounts): string {
@@ -262,12 +261,25 @@ async function runAdd(parsed: ParsedArgs, registry: LoadedRegistry, ctx: Runtime
     `${style.green(symbol.success)} 安装完成，共 ${report.entries.length + rulesReport.entries.length} 个文件`
   );
 
+  // 项目范围安装后把产物目录写进 .gitignore：软链接与规则文件都不应入库
+  const gitignore =
+    scope === 'project'
+      ? await ensureGitignore(ctx.cwd, gitignoreEntriesForTargets(targets))
+      : null;
+
   printInstallReport(report, scope, ctx);
   if (rulesReport.entries.length > 0) printRulesReport(rulesReport, scope, ctx);
+  if (gitignore) {
+    out.log(
+      gitignore.added.length > 0
+        ? `${style.dim('已写入 .gitignore：')}${gitignore.added.join(' ')}`
+        : style.dim('安装目录已在 .gitignore 中，无需重复写入')
+    );
+  }
   out.log();
   out.log(
     style.dim(
-      '提示：重启或重新加载编辑器后，Agent 会自动发现新装的 skill 与规范；多 Agent 默认软链接共享同一份文件（无权限时自动改用硬链接，--no-link 可改为实体复制）。'
+      '提示：重启或重新加载编辑器后，Agent 会自动发现新装的 skill 与规范；多 Agent 共用一份 skill 目录，其余为目录软链接（Windows 使用 junction 快捷方式），--no-link 可改为实体复制。'
     )
   );
   return 0;
@@ -372,7 +384,7 @@ function runList(registry: LoadedRegistry, ctx: RuntimeContext): number {
       cwd: ctx.cwd,
       homeDir: ctx.homeDir,
     });
-    out.log(`  ${style.cyan(skill.name.padEnd(22))} ${style.dim(skill.package)}`);
+    out.log(`  ${style.cyan(skill.name.padEnd(22))} ${style.dim(skill.package)} ${style.dim(skill.version)}`);
     out.log(`  ${style.gray(truncate(skill.description, 88))}`);
     out.log(`  ${style.gray('项目')} ${marks(project)}   ${style.gray('全局')} ${marks(global)}`);
     out.log();

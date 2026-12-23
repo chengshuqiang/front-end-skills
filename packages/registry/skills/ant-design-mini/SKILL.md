@@ -2,6 +2,7 @@
 name: ant-design-mini
 title: Ant Design Mini
 package: antd-mini
+version: 3.x
 description: Ant Design Mini 小程序开发规范：Button/Form/Input/Picker/Popup/Dialog/Toast/List/Card/Tabs/TabBar/Steps/Filter/ImageUploader 等组件的选型与写法约束、usingComponents 声明与 antd-mini/es 按需路径、Form 的 rules 与组件 ref 实例方法、Toast 与 Dialog 的 visible 受控用法、custom-class 与 styleIsolation 样式覆盖、setData 局部更新与分包体积控制、支付宝与微信端差异回归。当项目依赖 antd-mini 或在支付宝/微信小程序中使用 antd 风格组件时使用。
 tags: [mini-program, alipay, wechat, ui, components]
 docs: https://mini.ant.design/components/button

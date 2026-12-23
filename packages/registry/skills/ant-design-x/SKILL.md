@@ -2,6 +2,7 @@
 name: ant-design-x
 title: Ant Design X
 package: "@ant-design/x"
+version: 2.x
 description: @ant-design/x 开发规范与用法：Bubble/Bubble.List、Sender、Conversations、Prompts、Welcome、Attachments、ThoughtChain、Suggestion、Actions、FileCard、Folder、CodeHighlighter、Mermaid、Notification、XProvider 的选用与写法，以及 useXAgent/useXChat 的职责边界、流式累计文本、中断、多会话分桶与错误处理。当项目依赖 @ant-design/x 或需要搭建 React AI 对话界面时使用。
 tags: [react, ai, chat, ui, components]
 docs: https://x.ant.design/components/overview-cn

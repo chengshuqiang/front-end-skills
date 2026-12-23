@@ -1,23 +1,6 @@
-import { TARGET_IDS } from './constant.js';
-import { isTargetId } from './targets.js';
-import type { Scope, TargetId } from './types.js';
-
-export type CommandName = 'add' | 'list' | 'remove' | 'help' | 'version';
-
-export interface ParsedArgs {
-  command: CommandName;
-  skills: string[];
-  targets: TargetId[];
-  scope: Scope | null;
-  yes: boolean;
-  /** 多 Agent 同内容是否用软链接共享（--no-link 关闭） */
-  link: boolean;
-  cwd: string | null;
-  homeDir: string | null;
-  errors: string[];
-}
-
-const COMMANDS: readonly CommandName[] = ['add', 'list', 'remove', 'help', 'version'];
+import { COMMANDS, TARGET_IDS } from './constant.ts';
+import { isTargetId } from './targets.ts';
+import type { CommandName, ParsedArgs, Scope, TargetId } from './types.ts';
 
 function pushTargets(target: string, parsed: ParsedArgs): void {
   for (const raw of target.split(',')) {

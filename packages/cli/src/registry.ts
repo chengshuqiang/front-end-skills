@@ -1,8 +1,8 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseFrontmatter, readArray, readString } from './frontmatter.js';
-import type { AssetIndex, RuleRecord, SkillRecord } from './types.js';
+import { parseFrontmatter, readArray, readString } from './frontmatter.ts';
+import type { AssetIndex, RuleRecord, SkillRecord } from './types.ts';
 
 const CLI_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -50,6 +50,7 @@ function scanSkills(skillsDir: string): SkillRecord[] {
         name: readString(data, 'name') || name,
         title: readString(data, 'title') || name,
         package: readString(data, 'package'),
+    version: readString(data, 'version'),
         description: readString(data, 'description'),
         tags: readArray(data, 'tags'),
         docs: readString(data, 'docs'),

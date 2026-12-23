@@ -1,8 +1,6 @@
 import { stdout } from 'node:process';
-import { style, symbol } from './ansi.js';
-
-const BAR_WIDTH = 24;
-const MIN_PAINT_INTERVAL = 40;
+import { style, symbol } from './ansi.ts';
+import { BAR_WIDTH, MIN_PAINT_INTERVAL } from './constant.ts';
 
 function formatDuration(ms: number): string {
   if (ms < 1000) return `${ms}ms`;

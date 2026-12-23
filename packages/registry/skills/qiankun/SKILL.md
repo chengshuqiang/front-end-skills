@@ -2,6 +2,7 @@
 name: qiankun
 title: qiankun 微前端
 package: qiankun
+version: 3.x
 description: qiankun 微前端开发规范：registerMicroApps/start/loadMicroApp/prefetchApps/initGlobalState 等 API 的调用顺序与参数约束、生命周期钩子（beforeLoad/beforeMount/afterMount/beforeUnmount/afterUnmount）、沙箱与样式隔离（sandbox/singular/excludeAssetFilter）、路由 base 与 publicPath、Vite 子应用适配、全局通信边界、白屏与重复挂载排查。当项目使用 qiankun 或需要把多个前端应用集成到同一基座时使用。
 tags: [micro-frontend, qiankun, architecture, api]
 docs: https://qiankun.umijs.org/zh/api

@@ -2,6 +2,7 @@
 name: ant-design-react
 title: Ant Design React
 package: antd
+version: 5.x
 description: Ant Design（React）开发规范与用法：6 大类组件的选用与写法、Form.useForm/useWatch/Item.useStatus、theme.useToken、App.useApp、message/notification/Modal 的 hook 版本、Grid.useBreakpoint、Table.useTable、@ant-design/icons、v5 主题 token 与按需加载。当项目依赖 antd、出现 antd 组件，或需要 React 企业级组件库 API 细节、主题定制与正确用法时使用。
 tags: [react, ui, admin, form, components]
 docs: https://ant.design/components/overview-cn

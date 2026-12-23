@@ -1,6 +1,5 @@
-import type { RuleRecord, SkillRecord } from './types.js';
-
-const FRONTMATTER_PATTERN = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/;
+import { FRONTMATTER_PATTERN } from './constant.ts';
+import type { RuleRecord, SkillRecord } from './types.ts';
 
 export interface Frontmatter {
   data: Record<string, string | string[]>;

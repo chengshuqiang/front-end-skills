@@ -209,7 +209,7 @@ async function supportsSymlink() {
   }
 }
 
-test('多 Agent 同内容：首个写实体文件，其余共享同一份内容', async () => {
+test('skill 目录只保留一份实体，其余 Agent 用目录快捷方式', async () => {
   const ctx = await makeContext();
   const report = await installSkills({
     skills: [vue3],
@@ -219,30 +219,31 @@ test('多 Agent 同内容：首个写实体文件，其余共享同一份内容'
     ...ctx,
   });
 
-  const claudeFile = join(ctx.cwd, '.claude', 'skills', 'vue3', 'SKILL.md');
-  const traeFile = join(ctx.cwd, '.trae', 'skills', 'vue3', 'SKILL.md');
-  const workbuddyFile = join(ctx.cwd, '.workbuddy', 'skills', 'vue3', 'SKILL.md');
+  const claudeDir = join(ctx.cwd, '.claude', 'skills', 'vue3');
+  const traeDir = join(ctx.cwd, '.trae', 'skills', 'vue3');
+  const workbuddyDir = join(ctx.cwd, '.workbuddy', 'skills', 'vue3');
+  const cursorDir = join(ctx.cwd, '.cursor', 'rules', 'vue3');
+  const claudeFile = join(claudeDir, 'SKILL.md');
+  const traeFile = join(traeDir, 'SKILL.md');
+  const workbuddyFile = join(workbuddyDir, 'SKILL.md');
   const cursorFile = join(ctx.cwd, '.cursor', 'rules', 'vue3.mdc');
 
-  const claudeStat = await lstat(claudeFile);
-  const traeStat = await lstat(traeFile);
-  const workbuddyStat = await lstat(workbuddyFile);
-
-  // 首份实体文件与 Cursor（内容不同）都不是软链接
-  assert.ok(!claudeStat.isSymbolicLink());
+  // 首个目标端存放实体目录，Cursor 的 .mdc 因格式不同也必须实体文件
+  assert.ok(!(await lstat(claudeDir)).isSymbolicLink());
   assert.ok(!(await lstat(cursorFile)).isSymbolicLink());
+  // 通过链接读取到的内容与实体一致
   assert.equal(await readFile(traeFile, 'utf8'), await readFile(claudeFile, 'utf8'));
   assert.equal(await readFile(workbuddyFile, 'utf8'), await readFile(claudeFile, 'utf8'));
 
   const traeEntry = report.entries.find((entry) => entry.target === 'trae');
   if (traeEntry.status === 'linked') {
-    // 软链接或硬链接（同一 inode）都算共享
-    assert.ok(traeStat.isSymbolicLink() || traeStat.nlink > 1);
-    assert.ok(workbuddyStat.isSymbolicLink() || workbuddyStat.nlink > 1);
-    if (traeStat.isSymbolicLink()) {
-      const resolved = resolve(dirname(traeFile), await readlink(traeFile));
-      assert.equal(resolved, claudeFile);
-    }
+    // 目录级快捷方式：目录本身是链接，指向实体目录
+    assert.ok((await lstat(traeDir)).isSymbolicLink());
+    assert.ok((await lstat(workbuddyDir)).isSymbolicLink());
+    assert.equal(resolve(dirname(traeDir), await readlink(traeDir)), claudeDir);
+    assert.equal(traeEntry.linkTarget, claudeDir);
+    // Cursor 的 references 目录同样共享，避免重复占用体积
+    assert.equal(resolve(dirname(cursorDir), await readlink(cursorDir)), claudeDir);
   } else {
     // 无链接能力的环境降级为复制
     assert.equal(traeEntry.status, 'created');

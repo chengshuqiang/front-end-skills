@@ -2,6 +2,7 @@
 name: ant-design-x-markdown
 title: Ant Design X Markdown
 package: "@ant-design/x-markdown"
+version: 2.x
 description: @ant-design/x-markdown 开发规范：XMarkdown 组件的 streaming 流式容错、components 标签映射（code/pre/table/a/img/标题/列表/段落/引用）的写法与安全约束、代码块高亮与复制、表格与链接图片安全、性能与滚动策略、与 Bubble 和 useXChat 的集成。当需要在 AI 对话中渲染流式 Markdown、或依赖 @ant-design/x-markdown 时使用。
 tags: [react, markdown, ai, streaming, components]
 docs: https://x.ant.design/components/x-markdown-cn
