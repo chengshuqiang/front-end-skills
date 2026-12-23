@@ -1,0 +1,182 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-22T11:44:40.227Z",
+  "skills": [
+    {
+      "name": "ant-design-charts",
+      "title": "Ant Design Charts",
+      "package": "@ant-design/charts",
+      "description": "使用 @ant-design/charts / @ant-design/plots 声明式绘图表：G2 5.x 配置写法、Line/Column/Pie/Area 模板、响应式自适应、主题与多图表联动、大数据性能。当项目依赖 @ant-design/charts、@ant-design/plots 或需要 React 图表方案时使用。",
+      "tags": [
+        "charts",
+        "react",
+        "visualization"
+      ],
+      "docs": "https://ant-design-charts.antgroup.com/",
+      "dir": "ant-design-charts",
+      "characters": 2137
+    },
+    {
+      "name": "ant-design-mini",
+      "title": "Ant Design Mini",
+      "package": "antd-mini",
+      "description": "使用 Ant Design Mini 开发支付宝/微信小程序界面：按需引入组件路径、custom-class 与 styleIsolation 样式覆盖、Form 校验、Dialog/Toast 命令式调用、主题变量、setData 性能与分包实践。当项目依赖 antd-mini 或在小程序中使用 antd 风格组件时使用。",
+      "tags": [
+        "mini-program",
+        "alipay",
+        "wechat",
+        "ui"
+      ],
+      "docs": "https://mini.ant.design/",
+      "dir": "ant-design-mini",
+      "characters": 2103
+    },
+    {
+      "name": "ant-design-react",
+      "title": "Ant Design React",
+      "package": "antd",
+      "description": "使用 React + antd 开发中后台：v5 主题 token、Form 受控与校验、Table 列配置与分页、Modal 表单、按需加载、暗色模式与 React 18/19 兼容问题。当项目依赖 antd、出现 <Button type=\"primary\"> 等 antd 组件，或需要 React 企业级组件库实践时使用。",
+      "tags": [
+        "react",
+        "ui",
+        "admin",
+        "form"
+      ],
+      "docs": "https://ant.design/",
+      "dir": "ant-design-react",
+      "characters": 3252
+    },
+    {
+      "name": "ant-design-vue",
+      "title": "Ant Design Vue",
+      "package": "ant-design-vue",
+      "description": "使用 Ant Design Vue 开发 Vue 3 界面：按需引入、a-form 校验、a-table 分页与列配置、Modal/Drawer 表单、主题定制与国际化。当项目依赖 ant-design-vue、出现 a-* 组件、或需要 Vue 3 企业级设计语言方案时使用。",
+      "tags": [
+        "vue3",
+        "ui",
+        "admin",
+        "form"
+      ],
+      "docs": "https://antdv.com/components/overview-cn",
+      "dir": "ant-design-vue",
+      "characters": 3108
+    },
+    {
+      "name": "ant-design-x",
+      "title": "Ant Design X",
+      "package": "@ant-design/x",
+      "description": "使用 @ant-design/x 构建 React AI 对话界面：Bubble/Sender/Conversations/Prompts/Welcome/Attachments/ThoughtChain 组件用法、useXAgent 与 useXChat 数据流、流式消息与请求中断、XProvider 主题。当项目依赖 @ant-design/x 或需要搭建 AI 聊天/助理类前端时使用。",
+      "tags": [
+        "react",
+        "ai",
+        "chat",
+        "ui"
+      ],
+      "docs": "https://x.ant.design/",
+      "dir": "ant-design-x",
+      "characters": 2867
+    },
+    {
+      "name": "ant-design-x-markdown",
+      "title": "Ant Design X Markdown",
+      "package": "@ant-design/x-markdown",
+      "description": "使用 @ant-design/x-markdown 流式渲染 Markdown：不完整语法的容错、自定义代码块与组件映射、代码高亮、表格/链接安全、性能与滚动策略。当需要在 AI 对话中渲染流式 markdown、或依赖 @ant-design/x-markdown 时使用。",
+      "tags": [
+        "react",
+        "markdown",
+        "ai",
+        "streaming"
+      ],
+      "docs": "https://x.ant.design/components/x-markdown-cn",
+      "dir": "ant-design-x-markdown",
+      "characters": 2082
+    },
+    {
+      "name": "antd-mobile",
+      "title": "Ant Design Mobile",
+      "package": "antd-mobile",
+      "description": "使用 Ant Design Mobile（React 移动端）开发 H5：按需引入、ConfigProvider 与 CSS 变量主题、移动端适配与安全区、Popup/Dialog/Toast 使用、列表滚动与手势交互性能。当项目依赖 antd-mobile 或需要 React 移动端组件库时使用。",
+      "tags": [
+        "react",
+        "mobile",
+        "h5",
+        "ui"
+      ],
+      "docs": "https://mobile.ant.design/zh",
+      "dir": "antd-mobile",
+      "characters": 2898
+    },
+    {
+      "name": "echarts",
+      "title": "ECharts",
+      "package": "echarts",
+      "description": "Apache ECharts 图表开发规范：按需引入、实例初始化与销毁、响应式 resize、大数据量优化、主题与自定义 tooltip、常见图表配置模板。当项目依赖 echarts、需要折线/柱状/饼图/地图，或排查图表不显示、内存泄漏、尺寸错乱时使用。",
+      "tags": [
+        "charts",
+        "visualization",
+        "canvas"
+      ],
+      "docs": "https://echarts.apache.org/zh/index.html",
+      "dir": "echarts",
+      "characters": 3178
+    },
+    {
+      "name": "element-plus",
+      "title": "Element Plus",
+      "package": "element-plus",
+      "description": "使用 Element Plus 开发 Vue 3 中后台界面：组件选型、表单校验、表格与分页、主题定制、按需引入、国际化与性能实践。当项目依赖 element-plus、出现 el-* 组件、或需要 Vue 3 桌面端组件库方案时使用。",
+      "tags": [
+        "vue3",
+        "ui",
+        "admin",
+        "form"
+      ],
+      "docs": "https://element-plus.org/zh-CN/",
+      "dir": "element-plus",
+      "characters": 3439
+    },
+    {
+      "name": "qiankun",
+      "title": "qiankun 微前端",
+      "package": "qiankun",
+      "description": "qiankun 微前端接入规范：主应用 registerMicroApps/loadMicroApp、子应用生命周期改造、路由 base 与 publicPath、沙箱与样式隔离、全局状态通信、Vite 子应用适配、常见白屏与重复加载排查。当项目使用 qiankun 或需要把多个前端应用集成到同一基座时使用。",
+      "tags": [
+        "micro-frontend",
+        "qiankun",
+        "architecture"
+      ],
+      "docs": "https://qiankun.umijs.org/zh",
+      "dir": "qiankun",
+      "characters": 2758
+    },
+    {
+      "name": "vue3",
+      "title": "Vue 3",
+      "package": "vue",
+      "description": "Vue 3 开发规范：Composition API 写法、script setup、响应式取舍、computed/watch 用法、组件通信、生命周期、性能与 SSR 注意事项。当项目使用 Vue 3、编写 .vue 单文件组件、或需要 Vue 3 组合式 API 最佳实践时使用。",
+      "tags": [
+        "vue3",
+        "frontend",
+        "composition-api",
+        "reactivity"
+      ],
+      "docs": "https://cn.vuejs.org/",
+      "dir": "vue3",
+      "characters": 2677
+    },
+    {
+      "name": "vueuse",
+      "title": "VueUse",
+      "package": "@vueuse/core",
+      "description": "VueUse 组合式工具库使用规范：常用 composable 选型（useDebounceFn、useElementSize、useIntersectionObserver、useStorage 等）、SSR/浏览器环境安全、清理与性能陷阱。当项目依赖 @vueuse/core、需要防抖节流/存储/设备能力/观察器，或想避免重复造工具函数时使用。",
+      "tags": [
+        "vue3",
+        "utils",
+        "composables"
+      ],
+      "docs": "https://vueuse.org/",
+      "dir": "vueuse",
+      "characters": 2621
+    }
+  ]
+}
