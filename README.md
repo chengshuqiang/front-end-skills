@@ -1,4 +1,4 @@
-# front-end-skills
+# @front-end-skills
 
 面向 AI 编码助手的中国前端生态技能库：把 Element Plus、Vue 3、Ant Design、ECharts、qiankun 等常用依赖的**真实 API 与使用规范**整理成 skill，一键安装到 Claude Code / Cursor / Trae / WorkBuddy，让 Agent 按文档写代码，而不是凭记忆猜 API。
 
@@ -33,18 +33,24 @@ AI 编码助手写前端代码时最常见的三类错误：
 
 ## 快速开始
 
+先全局安装命令（只需一次），之后统一用 `fes`（别名 `frontend-skills`）：
+
+```bash
+npm i -g @front-end-skills/cli    # 或 pnpm add -g @front-end-skills/cli
+```
+
 ```bash
 # 交互式：选 skill、选目标端、选范围
-npx front-end-skills@latest
+fes
 
 # 安装指定 skill 到 Claude Code 与 Cursor 的当前项目
-npx front-end-skills add vue3 element-plus -t claude,cursor -p
+fes add vue3 element-plus -t claude,cursor -p
 
 # 全部 skill 装到全部 Agent 的全局目录（跳过所有交互）
-npx front-end-skills add all -t all -g -y
+fes add all -t all -g -y
 
 # 查看可用 skill 与本地安装状态
-npx front-end-skills list
+fes list
 ```
 
 本地开发时用仓库脚本，效果等价：
@@ -62,13 +68,48 @@ pnpm skills -- add vue3 -t trae -p  # 装到当前项目的 .trae/skills
 | `-p, --project` | 装到当前项目（默认） |
 | `-g, --global` | 装到当前用户全局目录 |
 | `-y, --yes` | 跳过确认；缺省 skill / target 时等价于全部 |
-| `--no-link` | 多 Agent 时不使用软链接，全部写入实体文件 |
+| `--no-link` | 多 Agent 时不使用目录快捷方式，全部写入实体文件 |
 | `--cwd <dir>` | 指定作为项目根目录的路径 |
+| `--home <dir>` | 指定全局安装的用户主目录（默认当前用户，便于验证） |
+
+### 安装到全局（跨项目共享）
+
+`-g/--global` 把 skill 与规范装到当前用户主目录，之后所有项目都能用，不必在每个仓库重复安装：
+
+```bash
+# 全部 skill + 全部 Agent，装到全局目录，跳过交互
+fes add all -t all -g -y
+
+# 只装到你常用的两个 Agent
+fes add all -t claude,trae -g
+
+# 仓库内本地调试（与上面的 fes 命令等价）
+pnpm skills -- add all -t all -g -y
+```
+
+全局目录与项目目录同名，直接位于用户主目录下（Windows 的 `~` 就是 `C:\Users\<用户名>`）：
+
+| Agent | 全局 skill 位置 | 全局规范位置 |
+| --- | --- | --- |
+| Claude Code | `~/.claude/skills/<skill>/` | `~/.claude/rules/*.md` |
+| Cursor | `~/.cursor/rules/<skill>.mdc` + `~/.cursor/rules/<skill>/` | `~/.cursor/rules/*.mdc` |
+| Trae | `~/.trae/skills/<skill>/` | `~/.trae/rules/*.md` |
+| WorkBuddy | `~/.workbuddy/skills/<skill>/` | `~/.workbuddy/rules/*.md` |
+
+行为说明：
+
+- 全局范围同样「一份实体 + 其余目录快捷方式」，4 个 Agent 只占一份体积
+- 全局范围不写 `.gitignore`（安装产物不在任何仓库内）
+- 升级：重跑 `add all -t all -g -y`，内容未变标记 `unchanged`，变了标记 `updated`
+- 卸载：`fes remove vue3 -t all -g`，`fes remove all -t all -g` 清空全局安装
+- `fes list` 会同时显示项目与全局的安装状态
+- 装完后重启或重新加载编辑器，Agent 才会发现新 skill
 
 ## 安装到哪些目录
 
 skill：Claude Code / Trae / WorkBuddy 使用「目录 + `SKILL.md`」，Cursor 转换为 `.mdc` 规则文件。
 规范：统一写入各 Agent 的 rules 目录，每次安装 skill 时一并写入。
+下表是项目范围的相对路径；全局范围把同样的目录放到用户主目录（见上文「安装到全局」）。
 
 | Agent | skill 位置 | 规范位置 | 格式 |
 | --- | --- | --- | --- |
@@ -84,7 +125,7 @@ skill：Claude Code / Trae / WorkBuddy 使用「目录 + `SKILL.md`」，Cursor 
 项目范围安装完成后，CLI 会把各目标端的 `skills/` 与 `rules/` 目录追加到项目根的 `.gitignore`，避免快捷方式与规则文件被提交：
 
 ```gitignore
-# front-end-skills：安装产物（软链接与规则文件），不入库
+# @front-end-skills：安装产物（软链接与规则文件），不入库
 .claude/rules/
 .claude/skills/
 .cursor/rules/
@@ -99,7 +140,7 @@ skill：Claude Code / Trae / WorkBuddy 使用「目录 + `SKILL.md`」，Cursor 
 ## 仓库结构
 
 ```
-front-end-skills/
+@front-end-skills/
 ├── packages/
 │   ├── registry/                  # skill 的唯一源目录与构建校验
 │   │   ├── skills/<skill>/        # 12 个 skill

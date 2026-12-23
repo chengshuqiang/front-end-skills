@@ -1,6 +1,6 @@
 import { COMMANDS, TARGET_IDS } from './constant.ts';
 import { isTargetId } from './targets.ts';
-import type { CommandName, ParsedArgs, Scope, TargetId } from './types.ts';
+import type { CommandName, ParsedArgs } from './types.ts';
 
 function pushTargets(target: string, parsed: ParsedArgs): void {
   for (const raw of target.split(',')) {
@@ -139,12 +139,12 @@ export const HELP_TEXT = `
   -V, --version         显示版本
 
 示例:
-  npx front-end-skills                          # 交互式：选 skill、选目标端、选范围
-  npx front-end-skills add vue3 echarts         # 交互式补充目标端与范围
-  npx front-end-skills add element-plus -t claude,cursor -p
-  npx front-end-skills add all -t all -g -y     # 全部 skill 装到全部 Agent 的全局目录
-  npx front-end-skills list
-  npx front-end-skills remove vue3 -t claude -p
+  fes                                           # 交互式：选 skill、选目标端、选范围
+  fes add vue3 echarts                          # 交互式补充目标端与范围
+  fes add element-plus -t claude,cursor -p
+  fes add all -t all -g -y                      # 全部 skill 装到全部 Agent 的全局目录
+  fes list
+  fes remove vue3 -t claude -p
 
 说明:
   每次安装 skill 都会把仓库 rules/ 下的规范一并写入各 Agent 的 rules 目录

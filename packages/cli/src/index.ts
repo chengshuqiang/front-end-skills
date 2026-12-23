@@ -48,7 +48,7 @@ function truncate(text: string, max: number): string {
 
 function printBanner(): void {
   out.log();
-  out.log(`${style.bold(style.magenta('front-end-skills'))} ${style.dim(`v${readVersion()}`)}`);
+  out.log(`${style.bold(style.magenta('@front-end-skills'))} ${style.dim(`v${readVersion()}`)}`);
   out.log(style.dim('  Element Plus · Vue 3 · VueUse · Ant Design · ECharts · qiankun ...'));
   out.log();
 }
