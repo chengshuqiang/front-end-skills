@@ -36,7 +36,7 @@ AI 编码助手写前端代码时最常见的三类错误：
 先全局安装命令（只需一次），之后统一用 `fes`（别名 `frontend-skills`）：
 
 ```bash
-npm i -g @front-end-skills/cli    # 或 pnpm add -g @front-end-skills/cli
+npm i -g @csqcsq/cli    # 或 pnpm add -g @csqcsq/cli（npm 包名用 @csqcsq 作用域，项目名仍为 @front-end-skills）
 ```
 
 ```bash

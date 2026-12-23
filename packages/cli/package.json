@@ -1,5 +1,5 @@
 {
-  "name": "@front-end-skills/cli",
+  "name": "@csqcsq/cli",
   "version": "0.1.0",
   "description": "把前端生态 skill 一键安装到 Claude Code / Cursor / Trae / WorkBuddy",
   "type": "module",
@@ -21,7 +21,7 @@
     "assets"
   ],
   "dependencies": {
-    "@front-end-skills/registry": "workspace:*"
+    "@csqcsq/registry": "workspace:*"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json && node scripts/sync-assets.mjs",

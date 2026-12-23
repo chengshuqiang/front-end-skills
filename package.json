@@ -13,8 +13,8 @@
     "test": "turbo run test",
     "typecheck": "turbo run typecheck",
     "clean": "turbo run clean",
-    "skills": "turbo run build --filter=@front-end-skills/cli && node packages/cli/dist/index.js",
-    "skills:list": "turbo run build --filter=@front-end-skills/cli && node packages/cli/dist/index.js list"
+    "skills": "turbo run build --filter=@csqcsq/cli && node packages/cli/dist/index.js",
+    "skills:list": "turbo run build --filter=@csqcsq/cli && node packages/cli/dist/index.js list"
   },
   "devDependencies": {
     "@types/node": "^22.10.2",

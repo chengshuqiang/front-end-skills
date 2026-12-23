@@ -20,7 +20,7 @@ importers:
 
   packages/cli:
     dependencies:
-      '@front-end-skills/registry':
+      '@csqcsq/registry':
         specifier: workspace:*
         version: link:../registry
 
