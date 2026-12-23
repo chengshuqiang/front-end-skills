@@ -8,6 +8,8 @@ summary: 手动触发 shallowRef 的依赖更新，用于内部变更后同步�
 
 # `triggerRef`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 强制触发依赖某个浅层 `ref` 的副作用与渲染，用于内部数据已变但引用未变的场景。
 属于响应式工具 API，主要配合 `shallowRef` 使用，弥补浅层代理不追踪内部变更的短板。

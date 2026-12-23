@@ -20,6 +20,13 @@ docs: https://mobile.ant.design/zh/components/button
 - 需要处理 375 设计稿适配、刘海屏安全区、键盘顶起、暗色与品牌色。
 - 需要排查样式错乱、弹层被遮挡、长列表卡顿、表单校验不触发等问题。
 
+## 使用流程
+
+1. 先确认项目安装的包与主版本（查 `package.json` 与 lock 文件），不同大版本的 API 不通用。
+2. 在本 skill 的 [index.md](index.md) 按业务意图锁定条目，再打开对应的 `references/<file>.md`，不要一次性读全部。
+3. 按该条目的"关键 API / 使用规范"写代码；属性名、事件名、导出名以安装版本的官方文档为准，不凭记忆补参数。
+4. 完成后逐条对照本文件"自检清单"，并跑项目自身的类型检查、Lint 与构建。
+
 ## 通用规范
 
 1. **全局样式只引一次**：入口文件 `import 'antd-mobile/es/global'`，缺这一行会出现动画缺失、图标错位、间距异常。CSS 框架（如 reset）在其之前引入。
@@ -35,14 +42,14 @@ docs: https://mobile.ant.design/zh/components/button
 
 ## 组件 / API 目录
 
-共 76 个条目，已拆分为 `references/` 下的单文件：**先读 [index.md](index.md) 选型，再按需打开对应文件**，不要一次性读取全部。
+共 78 个条目，已拆分为 `references/` 下的单文件：**先读 [index.md](index.md) 选型，再按需打开对应文件**，不要一次性读取全部。
 
 | 分类 | 条目数 |
 | --- | --- |
 | 通用 | 8 |
-| 布局 | 9 |
+| 布局 | 10 |
 | 导航 | 9 |
-| 数据录入 | 19 |
+| 数据录入 | 20 |
 | 数据展示 | 11 |
 | 反馈 | 13 |
 | 命令式 API | 7 |
@@ -54,7 +61,7 @@ docs: https://mobile.ant.design/zh/components/button
 ```tsx
 // 标准列表页：NavBar + List + 下拉刷新 + 无限滚动 + 弹层 + 命令式反馈
 import { Dialog, InfiniteScroll, List, NavBar, Popup, PullToRefresh, Toast } from 'antd-mobile';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 
 interface Order { id: string; title: string; time: string }
 
@@ -62,18 +69,35 @@ export function OrderList() {
   const [items, setItems] = useState<Order[]>([]);
   const [hasMore, setHasMore] = useState(true);
   const [filterOpen, setFilterOpen] = useState(false);
+  const cursorRef = useRef<string | undefined>(undefined); // 游标放 ref，避免闭包拿到旧值
+  const loadingRef = useRef(false);
 
-  // 加载更多必须返回 Promise，且内部防并发
+  // 加载更多必须返回 Promise，并拦截并发，否则 InfiniteScroll 会重复请求同一页
   async function loadMore() {
-    const next = await api.orders({ cursor: items.at(-1)?.id });
-    setItems((prev) => [...prev, ...next.items]);
-    setHasMore(next.hasMore);          // 没有更多必须置 false，否则会一直请求
+    if (loadingRef.current || !hasMore) return;
+    loadingRef.current = true;
+    try {
+      const next = await api.orders({ cursor: cursorRef.current });
+      cursorRef.current = next.nextCursor;
+      setItems((prev) => [...prev, ...next.items]); // 函数式更新，不依赖闭包里的 items
+      setHasMore(next.hasMore);                      // 没有更多必须置 false，否则会一直请求
+    } finally {
+      loadingRef.current = false;
+    }
+  }
+
+  // 下拉刷新：先重置游标与列表，再走同一条加载逻辑
+  async function refresh() {
+    cursorRef.current = undefined;
+    setItems([]);
+    setHasMore(true);
+    await loadMore();
   }
 
   async function remove(id: string) {
     await api.removeOrder(id);
     setItems((prev) => prev.filter((item) => item.id !== id));
-    Toast.show({ content: '已删除', duration: 2000 });   // 时长必填
+    Toast.show({ content: '已删除' });          // duration 默认 2000ms，需要更久再显式传
   }
 
   return (
@@ -82,7 +106,7 @@ export function OrderList() {
         订单
       </NavBar>
 
-      <PullToRefresh onRefresh={async () => { setHasMore(true); setItems([]); await loadMore(); }}>
+      <PullToRefresh onRefresh={refresh}>
         <List>
           {items.map((item) => (
             <List.Item
@@ -139,9 +163,10 @@ export function Root() {
 | 底部按钮被系统手势条压住 | 忽略安全区 | 固定底部栏加 `env(safe-area-inset-bottom)` 或 `SafeArea` |
 | 输入框被键盘遮挡 | 固定 `100vh` 布局 | 监听 `visualViewport` 或聚焦时滚动到可视区 |
 | 列表滑动卡顿、内存上涨 | 全量渲染 + 大图直出 | `InfiniteScroll`/虚拟列表 + `Image lazy` + 压缩图 |
-| `loadMore` 反复请求同一页 | `hasMore` 未置 false 或并发未拦截 | 请求中标记 loading，到底后 `setHasMore(false)` |
+| `loadMore` 反复请求同一页 | 未拦截并发，或 `hasMore` 未置 false | 请求中标记 loading，到底后 `setHasMore(false)` |
+| 下拉刷新后列表出现重复项 | 游标取自闭包里的旧列表，或刷新时未重置游标 | 游标放 ref，刷新先重置游标再用函数式更新追加 |
 | 表单校验不生效、提交两次 | 规则写在提交函数 / 按钮又绑 `onClick` | 用 `Form.Item` 的 `rules`，只在 `onFinish` 提交 |
-| Toast 一直不消失 | 未传 `duration` | `Toast.show({ content, duration: 2000 })` |
+| Toast 一直不消失或堆叠 | 传了 `duration: 0`，或同一操作重复调用 | 用默认时长或显式 `duration`，一次操作只提示一条 |
 | 从详情返回后表单值残留 | `Popup` 未开 `destroyOnClose` | 关闭时重置状态或开 `destroyOnClose` |
 | 页面既有 antd 又有 antd-mobile 样式打架 | 两套库同页混用 | 同一路由只用一个库，桌面/移动端拆页面 |
 
@@ -153,5 +178,5 @@ export function Root() {
 - [ ] 长列表用 `InfiniteScroll`/虚拟列表，图片 `lazy` 且压缩
 - [ ] 弹层职责正确（Popup / Dialog / Toast / ActionSheet 各司其职），且可遮罩关闭
 - [ ] 表单校验写在 `rules`，提交只在 `onFinish`，按钮有 `loading` 防重复
-- [ ] 命令式 API 都传了 `duration` 或 `onConfirm`，且未在组件卸载后调用
+- [ ] 命令式 API 的 `onConfirm` 返回 Promise，`duration` 只在需要非默认时长时显式传，且未在组件卸载后调用
 - [ ] 同一页面未与桌面端 `antd` 混用，返回键与路由行为一致

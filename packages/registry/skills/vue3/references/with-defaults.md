@@ -8,6 +8,8 @@ summary: 为类型式 defineProps 补充默认值，对象与数组需使用工�
 
 # `withDefaults`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 在使用类型声明式 `defineProps` 时补充 props 默认值，是编译期的类型辅助宏。
 属于 SFC 编译宏，只与类型声明式 props 搭配，运行时声明式直接在选项里写 `default` 即可。

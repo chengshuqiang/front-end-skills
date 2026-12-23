@@ -8,6 +8,8 @@ summary: 顶部下拉刷新容器，onRefresh 必须返回 Promise 才能正确�
 
 # `PullToRefresh`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 包裹列表或页面内容，用户下拉超过阈值时触发刷新，并在刷新完成后收起。它是移动端信息流的标配交互，替代「刷新按钮」。组件通过 `onRefresh` 返回的 Promise 判断何时结束 loading，因此必须返回 Promise 才能有正确的交互反馈。
 

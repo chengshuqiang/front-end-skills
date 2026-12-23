@@ -8,6 +8,8 @@ summary: 让图表跟随容器宽高自适应，固定尺寸场景直接给 heig
 
 # `autoFit` / `height` / `width`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 
 这三个键共同决定图表画布的尺寸来源。`autoFit: true` 表示不写死尺寸，由图表读取父容器的实际宽高来绘制；`height` / `width` 表示直接指定像素尺寸。响应式布局（栅格、flex、抽屉、弹窗）几乎都靠 `autoFit`，而微型图、缩略图、打印快照更适合写死尺寸。

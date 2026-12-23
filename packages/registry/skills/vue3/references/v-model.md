@@ -8,6 +8,8 @@ summary: 表单双向绑定，可用 lazy、number、trim 修饰符控制同步�
 
 # `v-model`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 在表单控件与状态之间建立双向绑定，输入变化写回状态，状态变化更新视图。
 属于内置指令，本质是 `:value` 加事件监听的语法糖，组件上是 `modelValue` 加 `update` 事件。

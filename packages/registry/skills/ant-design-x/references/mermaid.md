@@ -27,7 +27,7 @@ summary: 把模型输出的 Mermaid 定义字符串渲染成流程图、时序�
 ## 关键 API
 | 属性 / 事件 / 返回值 | 说明与取值 | 默认值或注意事项 |
 | --- | --- | --- |
-| `children` | Mermaid 定义字符串，如 `graph TD; A-->B` | 传纯文本，不要带 ```mermaid 围栏 |
+| `children` | Mermaid 定义字符串，如 `graph TD; A-->B` | 传纯文本，不要带 Mermaid 代码围栏标记 |
 | `className` / `style` | 外层容器样式 | 容器宽度决定图的自适应缩放 |
 | 渲染错误处理 | 定义非法时抛出，需外层错误边界兜底 | 回调名以安装版本为准，没有就用 `ErrorBoundary` |
 

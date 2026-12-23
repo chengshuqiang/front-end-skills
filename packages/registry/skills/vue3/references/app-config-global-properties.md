@@ -8,6 +8,8 @@ summary: 挂载全局可访问的实例属性，仅用于模板中直接调用�
 
 # `app.config.globalProperties`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 在应用实例上挂载一组所有组件都能访问的属性或方法，模板中可直接书写，无需层层传递。
 属于全局 API 中的应用级配置，是 Vue 2 `Vue.prototype.$xxx` 的替代写法。

@@ -8,6 +8,8 @@ summary: 树形下拉用 v-model:value 配 treeData，标签字段是 title，�
 
 # `TreeSelect`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 在带层级结构的下拉中逐级选择（组织架构、类目、区域），解决层级数据在有限空间内的选择问题。视觉上是普通下拉框，展开后为树形列表。
 

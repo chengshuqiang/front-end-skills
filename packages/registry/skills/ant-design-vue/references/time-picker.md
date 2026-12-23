@@ -8,6 +8,8 @@ summary: 时间选择用 v-model:value 并显式配置 value-format，展示格�
 
 # `TimePicker`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 让用户选择时分秒，解决时间字段手工输入格式错误的问题。视觉上是带时钟图标的下拉框，展开后为时分列表面板。
 

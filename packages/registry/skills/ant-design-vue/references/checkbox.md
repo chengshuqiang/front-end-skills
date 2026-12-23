@@ -8,6 +8,8 @@ summary: 单个布尔用 v-model:checked，多选用 Checkbox.Group 配 v-model:
 
 # `Checkbox`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 在一组互不冲突的选项里做多项选择，或对单个开关式的布尔项做勾选，解决多选录入与批量操作的问题。视觉上是方形勾选框加文字标签。
 

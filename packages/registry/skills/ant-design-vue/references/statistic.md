@@ -8,6 +8,8 @@ summary: 指标数值展示用 value 配 precision，前后缀用 prefix 与 suf
 
 # `Statistic`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 突出展示单个数值指标（销售额、增长量、倒计时），解决数字排版不统一、单位与精度混乱的问题。视觉上是小标题加醒目的大号数字。
 

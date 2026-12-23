@@ -1,7 +1,7 @@
 # Ant Design Vue 目录
 
 > 选型索引：先在本文件确认「用哪个」，再打开 `references/<file>.md` 看该条目的完整规范。
-> 本 skill 何时使用：Ant Design Vue 开发规范与组件用法：通用/布局/导航/数据录入/数据展示/反馈六大类 a-* 组件的适用场景、关键 props 与禁止写法，Form.useForm / Form.Item.useStatus / theme.useToken / App.useApp、message/notificati
+> 何时使用、通用规范、代码模板与自检清单见 [SKILL.md](SKILL.md)；本文件只负责"用哪个"，具体写法见对应 reference。
 
 ## 通用 General
 

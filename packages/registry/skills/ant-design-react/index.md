@@ -1,7 +1,7 @@
 # Ant Design React 目录
 
 > 选型索引：先在本文件确认「用哪个」，再打开 `references/<file>.md` 看该条目的完整规范。
-> 本 skill 何时使用：Ant Design（React）开发规范与用法：6 大类组件的选用与写法、Form.useForm/useWatch/Item.useStatus、theme.useToken、App.useApp、message/notification/Modal 的 hook 版本、Grid.useBreakpoint、Tab
+> 何时使用、通用规范、代码模板与自检清单见 [SKILL.md](SKILL.md)；本文件只负责"用哪个"，具体写法见对应 reference。
 
 ## 通用与布局
 
@@ -15,7 +15,7 @@
 | `Flex` | 一维排列首选 | [flex.md](references/flex.md) |
 | `FloatButton` | 全局悬浮入口（FloatButton.BackTop、帮助中心） | [float-button.md](references/float-button.md) |
 | `Grid` / `Row/Col` | 二维栅格：Row gutter={[16, 16]} + Col xs={24} md={12} lg={8} | [grid.md](references/grid.md) |
-| `Icon` | 从 @ant-design/icons 具名导入（import { PlusOutlined } from '@ant-design/icons'），随按钮用时走组件 icon … | [icon.md](references/icon.md) |
+| `Icon` | 图标使用规范，涵盖具名导入、尺寸与语义着色方式 | [icon.md](references/icon.md) |
 | `Layout` | 中后台整页骨架：Layout > Sider + Layout > Header/Content/Footer | [layout.md](references/layout.md) |
 | `Space.Compact` | 输入框 + 下拉 + 按钮的紧贴组合（搜索栏、分段输入） | [space-compact.md](references/space-compact.md) |
 | `Space` | 按钮组、标签组等需要统一间距的位置 | [space.md](references/space.md) |

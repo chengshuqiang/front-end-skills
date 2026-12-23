@@ -8,6 +8,8 @@ summary: 判断值是否已被 reactive 或 readonly 包装为代理
 
 # `isProxy`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 检测一个值是否为 `reactive`、`readonly`、`shallowReactive`、`shallowReadonly` 产生的代理对象。
 属于响应式工具 API，用于避免对已是代理的对象重复包装，或判断入参是否需要转换。

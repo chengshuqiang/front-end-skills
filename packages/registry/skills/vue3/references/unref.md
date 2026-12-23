@@ -8,6 +8,8 @@ summary: 取 ref 的 .value，普通值原样返回，用于兼容两种入参
 
 # `unref`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 如果是 `ref` 就返回 `.value`，否则原样返回，是最轻量的响应式解包方式。
 属于响应式工具 API，用于编写同时接受普通值与 `ref` 的函数，等价于 `isRef(x) ? x.value : x`。

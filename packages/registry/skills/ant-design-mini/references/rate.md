@@ -71,8 +71,6 @@ onRateChange(value) { this.setData({ rate: value }); my.request({ url: '/api/com
 
 ```js
 // pages/comment/index.js：打分只存状态，统一提交
-import { Toast } from 'antd-mini/es/Toast';
-
 Page({
   data: { rate: 0, rateText: '请评分', submitting: false },
   onRateChange(value) {
@@ -80,9 +78,10 @@ Page({
     this.setData({ rate: value, rateText: texts[value] || '请评分' });
   },
   onSubmit() {
-    if (!this.data.rate) return Toast.show({ content: '请先评分', duration: 2000 });
+    if (!this.data.rate) return my.showToast({ content: '请先评分', duration: 2000 });
     this.setData({ submitting: true });
     my.request({ url: '/api/comment', method: 'POST', data: { rate: this.data.rate } })
+      .then(() => my.showToast({ content: '提交成功', duration: 2000 }))
       .finally(() => this.setData({ submitting: false }));
   },
 });

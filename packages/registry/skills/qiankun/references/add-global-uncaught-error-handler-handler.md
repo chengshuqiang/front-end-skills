@@ -14,6 +14,8 @@ summary: 注册全局异常兜底，子应用加载失败或执行报错时给�
 
 `addGlobalUncaughtErrorHandler` 在基座注册一个兜底处理器，接收 qiankun 捕获的子应用加载失败、脚本执行异常等错误。它解决的是「子应用挂了但用户只看到空白页」这一体验缺口：错误不会自动冒泡到业务代码里，只有接住这个钩子才能给用户提示与重试入口。
 
+> 版本提示：该导出属于 2.x。v3 改为 `addErrorHandler` / `removeErrorHandler`，并新增 `QiankunError`（读取稳定错误码）与 `LoadAppTimeoutError`（加载超时）；升级时按版本替换，处理器职责与下文的兜底原则保持一致。
+
 ## 何时使用 / 何时不用
 
 - 用：

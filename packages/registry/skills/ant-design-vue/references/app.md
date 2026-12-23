@@ -8,6 +8,8 @@ summary: 在 ConfigProvider 内包一层 App，为 App.useApp() 提供带主题�
 
 # `App`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 为组件树提供全局能力上下文，让编程式提示（message / notification / modal）继承当前主题、token 与语言包。默认渲染一个包裹元素，可通过 `component` 关闭额外节点。
 

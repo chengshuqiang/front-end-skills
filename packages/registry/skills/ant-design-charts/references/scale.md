@@ -8,6 +8,8 @@ summary: 比例尺配置，锁定值域与固定色板，保证多图与筛选�
 
 # `scale`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 
 `scale` 控制字段到视觉通道的映射规则：`scale.y.domain` 锁定数值轴的值域，`scale.color.range` 固定色板，`scale.color.domain` 固定分类与颜色的对应关系，还可以设置对数轴、时间轴格式等。它在 config 里承担"语义稳定性"职责——同一份指标在多图、多筛选状态下，颜色与轴范围不漂移。

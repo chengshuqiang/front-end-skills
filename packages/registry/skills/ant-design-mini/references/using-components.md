@@ -25,6 +25,7 @@ summary: 页面 json 声明组件标签与 es 路径，标签名加前缀且禁�
 **不用**
 - 想一次性声明所有组件到 `app.json`：会把全部组件打进主包，禁止。
 - 路径写包名或目录（`antd-mini`、`antd-mini/es`）：无法解析。
+- 想用 JS import 代替声明：组件是模板标签，必须在 `usingComponents` 里映射。
 
 ## 关键 API
 
@@ -40,9 +41,10 @@ summary: 页面 json 声明组件标签与 es 路径，标签名加前缀且禁�
 1. 路径统一写 `antd-mini/es/Xxx/index`，注意子组件层级（`List/ListItem`、`Form/FormItem`），漏写 `/index` 或层级错误都会解析失败。
 2. 标签名统一加 `ant-` 前缀并与组件同名映射，便于全局搜索替换，避免 `mybtn`、`button2` 这类随意命名。
 3. 只声明本页真正用到的组件：声明即打包，多余声明会增大该页面所在包的体积。
-4. 子组件必须一起声明（`List` 要配 `ListItem`），只声明父组件会导致子标签不渲染。
+4. 子组件必须一起声明（`List` 要配 `ListItem`，`Form` 要配 `FormItem`），只声明父组件会导致子标签不渲染。
 5. 覆盖样式时同页 json 必须加 `"styleIsolation": "apply-shared"`，否则 `custom-class` 不生效。
 6. 禁止全量声明进 `app.json`；声明前先完成 npm 构建，否则整页白屏；标签名统一小写短横线可规避两端大小写差异。
+7. 微信端的 `antd-mini` 支持为 beta，`usingComponents` 路径一致但事件绑定写法不同（`bindtap` / `catchtap`），双端都要构建与回归。
 
 ## 反例
 
@@ -75,11 +77,37 @@ summary: 页面 json 声明组件标签与 es 路径，标签名加前缀且禁�
 
 ```xml
 <!-- pages/order/index.axml：标签名与声明一致 -->
-<ant-form form="{{form}}" rules="{{rules}}" onFinish="onFinish">
-  <ant-form-item name="receiver" label="收货人" required>
+<ant-form rules="{{rules}}" initialValues="{{initialValues}}" ref="formRef">
+  <ant-form-item name="receiver" label="收货人" required message="请输入收货人姓名">
     <ant-input placeholder="请输入收货人姓名" />
   </ant-form-item>
-  <ant-button type="primary" size="large" htmlType="submit" custom-class="order-submit">提交</ant-button>
+  <ant-button type="primary" inline="{{false}}" custom-class="order-submit"
+    loading="{{submitting}}" onTap="onSubmit">提交</ant-button>
 </ant-form>
 <ant-list><ant-list-item a:for="{{list}}" a:key="id" title="{{item.title}}" arrow /></ant-list>
+```
+
+```js
+// pages/order/index.js：submit() 返回 Promise，校验失败抛错
+Page({
+  data: {
+    submitting: false,
+    initialValues: { receiver: '' },
+    rules: { receiver: [{ required: true, message: '请输入收货人姓名' }] },
+    list: [],
+  },
+  async onSubmit() {
+    if (this.data.submitting) return;
+    this.setData({ submitting: true });
+    try {
+      const values = await this.formRef.submit();
+      await my.request({ url: '/api/order', method: 'POST', data: values });
+      my.showToast({ content: '已提交', duration: 2000 });
+    } catch (err) {
+      // 校验错误由 FormItem 就地展示
+    } finally {
+      this.setData({ submitting: false });
+    }
+  },
+});
 ```

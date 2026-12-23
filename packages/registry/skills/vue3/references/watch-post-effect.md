@@ -8,6 +8,8 @@ summary: 在组件更新后执行的 watchEffect，可安全读取最新 DOM
 
 # `watchPostEffect`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 `watchEffect` 的便捷写法，回调在组件 DOM 更新完成之后执行，等价于 `flush: 'post'`。
 属于响应式核心 API 中的侦听器，用于需要读取更新后 DOM 尺寸、位置或滚动状态的场景。

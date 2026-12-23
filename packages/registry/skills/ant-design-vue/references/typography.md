@@ -8,6 +8,8 @@ summary: 语义化文本组件，标题用 Title 的 level，次要信息用 Tex
 
 # `Typography` / `Title` / `Text` / `Paragraph` / `Link`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 以组件形式提供统一排版的标题、正文、强调与链接，解决手写标签导致字号与行高不统一的问题。视觉上是一套预设字号与字重的文本样式。
 

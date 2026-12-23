@@ -8,6 +8,8 @@ summary: 在根节点统一配置 locale、theme、prefixCls 与弹层容器，�
 
 # `ConfigProvider`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 为子树提供全局配置：语言包、主题 token 与算法、组件尺寸、弹层挂载节点。解决主题改造与国际化需要逐个组件传参的问题。视觉上不渲染任何内容，只注入上下文。
 

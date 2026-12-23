@@ -62,14 +62,14 @@ onPhoneChange(value) { this.setData({ phone: value }); my.request({ url: '/api/c
 
 ```xml
 <!-- pages/bind/index.axml -->
-<ant-form form="{{form}}" rules="{{rules}}" onFinish="onFinish">
-  <ant-form-item name="phone" label="手机号" required>
-    <ant-input type="number" maxLength="{{11}}" placeholder="请输入 11 位手机号" onConfirm="onNext" />
+<ant-form rules="{{rules}}" initialValues="{{initialValues}}" ref="formRef">
+  <ant-form-item name="phone" label="手机号" required message="请输入手机号">
+    <ant-input type="number" maxLength="{{11}}" placeholder="请输入 11 位手机号" onConfirm="onConfirmPhone" />
   </ant-form-item>
-  <ant-form-item name="code" label="验证码" required>
+  <ant-form-item name="code" label="验证码" required message="请输入验证码">
     <ant-input type="number" maxLength="{{6}}" placeholder="6 位验证码" />
   </ant-form-item>
-  <ant-button type="primary" htmlType="submit">提交</ant-button>
+  <ant-button type="primary" inline="{{false}}" loading="{{submitting}}" onTap="onSubmit">提交</ant-button>
 </ant-form>
 ```
 
@@ -77,13 +77,30 @@ onPhoneChange(value) { this.setData({ phone: value }); my.request({ url: '/api/c
 // pages/bind/index.js
 Page({
   data: {
-    form: 'bindForm',
+    submitting: false,
+    initialValues: { phone: '', code: '' },
     rules: {
-      phone: [{ required: true, message: '请输入手机号' }, { pattern: /^1\d{10}$/, message: '手机号格式不正确' }],
+      phone: [
+        { required: true, message: '请输入手机号' },
+        { pattern: /^1\d{10}$/, message: '手机号格式不正确' },
+      ],
       code: [{ required: true, message: '请输入验证码' }],
     },
   },
-  onNext() { /* 键盘确认后再拉取验证码 */ },
-  onFinish(values) { my.request({ url: '/api/bind', method: 'POST', data: values }); },
+  // 键盘"完成"：只做轻量动作（收起键盘、拉取验证码），提交仍走表单校验
+  onConfirmPhone() { /* 例如触发发送验证码 */ },
+  async onSubmit() {
+    if (this.data.submitting) return;
+    this.setData({ submitting: true });
+    try {
+      const values = await this.formRef.submit();
+      await my.request({ url: '/api/bind', method: 'POST', data: values });
+      my.showToast({ content: '绑定成功', duration: 2000 });
+    } catch (err) {
+      // 校验错误由 FormItem 就地展示
+    } finally {
+      this.setData({ submitting: false });
+    }
+  },
 });
 ```

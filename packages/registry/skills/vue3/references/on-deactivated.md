@@ -8,6 +8,8 @@ summary: 被 KeepAlive 缓存的组件切走时触发，用于暂停轮询与动
 
 # `onDeactivated`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 在组件被 `KeepAlive` 移出视图但保留实例时执行，与 `onActivated` 配对。
 属于生命周期钩子，用于暂停后台任务，避免缓存页面继续消耗资源。

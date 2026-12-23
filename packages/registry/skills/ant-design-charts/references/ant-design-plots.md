@@ -8,6 +8,8 @@ summary: 统计图默认入口，按需具名导入 Line、Column 等组件，�
 
 # `@ant-design/plots`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 
 `@ant-design/plots` 是统计图的默认依赖包，内部基于 G2 5（2.x 版本）封装了 `Line`、`Column`、`Bar`、`Pie`、`Area`、`Scatter` 等常用图表，以及 `Tiny.*` 微型图和 `Chart` 原生入口。使用方式是具名导入单个组件，把配置对象展开给它，例如 `import { Line } from '@ant-design/plots'`。趋势、对比、占比、分布这几类需求都在这一包里。
@@ -28,7 +30,7 @@ summary: 统计图默认入口，按需具名导入 Line、Column 等组件，�
 | 具名导入 | `import { Line } from '@ant-design/plots'` | 按需引入，比聚合包体积小一个量级 |
 | `data` | 对象数组，唯一数据源 | 时间字段建议先格式化为字符串或时间戳 |
 | `xField` / `yField` | 维度 / 指标字段名 | 必须与 `data` 的 key 完全一致，拼错会得到空白图但无报错 |
-| `colorField` | 2.x 的分系列字段 | 1.x 为 `seriesField`，混写不生效 |
+| `colorField` | 2.x 的分系列字段 | 1.x 为 `seriesField`；同一份配置只保留一种分组键 |
 | `axis` / `scale` / `legend` | 2.x 统一外观配置 | 1.x 用 `xAxis` / `yAxis` / `legend.position` 等旧写法 |
 | `autoFit` | 容器自适应宽高 | 父容器必须有确定高度 |
 

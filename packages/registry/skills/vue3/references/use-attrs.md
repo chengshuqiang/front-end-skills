@@ -8,6 +8,8 @@ summary: 读取未声明为 props 的透传属性，配合 inheritAttrs 手动�
 
 # `useAttrs`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 返回组件接收到的、未被声明为 props 的全部属性，包括 `class`、`style`、事件监听。
 属于组合式 API 中的组件实例工具，配合 `inheritAttrs: false` 决定透传属性最终落在哪个元素上。

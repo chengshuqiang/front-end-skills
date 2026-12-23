@@ -8,6 +8,8 @@ summary: 多选控件，多项场景用 Checkbox.Group 统一受控管理选中�
 
 # `Checkbox`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 在一组选项里选择任意多个，例如「兴趣标签」「通知渠道」「协议同意」。单个 `Checkbox` 用于勾选 / 取消某一项，`Checkbox.Group` 用于成组多选并统一提交选中值数组。它是表单里表达「可多选」的标准控件。
 

@@ -8,6 +8,8 @@ summary: 二次确认与强提示弹窗，visible 受控或用 Dialog.confirm �
 
 # `Dialog`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 承载需要用户明确应答的强提示：二次确认（删除、退出、放弃修改）、重要通知（余额不足、账号异常）。它提供标题、内容与动作按钮的标准结构，并有受控（`<Dialog visible>`）与命令式（`Dialog.confirm` / `Dialog.alert`）两种用法。命令式更适合散落在业务回调里的确认场景。
 

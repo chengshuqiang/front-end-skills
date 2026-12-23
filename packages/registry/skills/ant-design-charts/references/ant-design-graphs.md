@@ -8,6 +8,8 @@ summary: 关系、流程、组织架构类可视化专用包，数据是 nodes �
 
 # `@ant-design/graphs`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 
 `@ant-design/graphs` 基于 G6 封装，提供 `Graph`、`FlowGraph`、`OrganizationGraph`、`IndentedTree`、`RadialTreeGraph`、`FishboneDiagram`、`MindMap` 等关系型可视化组件。数据形态固定为 `{ nodes: [...], edges: [...] }`：节点描述实体，边描述实体之间的关系，布局由组件内置的布局算法计算，不需要手工算坐标。

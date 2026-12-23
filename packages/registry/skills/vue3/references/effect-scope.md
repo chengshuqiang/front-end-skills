@@ -8,6 +8,8 @@ summary: 创建副作用作用域，把多个侦听器与计算属性一起停�
 
 # `effectScope`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 创建一个作用域，把在其内部创建的 `watch`、`watchEffect`、`computed` 等副作用统一收集，之后一次性停止。
 属于响应式工具 API，用于在组件之外批量管理副作用，避免逐个保存停止句柄。

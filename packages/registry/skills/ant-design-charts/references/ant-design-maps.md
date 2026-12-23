@@ -8,6 +8,8 @@ summary: 地理分布、轨迹与区域热力专用包，需要行政区划或�
 
 # `@ant-design/maps`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 
 `@ant-design/maps` 基于 L7 封装地图类图表，提供 `ChoroplethMap`（行政区划分级）、`BubbleMap`（点位气泡）、`Heatmap`（经纬度热力）、`PathMap`（轨迹路线）等组件。它不内置地理数据：要么传带经纬度的明细数据，要么传 GeoJSON 并保证数据的区域字段与 GeoJSON 属性可 join。组件负责投影、缩放与图层绘制。

@@ -8,6 +8,8 @@ summary: 把 XMarkdown 结果放进气泡正文，并协调骨架、滚动与消
 
 # `Bubble` / `content`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 
 `Bubble` 只负责气泡外观与加载骨架，Markdown 解析全部交给 `XMarkdown`；职责分开才能在 token 陆续到达时不出现骨架与正文同时出现、气泡高度反复跳动。`content` 接受 ReactNode，正是放入已渲染正文的槽位。

@@ -8,6 +8,8 @@ summary: 一维弹性布局容器，直接声明 justify、align、gap、vertica
 
 # `Flex`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 以声明式属性完成一行或一列的弹性布局，解决手写 `display: flex` 样式零散、间距不统一的问题。视觉上不产生额外装饰，只负责子元素的排列。
 

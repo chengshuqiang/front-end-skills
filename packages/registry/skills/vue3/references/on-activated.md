@@ -8,6 +8,8 @@ summary: 被 KeepAlive 缓存的组件每次激活时触发，用于刷新数据
 
 # `onActivated`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 在组件从 `KeepAlive` 缓存中被重新插入 DOM 时执行，包括首次挂载后的激活。
 属于生命周期钩子，与 `onDeactivated` 配对，用于缓存页面的刷新与状态恢复。

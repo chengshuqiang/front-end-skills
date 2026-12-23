@@ -1,11 +1,13 @@
 # Ant Design Mobile 目录
 
 > 选型索引：先在本文件确认「用哪个」，再打开 `references/<file>.md` 看该条目的完整规范。
-> 本 skill 何时使用：Ant Design Mobile（React 移动端）开发规范：Button/Form/Popup/Dialog/Toast/List/InfiniteScroll/Picker/Tabs/TabBar 等组件的选型与写法约束，命令式 API（Toast.show、Dialog.confirm、ActionSheet
+> 何时使用、通用规范、代码模板与自检清单见 [SKILL.md](SKILL.md)；本文件只负责"用哪个"，具体写法见对应 reference。
 
-## 适用场景
+## 使用顺序
 
-本文规定每个组件"什么时候用、怎么写、什么不能写"。未列出的属性以安装版本文档为准。
+1. 在下方分类中按业务意图锁定条目。
+2. 打开该条目对应的 `references/<file>.md`，按"用途 / 何时使用 / 关键 API / 使用规范 / 反例 / 示例"实施。
+3. 完成后对照 [SKILL.md](SKILL.md) 的自检清单逐条确认。
 
 ## 命令式 API
 
@@ -35,7 +37,7 @@
 | `Popup` | 自定义浮层容器（筛选面板、详情半屏），visible + onMaskClick 关闭，position 选方向，bodyStyle 定高度 | [popup.md](references/popup.md) |
 | `PullToRefresh` | 列表顶部下拉刷新，onRefresh 必须返回 Promise，结束后再收起 | [pull-to-refresh.md](references/pull-to-refresh.md) |
 | `SwipeAction` | 列表行左右滑动操作（删除、置顶），一个方向只放 1~2 个动作 | [swipe-action.md](references/swipe-action.md) |
-| `Toast` | 操作结果轻提示，Toast.show({ content, duration }) 必须给时长 | [toast.md](references/toast.md) |
+| `Toast` | 操作结果轻提示，Toast.show({ content }) 默认 2000ms，需要更久再传 duration | [toast.md](references/toast.md) |
 
 ## 布局
 
@@ -45,6 +47,7 @@
 | `Card` | 信息块分组，title + extra 右侧操作，内容区放自定义节点 | [card.md](references/card.md) |
 | `Collapse` | 折叠面板（筛选条件、FAQ），Collapse.Panel 用 key + title | [collapse.md](references/collapse.md) |
 | `Ellipsis` | 多行文本截断，rows 控制行数，expandText 提供展开 | [ellipsis.md](references/ellipsis.md) |
+| `FloatingPanel` | 地图/大图页的可拖拽浮动面板，anchors 必须升序且随视口重算 | [floating-panel.md](references/floating-panel.md) |
 | `Footer` | 页面底部说明、版本号、协议链接 | [footer.md](references/footer.md) |
 | `Grid` | 九宫格入口，columns 固定列数，子项用 GridItem | [grid.md](references/grid.md) |
 | `List` / `List.Item` | 移动端最常见的行列表：prefix 图标、description 副文案、extra 右侧值、arrow 表示可进入 | [list.md](references/list.md) |
@@ -71,7 +74,7 @@
 
 | 组件 / API | 用途摘要 | 文件 |
 | --- | --- | --- |
-| `Button` | 用 color（primary/danger/default…）、fill（solid/outline/none）、size、block 表达层级 | [button.md](references/button.md) |
+| `Button` | 用 color、fill、size、block 表达操作层级，提交按钮加 loading 防重复点击 | [button.md](references/button.md) |
 | `ConfigProvider` | 根节点包裹，提供 locale（如 zhCN）与 theme CSS 变量 | [config-provider.md](references/config-provider.md) |
 | `Divider` | 内容分隔，带文案时用 contentPosition 控制文案位置 | [divider.md](references/divider.md) |
 | `ErrorBlock` | 空态 / 异常页，用 status（empty/disconnected/busy/default）选内置插画 | [error-block.md](references/error-block.md) |
@@ -86,6 +89,7 @@
 | --- | --- | --- |
 | `CalendarPicker` | 日历式选择，selectionMode 选 single/range | [calendar-picker.md](references/calendar-picker.md) |
 | `CascadePicker` | 级联选择（省市区），options 为树形结构 | [cascade-picker.md](references/cascade-picker.md) |
+| `CheckList` | 整行可点的勾选列表，多选必须写 multiple，onChange 拿到完整新值 | [check-list.md](references/check-list.md) |
 | `Checkbox` | 多选，多选项用 Checkbox.Group 的 value + onChange 批量受控 | [checkbox.md](references/checkbox.md) |
 | `DatePicker` | 日期选择，visible 受控 + onConfirm 回填，precision 控制到日/月/时分 | [date-picker.md](references/date-picker.md) |
 | `FilePicker` | 选择本地文件（非图片），accept 限定类型 | [file-picker.md](references/file-picker.md) |

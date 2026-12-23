@@ -8,6 +8,8 @@ summary: 读取祖先或应用级 provide 注入的依赖，支持默认值与�
 
 # `inject`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 从祖先组件或应用实例上读取通过 `provide` 注册的依赖，避免 props 逐层透传。
 属于组合式 API 中的依赖注入读取端，与 `provide` 配对使用，常用于主题、i18n、表单上下文。

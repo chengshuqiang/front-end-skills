@@ -8,6 +8,8 @@ summary: 等待 DOM 更新完成后再执行回调或继续代码
 
 # `nextTick`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 返回一个在下次 DOM 更新循环结束后 resolve 的 Promise，用于读取更新后的最新 DOM。
 属于组合式 API 中的调度工具，因为 Vue 的 DOM 更新是异步批处理的，改完数据不能立即读 DOM。

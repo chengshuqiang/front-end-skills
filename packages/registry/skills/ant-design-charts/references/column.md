@@ -8,6 +8,8 @@ summary: 离散类目之间的数值对比，支持分组、堆叠与百分比�
 
 # `Column`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 
 柱状图用柱高对比离散类目上的同一个指标，是最基础的比较型图表。数据形态是"一个类目字段 + 一个数值字段"，多系列时再加一个分组字段，并用 `group`（并排）、`stack`（堆叠）、`percent`（百分比堆叠）选择呈现方式。它是"类目数量少、名字短、要精确比较"场景的默认选择。
@@ -28,7 +30,7 @@ summary: 离散类目之间的数值对比，支持分组、堆叠与百分比�
 | --- | --- | --- |
 | `xField` | 类目字段 | 类目过多时标签会重叠，开 `labelAutoRotate` 或改 `Bar` |
 | `yField` | 数值字段 | 数值轴默认从 0 开始，截断会失真 |
-| `colorField` | 2.x 分系列字段 | 1.x 用 `seriesField`，2.x 写 `seriesField` 无效 |
+| `colorField` | 2.x 分系列字段 | 1.x 用 `seriesField`；2.x 推荐 `colorField`（额外映射颜色通道） |
 | `group` | 并排分组 | 与 `stack`、`percent` 互斥 |
 | `stack` | 堆叠 | 指标必须可加总 |
 | `percent` | 百分比堆叠 | 等价 `transform: [{ type: 'normalizeY' }]`，以安装版本为准 |

@@ -1,7 +1,7 @@
 # Element Plus 目录
 
 > 选型索引：先在本文件确认「用哪个」，再打开 `references/<file>.md` 看该条目的完整规范。
-> 本 skill 何时使用：Element Plus 开发规范与组件用法：基础/布局/配置、表单、数据展示、导航、反馈各分类组件的适用场景、关键 props 与禁止写法，服务式 API（ElMessage/ElMessageBox/ElNotification/ElLoading）、v-loading 与 v-infinite-scroll 指令
+> 何时使用、通用规范、代码模板与自检清单见 [SKILL.md](SKILL.md)；本文件只负责"用哪个"，具体写法见对应 reference。
 
 ## 导航
 
@@ -43,6 +43,7 @@
 | `Autocomplete` | 远程联想用 :fetch-suggestions（返回 { value } 数组），请求必须防抖并回填 :loading | [autocomplete.md](references/autocomplete.md) |
 | `CascaderPanel` | 只要面板、浮层自己控制时用，v-model 语义同 Cascader，但没有输入框与清空按钮 | [cascader-panel.md](references/cascader-panel.md) |
 | `Cascader` | 级联 v-model 绑数组，:props="{ checkStrictly }" 控制能否选父级 | [cascader.md](references/cascader.md) |
+| `CheckTag` | 可选标签：选中值放数组，@change 收到的是切换后的新值，只做增删不要再取反 | [check-tag.md](references/check-tag.md) |
 | `CheckboxButton` | 按钮样式的多选（筛选条、标签组）用它，必须放在 CheckboxGroup 内才参与组值 | [checkbox-button.md](references/checkbox-button.md) |
 | `Checkbox` / `CheckboxGroup` | 单个布尔用 v-model | [checkbox.md](references/checkbox.md) |
 | `ColorPicker` | v-model 颜色字符串，需要透明度时开 show-alpha，并统一存储格式（如 #RRGGBB） | [color-picker.md](references/color-picker.md) |
@@ -76,6 +77,7 @@
 | `Descriptions` / `DescriptionsItem` | 详情字段展示，:column 控制每行列数，内部 item 用 label + 默认插槽，长文本用 span 跨列 | [descriptions.md](references/descriptions.md) |
 | `Empty` | 列表/表格空态用 Empty（表格走 #empty 插槽），description 写可行动文案 | [empty.md](references/empty.md) |
 | `Image` | 图片用 Image + :preview-src-list 支持预览，fit="cover" 统一裁切，长列表加 lazy | [image.md](references/image.md) |
+| `ImageViewer` | 独立大图预览：传 url-list + initial-index，内嵌表格/弹窗时加 teleported，@close 复位显隐 | [image-viewer.md](references/image-viewer.md) |
 | `Pagination` | 受控 v-model:current-page、v-model:page-size + :total，请求统一放 @change | [pagination.md](references/pagination.md) |
 | `Progress` | 进度用 :percentage（0~100 数字）+ :status 表达成功/异常，stroke-width 统一样式 | [progress.md](references/progress.md) |
 | `Scrollbar` | 需要统一滚动条样式的区域用 Scrollbar，容器必须给固定高度 | [scrollbar.md](references/scrollbar.md) |
@@ -98,11 +100,13 @@
 | --- | --- | --- |
 | `ButtonGroup` | 只用于 2~3 个强关联的紧凑操作（视图切换、批量动作），组内 size、type 保持一致 | [button-group.md](references/button-group.md) |
 | `Button` | 主操作用 type="primary"，危险操作用 type="danger | [button.md](references/button.md) |
+| `CollapseTransition` | 自定义展开/收起动画用它，内部只包一个根节点且用 v-show 保留状态 | [collapse-transition.md](references/collapse-transition.md) |
 | `ConfigProvider` | 根节点包一层，统一 locale/size/zIndex/namespace | [config-provider.md](references/config-provider.md) |
 | `Divider` | 区块分隔用默认水平线，content-position 仅在带标题文案的分组中使用 | [divider.md](references/divider.md) |
 | `Icon` | 用 <el-icon><Search /></el-icon> 包裹 @element-plus/icons-vue 图标，尺寸用 :size 控制 | [icon.md](references/icon.md) |
 | `Layout` / `Container/Header/Aside/Main/Footer` | 后台骨架用 Container 组合 Aside/Header/Main，滚动条必须挂在 Main 上 | [layout.md](references/layout.md) |
 | `Link` | 站内/站外跳转用 href + target，危险链接加 type="danger | [link.md](references/link.md) |
+| `Row` / `Col` | 24 等分栅格：同列 span 之和不超过 24，gutter 用数字绑定，响应式写 xs/sm/md/lg/xl | [row.md](references/row.md) |
 | `Space` | 行内元素间距统一用 Space 的 :size，窄屏换行加 wrap，纵向排列用 direction="vertical | [space.md](references/space.md) |
 | `Splitter` | 2.9+ 可拖拽分栏用它，每个面板必须设置最小宽/高，防止拖拽到 0 后无法恢复 | [splitter.md](references/splitter.md) |
 | `Text` | 只做文本排版（type/size/tag），长文本省略用 truncated 并配 Tooltip 展示全文 | [text.md](references/text.md) |
@@ -122,7 +126,7 @@
 
 | 组件 / API | 用途摘要 | 文件 |
 | --- | --- | --- |
-| `Form` | validate() 返回 Promise，局部校验用 validateField(['a','b'])，重置用 resetFields()，定位用 scrollToField(… | [form-1.md](references/form-1.md) |
+| `Form` | 表单实例方法：validate 返回 Promise，validateField 局部校验，resetFields 重置已绑 prop 字段 | [form-1.md](references/form-1.md) |
 | `Select` / `Input` | 弹窗打开后 focus() 聚焦输入，blur() 可触发校验，Select 可读 selectedLabel 展示文案 | [select-1.md](references/select-1.md) |
 | `Table` | 勾选类操作前后配对使用：取选中 getSelectionRows()，刷新前 clearSelection()，列宽异常调 doLayout() | [table-1.md](references/table-1.md) |
 | `TableV2` | 大数据表定位用 scrollToRow(index) 或 setScrollPosition({ scrollTop }) | [table-v2-1.md](references/table-v2-1.md) |

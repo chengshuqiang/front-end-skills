@@ -8,6 +8,8 @@ summary: 命令式二次确认弹窗，onConfirm 返回 Promise 时自动展示 
 
 # `Dialog.confirm({ content, onConfirm })`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 在任意业务代码里弹出「确定 / 取消」的二次确认框，是移动端防止误操作的标准手段。`onConfirm` 返回 Promise 时，确认按钮会自动进入 loading 并在 resolve 后关闭弹窗，因此非常适合「确认后立即发请求」的流程。比自研确认框更可靠：它统一了按钮顺序、遮罩行为与关闭时机。
 

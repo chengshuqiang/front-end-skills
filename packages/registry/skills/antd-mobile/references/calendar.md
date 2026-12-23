@@ -8,6 +8,8 @@ summary: 整月日历视图，支持单选与区间选择并用 renderLabel 标�
 
 # `Calendar`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 在页面中嵌入一个可翻月的整月日历，用于签到打卡、排期查看、日期标记等场景。它支持单选（`single`）与区间（`range`）两种选择模式，并可通过 `renderLabel` 在日期下方渲染自定义标记（已签到、有课、有活动）。与 `CalendarPicker` 的区别是它直接展示在页面里，而不是弹层中选择。
 

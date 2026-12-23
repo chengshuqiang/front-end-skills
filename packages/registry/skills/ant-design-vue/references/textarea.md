@@ -8,6 +8,8 @@ summary: 多行文本用 v-model:value 配 auto-size 自适应高度，限长用
 
 # `Textarea` / `Input.TextArea`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 接收多行文本（备注、描述、留言），解决单行输入框无法容纳长内容的问题。视觉上是可纵向扩展的文本区域，可带字数统计。
 

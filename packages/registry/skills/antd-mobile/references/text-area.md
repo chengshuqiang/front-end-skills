@@ -8,6 +8,8 @@ summary: 多行文本输入，autoSize 自适应高度并用 showCount 给字数
 
 # `TextArea`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 多行文本输入控件，用于备注、评价、反馈、地址详情等需要输入一段文字的场景。它支持固定行数或随内容自动增高（`autoSize`），并通过 `showCount` 与 `maxLength` 给用户明确的字数边界，避免超出后端限制导致提交失败。常与 `Form.Item` 配合。
 

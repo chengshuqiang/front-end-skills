@@ -8,6 +8,8 @@ summary: 从组件上下文取 message、modal、notification 实例，自动继
 
 # `App.useApp()`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 在组件内拿到与当前 `ConfigProvider` 上下文一致的 `message` / `notification` / `modal` 实例，解决静态调用丢失主题与语言的问题。返回对象，不渲染内容。
 

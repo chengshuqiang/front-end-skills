@@ -8,6 +8,8 @@ summary: 折线图，连续时间趋势的首选，多系列用 colorField 拆�
 
 # `Line`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 
 折线图用线段的斜率表达变化速率，是时间序列趋势的默认选择。`xField` 放时间或有序维度，`yField` 放指标，多系列时用 `colorField` 拆分并按颜色区分。它的语义前提是横轴有序且连续：读者会默认两点之间的连线代表中间状态，因此类别之间没有顺序时不要用折线。
@@ -27,7 +29,7 @@ summary: 折线图，连续时间趋势的首选，多系列用 colorField 拆�
 | --- | --- | --- |
 | `xField` | 时间或有序维度字段 | 时间格式统一（字符串或时间戳二选一） |
 | `yField` | 指标字段 | 必须是 `number`，字符串会退化成类目轴 |
-| `colorField` | 2.x 分系列字段 | 1.x 用 `seriesField`，2.x 写 `seriesField` 不生效 |
+| `colorField` | 2.x 分系列字段 | 1.x 用 `seriesField`；2.x 推荐 `colorField`（额外映射颜色通道） |
 | `shapeField` | 线条形态，如 `smooth` | 平滑曲线会改变读者对中间值的判断，慎用 |
 | `axis.x.labelAutoRotate` | 时间标签拥挤时旋转 | 与 `labelAutoHide` 二选一 |
 | `scale.y.domain` | 锁定值域 | 动态数据不锁域，纵轴跳动会误导趋势 |
@@ -35,7 +37,7 @@ summary: 折线图，连续时间趋势的首选，多系列用 colorField 拆�
 
 ## 使用规范
 
-1. 2.x 只用 `colorField` 分组，1.x 只用 `seriesField`；混写时 2.x 会忽略旧键，所有线同色。
+1. 一份配置只保留一种分组键：2.x 推荐 `colorField`（同时决定图例与配色），1.x 用 `seriesField`；两个都不写或字段名与 `data` 不一致时，所有线同色。
 2. 时间字段统一格式并排序：乱序数据会让折线自己交叉，看起来像异常波动。
 3. 系列数控制在 5 条以内，超过后颜色难区分，改用小多图或只保留 TOP 系列。
 4. 类型/离散数据不要画平滑曲线（`shapeField: 'smooth'`），平滑会"发明"不存在的中间值。
@@ -45,11 +47,11 @@ summary: 折线图，连续时间趋势的首选，多系列用 colorField 拆�
 
 ## 反例
 
-错误：2.x 里写 `seriesField`，多条线全是一个颜色。
+错误：分组字段名与 `data` 里的键不一致，多条线全是一个颜色。
 
 ```tsx
-// 错误：2.x 应按 colorField 分组
-const config = { data, xField: 'date', yField: 'value', seriesField: 'channel' };
+// 错误：data 里的分组字段叫 channel，配置写成了 channelName，分组失效
+const config = { data, xField: 'date', yField: 'value', colorField: 'channelName' };
 ```
 
 ## 示例

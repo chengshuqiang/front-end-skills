@@ -1,7 +1,7 @@
 # ECharts 目录
 
 > 选型索引：先在本文件确认「用哪个」，再打开 `references/<file>.md` 看该条目的完整规范。
-> 本 skill 何时使用：Apache ECharts 开发规范与配置索引：line/bar/pie/scatter/graph/tree/sankey/map/heatmap/candlestick 等图表类型的适用数据形态与配置要点、gl/liquidfill/wordcloud/bmap 扩展、grid/polar/geo/dataset
+> 何时使用、通用规范、代码模板与自检清单见 [SKILL.md](SKILL.md)；本文件只负责"用哪个"，具体写法见对应 reference。
 
 ## 实例 API
 
@@ -19,17 +19,20 @@
 | `getOption` / `clear` | getOption 读取当前配置做快照/回填 | [get-option.md](references/get-option.md) |
 | `getWidth` / `getHeight` / `getDom` | 读取实例尺寸与容器 DOM，供外部布局计算或绑定原生事件 | [get-width.md](references/get-width.md) |
 | `on` / `off` | 事件绑定 | [on.md](references/on.md) |
+| `renderToSVGString` | SSR / Node 生成 SVG 字符串：init(null, null, { renderer: 'svg', ssr: true, width, height }) 后 setOption 再取字符串，务必 dispose | [render-to-svg-string.md](references/render-to-svg-string.md) |
 | `resize({ width` / `height })` | 尺寸变化后调用，不传参数则读容器 | [resize-width-height.md](references/resize-width-height.md) |
-| `setOption(option` / `opts)` | 更新配置：系列结构/数量变化用 { notMerge: true }，只替换某类系列用 { replaceMerge: ['series'] }，高频更新加 lazyUpdate… | [set-option-option-opts.md](references/set-option-option-opts.md) |
+| `setOption(option, opts)` | 更新配置与数据：notMerge 整体重建、replaceMerge 定向替换、lazyUpdate 延迟刷新 | [set-option-option-opts.md](references/set-option-option-opts.md) |
 | `showLoading` / `hideLoading` | 首屏请求未返回时 showLoading('default', { text })，数据到达必须 hideLoading | [show-loading.md](references/show-loading.md) |
 
 ## option 组件：数据与交互
 
 | 组件 / API | 用途摘要 | 文件 |
 | --- | --- | --- |
+| `animation` / `animationDuration` / `animationDurationUpdate` | 动画开关与时长：实时刷新调短更新动画，SSR 与截图必须设 animation: false，数据量超 animationThreshold 会自动关 | [animation.md](references/animation.md) |
 | `aria` | 无障碍描述 | [aria.md](references/aria.md) |
 | `axisPointer` | 多图联动十字准线 | [axis-pointer.md](references/axis-pointer.md) |
 | `brush` | 框选联动筛选 | [brush.md](references/brush.md) |
+| `color` / `colorBy` | 全局调色盘：统一改色只改 color 数组，按数据项上色需显式 colorBy: 'data'，数组长度要覆盖系列数 | [color.md](references/color.md) |
 | `dataZoom` / `inside` / `slider` | 长时序/大数据必配 | [data-zoom.md](references/data-zoom.md) |
 | `dataset` | 数据与配置分离：source 放二维数组或对象数组，系列用 encode 声明 x/y/seriesName，多图共用同一份数据 | [dataset.md](references/dataset.md) |
 | `graphic` | 静态装饰（标题水印、标注框） | [graphic.md](references/graphic.md) |

@@ -8,6 +8,8 @@ summary: 依赖变化时同步立即执行的回调，用于即时阻断非法�
 
 # `watchSyncEffect`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 `watchEffect` 的同步版本，依赖一变化就立刻执行回调，不等组件更新周期。
 属于响应式核心 API 中的侦听器，等价于 `flush: 'sync'`，用于需要即时纠正非法值的场景。

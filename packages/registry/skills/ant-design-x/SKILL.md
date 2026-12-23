@@ -16,6 +16,13 @@ docs: https://x.ant.design/components/overview-cn
 - 需要接入自有后端：流式响应、中断生成、重试、多会话切换。
 - 排查文字重复闪烁、停止生成无效、Markdown 不渲染、多会话串消息。
 
+## 使用流程
+
+1. 先确认项目安装的包与主版本（查 `package.json` 与 lock 文件），不同大版本的 API 不通用。
+2. 在本 skill 的 [index.md](index.md) 按业务意图锁定条目，再打开对应的 `references/<file>.md`，不要一次性读全部。
+3. 按该条目的"关键 API / 使用规范"写代码；属性名、事件名、导出名以安装版本的官方文档为准，不凭记忆补参数。
+4. 完成后逐条对照本文件"自检清单"，并跑项目自身的类型检查、Lint 与构建。
+
 ## 通用规范
 1. **引入与版本**：1.x 从 `@ant-design/x` 导入 `useXAgent`/`useXChat`/`XRequest`；2.x 起拆到 `@ant-design/x-sdk`。动手前先看 `package.json` 版本，按安装版本选 import 路径。
 2. **职责边界**：`useXAgent` 只管"一次请求怎么发"（走到 `onUpdate/onSuccess/onError`）；`useXChat` 只管"消息与会话状态"。两者都不负责渲染。
@@ -45,9 +52,11 @@ docs: https://x.ant.design/components/overview-cn
 
 ```tsx
 // 模板 1：单会话对话——useXAgent 管请求、useXChat 管消息、Sender 负责中断
-import { Bubble, Prompts, Sender, useXAgent, useXChat, Welcome, XProvider } from '@ant-design/x';
+// 组件来自 @ant-design/x；2.x 起 hooks 拆到 @ant-design/x-sdk（1.x 才从 @ant-design/x 导入 hooks）
+import { Bubble, Prompts, Sender, Welcome, XProvider } from '@ant-design/x';
+import { useXAgent, useXChat } from '@ant-design/x-sdk';
 import { XMarkdown } from '@ant-design/x-markdown';
-import { useCallback, useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 
 export function ChatPage() {
   const abortRef = useRef<AbortController | null>(null);
@@ -74,12 +83,15 @@ export function ChatPage() {
           acc += decoder.decode(value, { stream: true });
           onUpdate(acc);                       // 必须传累计全量文本
         }
+        acc += decoder.decode();               // 冲刷解码器残留的多字节字符
+        onUpdate(acc);
         onSuccess(acc);
       } catch (error) {
         if ((error as Error).name === 'AbortError') return;   // 主动中断不算失败
         onError(error as Error);
       } finally {
-        abortRef.current = null;
+        // 只清理自己这一个控制器，避免把后来请求的句柄置空
+        if (abortRef.current === controller) abortRef.current = null;
       }
     },
   });
@@ -100,7 +112,6 @@ export function ChatPage() {
     <XProvider theme={{ token: { colorPrimary: '#1677ff' } }}>
       {messages.length === 0 ? (
         <Welcome
-          icon="🤖"
           title="前端助手"
           description="基于团队组件库规范回答"
           extra={
@@ -129,6 +140,7 @@ const [activeKey, setActiveKey] = useState('default');
 // key 变化即重建 hook 状态：用 key 触发重新挂载，避免共享 messages
 <Conversations items={list} activeKey={activeKey} onActiveChange={setActiveKey} />
 <ChatSession key={activeKey} sessionId={activeKey} />
+// 注意：key 重建只做内存隔离，不等于持久化；历史消息仍需按 sessionId 从后端拉取与保存
 ```
 
 ## 常见错误对照

@@ -8,6 +8,8 @@ summary: 图标统一取自 antd-mobile-icons 包，按需具名导入后传给 
 
 # `Icon`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 为按钮、列表项、TabBar、NavBar 等提供统一的线性图标，保证全站图标风格一致、尺寸与颜色可继承。图标本身是独立 npm 包 `antd-mobile-icons` 里的 React 组件，不是 `antd-mobile` 主包导出的组件。图标通过 `color` 与 `fontSize` 控制外观，或直接继承父级颜色。
 
@@ -39,9 +41,9 @@ summary: 图标统一取自 antd-mobile-icons 包，按需具名导入后传给 
 
 ## 反例
 ```tsx
-// 错误：从主包取图标（不存在）；用 emoji 占位；可点击但没有可访问名称
+// 错误：从主包取图标（不存在）；用 emoji 或纯字符占位代替图标；可点击但没有可访问名称
 import { SearchOutline } from 'antd-mobile';
-<span onClick={open}>🔍</span>
+<span onClick={open}>搜</span>
 ```
 
 ## 示例

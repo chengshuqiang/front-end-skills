@@ -8,6 +8,8 @@ summary: 只在块级代码上做语法高亮，并按语言与源码记忆化�
 
 # `CodeHighlighter`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 
 把围栏代码块渲染成带语法着色的代码，语言标识来自 `language-xxx`。流式场景下代码内容每帧都在增长，必须按 `language + code` 记忆化分词结果，否则等于每个 token 都把全文重新分词一遍，长回答会明显掉帧。

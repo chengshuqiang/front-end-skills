@@ -8,6 +8,8 @@ summary: 命令式轻提示，按对象传参并显式给出 duration 与 icon
 
 # `Toast.show(content)`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 在任意业务代码里直接弹出一条轻提示，不需要在 JSX 里挂载组件、也不需要维护可见状态。参数以对象形式传入（`{ content, duration, icon, position }`），是移动端最高频的反馈 API。适合接口回调、点击处理、路由跳转前的短反馈。
 

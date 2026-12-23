@@ -8,6 +8,8 @@ summary: 判断值是否为 ref 或计算属性等引用对象，供通用工具
 
 # `isRef`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 检测传入值是否为 `ref`、`computed`、`customRef` 等带 `.value` 的引用对象。
 属于响应式工具 API，是编写兼容「值或 ref」入参的通用函数时的标准判断方式。

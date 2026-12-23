@@ -8,6 +8,8 @@ summary: 助手消息正文的唯一渲染入口，统一承担流式解析与�
 
 # `XMarkdown`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 
 把模型返回的原始 Markdown 字符串解析为 React 节点，并在 token 持续追加的过程中保持结构稳定。它是 AI 对话正文的唯一入口：流式容错、标签映射、与 `Bubble` / `useXChat` 的数据约定都收敛在这里。相比直接用 `react-markdown`，它把"半截语法"的处理内置掉了。

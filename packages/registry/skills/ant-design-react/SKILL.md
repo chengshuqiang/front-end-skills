@@ -17,13 +17,20 @@ docs: https://ant.design/components/overview-cn
 - 排查 antd 特有问题：主题不生效、`message` 告警、分页与数据不同步、表单初值失效。
 - 不要在同一个 UI 职责上再混用其他组件库。
 
+## 使用流程
+
+1. 先确认项目安装的包与主版本（查 `package.json` 与 lock 文件），不同大版本的 API 不通用。
+2. 在本 skill 的 [index.md](index.md) 按业务意图锁定条目，再打开对应的 `references/<file>.md`，不要一次性读全部。
+3. 按该条目的"关键 API / 使用规范"写代码；属性名、事件名、导出名以安装版本的官方文档为准，不凭记忆补参数。
+4. 完成后逐条对照本文件"自检清单"，并跑项目自身的类型检查、Lint 与构建。
+
 ## 通用规范
 1. **引入**：一律具名导入 `import { Button, Table } from 'antd'`；v5 依赖 ES Module 自动 tree shaking，不要再配 `babel-plugin-import`。根组件引一次 `antd/dist/reset.css`。
 2. **类型**：类型从库内取，如 `FormInstance`、`TableProps`、`MenuProps['items']`、`ColumnsType`（`antd/es/table`）；禁止 `as any` 绕过 props 类型。
 3. **状态**：受控组件（`value/onChange`、`open/onOpenChange`、`current/pageSize`）必须由外部状态驱动；组件内部 state 只用于纯展示态。
 4. **异步与竞态**：请求带 `AbortController` 或 `cancelled` 标记，`finally` 复位 `loading`；弹窗关闭后到达的响应要丢弃，不写入已卸载组件的 state。
 5. **反馈**：统一从 `App.useApp()` 取 `message/notification/modal`；只有库内无 `App` 上下文时才退回 `xxx.useXxx()` + `contextHolder`。
-6. **表单**：校验结果只从 `onFinish/onFinishFailed` 取，`Form.Item` 的 `name` 与提交字段同名；初始值用 `initialValues`，不用挂载后 `setFieldsValue` 补。
+6. **表单**：校验结果只从 `onFinish/onFinishFailed` 取，`Form.Item` 的 `name` 与提交字段同名；静态初始值用 `initialValues`，异步数据在接口返回后 `setFieldsValue` 或等数据就绪再挂载表单，不要先用空值挂载再补写。
 7. **性能**：`columns`、`items`、`options`、`treeData` 用 `useMemo` 稳定引用；超过 100 行的表格上服务端分页或 `virtual`。
 8. **主题**：只通过 `ConfigProvider` 的 `theme.token/components` 与 `theme.useToken()` 定制；禁止覆盖 `.ant-*` 内部类和 `!important`。
 9. **SSR**：服务端渲染时用 `@ant-design/cssinjs` 的 `createCache` + `StyleProvider` 抽取样式，渲染期不得读 `window`/`document`。
@@ -83,6 +90,7 @@ export function OrderPage() {
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(20);
   const [loading, setLoading] = useState(false);
+  const [refreshKey, setRefreshKey] = useState(0);        // 删除/保存后强制重查，页码不变也能刷新
 
   useEffect(() => {
     let cancelled = false;                               // 竞态 + 卸载保护
@@ -92,7 +100,7 @@ export function OrderPage() {
       .catch((e: Error) => message.error(e.message))
       .finally(() => { if (!cancelled) setLoading(false); }); // 必须 finally 复位
     return () => { cancelled = true; };
-  }, [page, pageSize, keyword, message]);
+  }, [page, pageSize, keyword, message, refreshKey]);
 
   const columns = useMemo<ColumnsType<Order>>(() => [
     { title: '订单号', dataIndex: 'id' },
@@ -109,7 +117,7 @@ export function OrderPage() {
             danger
             onClick={() => modal.confirm({
               title: `删除订单 ${record.id}？`,
-              onOk: () => api.remove(record.id).then(() => setPage(1)),
+              onOk: () => api.remove(record.id).then(() => setRefreshKey((value) => value + 1)),
             })}
           >删除</Button>
         </Space>
@@ -151,7 +159,7 @@ export function OrderPage() {
 | 控制台告警 `Static function can not consume context` | 直接调用 `message.success` 等静态方法 | 根节点加 `<App>`，业务里用 `App.useApp()` 拿 `message` |
 | 弹窗/提示没有主题色 | 弹出层挂在 body，未继承 `ConfigProvider` | 用 `App`/`useXxx` 的 `contextHolder` 渲染在主题树内 |
 | 表格勾选错行、key 告警 | 未指定或重复 `rowKey` | `rowKey` 用唯一且稳定的业务 id，不用数组下标 |
-| 表单初值不显示 | 挂载后才 `setFieldsValue`，或字段未注册 | 用 `initialValues`；异步数据到来时先 `isLoading` 再渲染表单 |
+| 表单初值不显示 | 挂载后才 `setFieldsValue`，或字段未注册 | 静态初值用 `initialValues`；异步数据等接口返回后再 `setFieldsValue`，或数据就绪后再挂载表单 |
 | 分页点了不请求 | 只改 `current` state，未触发请求 | `onChange` 内统一更新状态并由 `useEffect` 依赖发请求 |
 | 改主题无效 | 用全局 CSS 覆盖 `.ant-*` 且权重更高 | 只改 `theme.token/components`，删掉 `!important` 覆盖 |
 | 卸载组件后 setState 警告 | 异步回调直接写 state | 清理函数里置 `cancelled`/`abort`，回调先判空 |

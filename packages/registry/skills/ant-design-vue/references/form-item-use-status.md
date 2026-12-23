@@ -8,6 +8,8 @@ summary: 自研表单控件内读取所在 Form.Item 的校验状态与错误信
 
 # `Form.Item.useStatus()`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 让自定义输入控件感知自己被校验的结果（`error` / `warning` / `success`）与错误文案，从而同步边框颜色、图标与错误列表。它不返回 JSX，只返回响应式的状态对象。
 

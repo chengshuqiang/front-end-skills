@@ -8,6 +8,8 @@ summary: 声明组件对外事件及参数类型，替代 emits 选项
 
 # `defineEmits`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 在 `<script setup>` 中声明组件会触发的事件，并拿到带类型的 `emit` 函数。
 属于 SFC 编译宏，事件声明会同时用于运行时校验与 TypeScript 类型推导。

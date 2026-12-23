@@ -42,7 +42,7 @@ summary: 列表行左右滑动操作，每侧限一到两个动作，删除类�
 3. 删除类动作必须二次确认，滑动删除的误触率远高于普通按钮。
 4. 动作文案 2~3 字（"删除""置顶""已读"），按风险配色：删除红、次要操作描边。
 5. 执行动作后收起滑动并更新数据（局部路径更新单行），保持一次只有一行展开。
-6. 横滑区域不要嵌套 `SwipeAction`；两端手势阻尼与回弹不同，灵敏度必须真机对比，模拟器无法验证手感。
+6. 横滑区域不要嵌套 `SwipeAction`；微信端 `antd-mini` 为 beta，事件写 `bindbuttontap`，手势阻尼与回弹两端不同，灵敏度必须真机对比，模拟器无法验证手感。
 
 ## 反例
 
@@ -65,8 +65,6 @@ summary: 列表行左右滑动操作，每侧限一到两个动作，删除类�
 
 ```js
 // pages/message/index.js：删除二次确认 + 局部更新
-import { Dialog } from 'antd-mini/es/Dialog';
-
 Page({
   data: {
     list: [],
@@ -77,14 +75,21 @@ Page({
     const index = this.data.list.findIndex((it) => it.id === id);
     const text = e.text;                           // 动作文案字段以安装版本为准
     if (text === '删除') {
-      Dialog.confirm({ title: '删除消息', content: '删除后不可恢复', confirmText: '删除', onConfirm: () => this.remove(id) });
+      // 滑动删除误触率高，必须二次确认（原生确认框，不引入受控 Dialog）
+      my.confirm({
+        title: '删除消息',
+        content: '删除后不可恢复',
+        confirmButtonText: '删除',
+        success: (res) => { if (res.confirm) this.remove(id); },
+      });
       return;
     }
     this.setData({ [`list[${index}].unread`]: false });   // 局部路径更新
   },
   remove(id) {
     my.request({ url: `/api/message/${id}`, method: 'DELETE' })
-      .then(() => this.setData({ list: this.data.list.filter((it) => it.id !== id) }));
+      .then(() => this.setData({ list: this.data.list.filter((it) => it.id !== id) }))
+      .catch(() => my.showToast({ content: '删除失败，请重试', duration: 2000 }));
   },
 });
 ```

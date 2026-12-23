@@ -8,6 +8,8 @@ summary: 通过切换 display 控制显隐，保留 DOM 与组件状态
 
 # `v-show`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 通过内联 `display: none` 控制元素显隐，元素始终保留在 DOM 中，组件实例不会被销毁。
 属于内置指令，适合频繁切换的显隐场景，与 `v-if` 的销毁重建形成对比。

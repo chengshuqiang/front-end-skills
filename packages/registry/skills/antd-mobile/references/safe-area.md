@@ -8,6 +8,8 @@ summary: 为刘海屏与手势条留出安全区占位，替代写死的 padding
 
 # `SafeArea`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 在支持 `viewport-fit=cover` 的机型上为顶部刘海与底部手势条留出空间，避免固定底栏、TabBar、悬浮按钮被系统 UI 覆盖。它以一块自适应高度的占位元素实现，内部使用 `env(safe-area-inset-*)` 变量。与手写 `padding-bottom` 相比，它在无刘海机型上高度自动为 0，不会白白留白。
 

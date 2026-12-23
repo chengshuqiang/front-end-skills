@@ -8,6 +8,8 @@ summary: 列表底部无限加载，loadMore 返回 Promise 且 hasMore 到底�
 
 # `InfiniteScroll`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 监听滚动到底部时触发加载更多，把分页逻辑从业务代码里抽出来。它解决了「何时该请求下一页、请求中如何防重复、到底后如何提示」三个问题。移动端信息流（商品、动态、消息）的标准加载方式，与 `PullToRefresh` 配对使用构成完整的列表页。
 

@@ -8,6 +8,8 @@ summary: 在当前副作用作用域销毁时执行清理，composable 内的通
 
 # `onScopeDispose`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 注册一个回调，在当前活动作用域（组件实例或 `effectScope`）停止时执行，用于释放资源。
 属于响应式工具 API，比 `onUnmounted` 更通用：composable 不必假设自己被组件调用。

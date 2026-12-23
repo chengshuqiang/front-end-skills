@@ -8,6 +8,8 @@ summary: 图片上传控件，upload 返回 Promise，maxCount 限制数量并�
 
 # `ImageUploader`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 上传本地图片并展示缩略图、上传进度与失败状态，支持多图、数量限制与删除。它把「选图 → 压缩 → 上传 → 回显 → 重传」这条链路封装成一个控件，业务只需要提供一个返回 Promise 的 `upload` 函数。常用于头像、身份证、评价晒图、工单附件。
 

@@ -8,6 +8,8 @@ summary: 获取当前组件实例，仅供插件与库代码访问内部能力
 
 # `getCurrentInstance`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 返回当前正在执行 `setup` 的组件实例，可用于访问 `proxy`、`appContext`、`attrs` 等内部能力。
 属于组合式 API 中的实例访问入口，主要面向插件与库作者，业务组件应避免依赖它。

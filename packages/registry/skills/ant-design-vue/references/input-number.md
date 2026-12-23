@@ -8,6 +8,8 @@ summary: 数字输入用 v-model:value 配 min/max/precision，金额固定两�
 
 # `InputNumber`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 限制用户只能输入数字，并提供步进按钮与精度控制，解决金额、数量等数值字段的非法输入问题。视觉上是带上下箭头的输入框。
 

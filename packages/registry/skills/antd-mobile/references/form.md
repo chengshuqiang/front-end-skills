@@ -8,6 +8,8 @@ summary: 表单容器与字段校验，规则写在 rules，提交只走 onFinis
 
 # `Form` / `Form.Item` / `Form.Header`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 移动端表单的统一容器：负责字段注册、值收集、校验触发与错误展示。`Form.Item` 用 `name` 绑定字段并用 `rules` 声明校验，错误提示由组件自动渲染在字段下方，业务代码不再写 `if` 判断提示。`Form` 的 `footer` 常放提交按钮，`Form.Header` 做分组标题。它是移动端录入页（地址、实名、提现）的骨架。
 

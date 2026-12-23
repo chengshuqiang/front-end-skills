@@ -8,6 +8,8 @@ summary: 在自定义 composable 中读取并更新 v-model 绑定值
 
 # `useModel`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 在独立 composable 文件中复用 `v-model` 的读写逻辑，前提是拿到组件的 `props` 对象与 prop 名。
 属于组合式与 SFC 宏相关的 API（Vue 3.4+），是 `defineModel` 在组件外的对应能力。

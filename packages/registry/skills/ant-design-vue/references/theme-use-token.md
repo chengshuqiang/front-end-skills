@@ -8,6 +8,8 @@ summary: 在自研组件里读取当前设计变量，如 token.colorPrimary 与
 
 # `theme.useToken()`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 在组件内拿到当前主题下的完整 token 对象，解决自研组件无法跟随主题变化的问题。返回值中的 `token` 是响应式的，主题切换后自动更新。
 

@@ -42,7 +42,7 @@ const { usedJSHeapSize, totalJSHeapSize, jsHeapSizeLimit } = useMemory()
 
 ## 使用规范
 
-1. SSR 安全：三者都直接读 `window`，必须在 `onMounted` 之后调用，`setup` 顶层会在服务端报错。
+1. SSR 安全：三者内部都有 `isClient` 守卫，`setup` 顶层调用不会在服务端报错，但服务端只能拿到默认值；不要用它们的值渲染首屏分支，否则会水合不一致。
 2. `useBrowserLocation` 不监听 `history.pushState` 之外的内部状态变化，`replaceState` 后 `state` 字段需重新读取，别拿它替代路由。
 3. `usePerformanceObserver` 必须在页面早期订阅才能拿到 `largest-contentful-paint` 等首屏指标，放到组件挂载后才订阅会漏采。
 4. `entryTypes` 浏览器支持不一致（`longtask` 仅 Chromium），用 `isSupported` 做降级。

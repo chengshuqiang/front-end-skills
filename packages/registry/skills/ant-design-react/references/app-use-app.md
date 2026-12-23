@@ -8,6 +8,8 @@ summary: 在组件内获取跟随主题与语言的提示、通知与确认框�
 
 # `App.useApp()`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 在任意业务组件里拿到 `message`、`notification`、`modal` 的实例，这些实例会读取当前 `ConfigProvider` 的主题与语言。视觉上不渲染内容，只返回三个可调用的 API 对象。
 

@@ -8,6 +8,8 @@ summary: 在 script 中操作表单的入口，创建后调用 validateFields �
 
 # `Form.useForm()`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 在 `<script setup>` 中获取表单实例，用于主动校验、重置、赋值与滚动定位，解决模板 `ref` 在组合式函数里难以传递的问题。不渲染任何内容。
 

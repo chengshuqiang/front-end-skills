@@ -8,6 +8,8 @@ summary: 在应用实例上注册全局自定义指令，供所有模板以 v- �
 
 # `app.directive`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 注册全局自定义指令，注册后所有组件模板都能以 `v-xxx` 使用，用于封装对 DOM 的底层操作。
 属于全局 API 中的应用实例方法，替代 Vue 2 的 `Vue.directive`，只在当前 app 内生效。

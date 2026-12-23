@@ -1,7 +1,7 @@
 # Vue 3 目录
 
 > 选型索引：先在本文件确认「用哪个」，再打开 `references/<file>.md` 看该条目的完整规范。
-> 本 skill 何时使用：Vue 3 开发规范与 API 用法：响应式 API（ref/shallowRef/reactive/computed/watch/toRefs...）、组合式 API（provide/inject/useTemplateRef/useModel/useId）、SFC 宏（defineProps/defineEmits
+> 何时使用、通用规范、代码模板与自检清单见 [SKILL.md](SKILL.md)；本文件只负责"用哪个"，具体写法见对应 reference。
 
 ## 全局 API
 
@@ -17,13 +17,17 @@
 | `cloneVNode` | 需要给已有 vnode 追加属性时先克隆 | [clone-vnode.md](references/clone-vnode.md) |
 | `createApp` | 入口创建应用，链式 .use() 后 mount('#app') | [create-app.md](references/create-app.md) |
 | `createSSRApp` | SSR/同构项目入口用它替代 createApp | [create-ssrapp.md](references/create-ssrapp.md) |
+| `createVNode` | 需要精确控制 props 与插槽对象时用它，是 h 的底层实现，不做归一化 | [create-vnode.md](references/create-vnode.md) |
+| `defineComponent` | 在 .ts 中定义组件时包一层获得类型推导，script setup 场景不需要 | [define-component.md](references/define-component.md) |
 | `defineCustomElement` | 把组件导出为 Web Component 供外部使用 | [define-custom-element.md](references/define-custom-element.md) |
 | `h` | 渲染函数、编程式组件、插槽透传时用 h(Comp, props, slots) | [h.md](references/h.md) |
 | `isVNode` | 判断插槽内容是否是 vnode | [is-vnode.md](references/is-vnode.md) |
 | `mergeProps` | 合并默认属性与透传属性（class/style 会自动合并） | [merge-props.md](references/merge-props.md) |
+| `render` | 命令式把 vnode 渲染到容器，render(null, el) 卸载；无应用上下文 | [render.md](references/render.md) |
 | `resolveComponent` | 渲染函数里按注册名解析组件 | [resolve-component.md](references/resolve-component.md) |
 | `resolveDirective` | 渲染函数里解析指令，未注册返回 undefined | [resolve-directive.md](references/resolve-directive.md) |
 | `version` | 做版本兼容分支（如判断是否支持 3.5 API） | [version.md](references/version.md) |
+| `Fragment` / `Text` / `Comment` / `Static` | 特殊 vnode 类型符号：多根节点用 Fragment 且子节点带 key，其余三种业务基本不用 | [vnode-types.md](references/vnode-types.md) |
 | `withDirectives` | 渲染函数里给 vnode 挂指令，withDirectives(vnode, [[dir, value]]) | [with-directives.md](references/with-directives.md) |
 
 ## 内置组件
@@ -59,6 +63,7 @@
 | 组件 / API | 用途摘要 | 文件 |
 | --- | --- | --- |
 | `customRef` | 需要自定义 get/set（防抖、校验、日志）时用，返回 { get, set } | [custom-ref.md](references/custom-ref.md) |
+| `effect` / `stop` / `pauseTracking` | 底层副作用与依赖收集开关，仅库代码使用，必须用 effectScope 归组并 stop | [effect.md](references/effect.md) |
 | `effectScope` | 在组件外批量创建并统一停止副作用时用，scope.run() 后 scope.stop() | [effect-scope.md](references/effect-scope.md) |
 | `getCurrentScope` | 库代码判断是否处于活动 scope，决定是否告警 | [get-current-scope.md](references/get-current-scope.md) |
 | `isProxy` | 判断值是否已被 reactive/readonly 包装，避免二次代理 | [is-proxy.md](references/is-proxy.md) |
@@ -67,6 +72,7 @@
 | `isRef` | 编写通用工具函数时判断入参是否 ref，再决定取值方式 | [is-ref.md](references/is-ref.md) |
 | `markRaw` | 第三方实例、纯数据大对象标记跳过代理 | [mark-raw.md](references/mark-raw.md) |
 | `onScopeDispose` | composable 内部登记清理逻辑，比 onUnmounted 更利于复用 | [on-scope-dispose.md](references/on-scope-dispose.md) |
+| `toRaw` | 取回代理背后的原始对象，用于交给第三方库或比较引用，改它不会触发更新 | [to-raw.md](references/to-raw.md) |
 | `toRef` | 从 props 或 reactive 中取单个属性并保持响应，如 toRef(props, 'id') | [to-ref.md](references/to-ref.md) |
 | `toRefs` | 解构 reactive 或 props 前必须用它，保证解构后仍响应 | [to-refs.md](references/to-refs.md) |
 | `toValue` | 3.3+ 编写通用 composable 时统一处理「值/ref/getter」入参 | [to-value.md](references/to-value.md) |
@@ -100,6 +106,7 @@
 | `useId` | 生成 SSR 稳定的唯一 id，用于 label for 与 aria-* 关联 | [use-id.md](references/use-id.md) |
 | `useModel` | 在 composable 中消费 v-model，需传 props 对象与 prop 名 | [use-model.md](references/use-model.md) |
 | `useSlots` | 需要编程式判断插槽是否存在时用，如 useSlots().default | [use-slots.md](references/use-slots.md) |
+| `useSSRContext` | 服务端 setup 中取当前请求的 SSR 上下文，向 HTML 模板注入首屏数据，客户端返回 undefined | [use-ssr-context.md](references/use-ssr-context.md) |
 | `useTemplateRef` | 3.5+ 获取模板引用，useTemplateRef<HTMLInputElement>('input')，返回 ref | [use-template-ref.md](references/use-template-ref.md) |
 
 ## 生命周期

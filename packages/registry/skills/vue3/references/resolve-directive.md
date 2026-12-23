@@ -8,6 +8,8 @@ summary: 在渲染函数中按注册名解析自定义指令，配合 withDirect
 
 # `resolveDirective`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 在渲染函数里按名字查找已注册的自定义指令，得到指令定义对象后交给 `withDirectives` 挂载。
 属于全局 API 中的渲染辅助函数，仅服务于手写渲染函数场景，模板中由编译器自动完成。

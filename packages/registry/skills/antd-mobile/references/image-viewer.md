@@ -8,6 +8,8 @@ summary: 全屏查看大图的浮层，多图浏览用 ImageViewer.Multi 并支�
 
 # `ImageViewer`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 点击缩略图后全屏查看原图，支持双指缩放、拖动查看细节。`ImageViewer` 看单张，`ImageViewer.Multi` 看一组图（商品图集、聊天图片、证件照）。它解决了移动端「缩略图看不清必须放大」的核心诉求，并统一了关闭手势与遮罩行为。
 

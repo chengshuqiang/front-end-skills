@@ -1,11 +1,13 @@
 # Ant Design Charts 目录
 
 > 选型索引：先在本文件确认「用哪个」，再打开 `references/<file>.md` 看该条目的完整规范。
-> 本 skill 何时使用：Ant Design Charts 开发规范：Line/Area/Column/Bar/Pie/Scatter/Radar/DualAxes/Heatmap/WordCloud 等统计图表、Graph/FlowGraph/OrganizationGraph 等关系图、ChoroplethMap/BubbleMap 等地
+> 何时使用、通用规范、代码模板与自检清单见 [SKILL.md](SKILL.md)；本文件只负责"用哪个"，具体写法见对应 reference。
 
-## 适用场景
+## 使用顺序
 
-本文规定"什么时候用哪个图、配置怎么写、什么不能写"。未列出的属性以安装版本官方文档为准，不要凭记忆补参数。
+1. 在下方分类中按业务意图锁定条目。
+2. 打开该条目对应的 `references/<file>.md`，按"用途 / 何时使用 / 关键 API / 使用规范 / 反例 / 示例"实施。
+3. 完成后对照 [SKILL.md](SKILL.md) 的自检清单逐条确认。
 
 ## G2 配置项：坐标轴、交互与外观
 
@@ -17,7 +19,7 @@
 | `interaction` | 鼠标/触摸交互，如 { tooltip: { crosshairs: true }, brushXHighlight: true } | [interaction.md](references/interaction.md) |
 | `legend` / `tooltip` | 图例位置与提示框内容 | [legend.md](references/legend.md) |
 | `slider` / `scrollbar` | 时间轴缩略滑块 / 横向滚动条，用于类目多或时间跨度长 | [slider.md](references/slider.md) |
-| `theme` | { type: 'classic' \ | [theme.md](references/theme.md) |
+| `theme` | 内置主题切换，按 { type: 'classic' } / { type: 'classicDark' } 切换整套配色与字号 | [theme.md](references/theme.md) |
 
 ## 高级组合
 
@@ -78,6 +80,7 @@
 | `CirclePacking` | 层级数据的占比（父节点包住子节点） | [circle-packing.md](references/circle-packing.md) |
 | `Liquid` | 单一百分比水位（达标率、容量占用） | [liquid.md](references/liquid.md) |
 | `Pie` | 占比图，类别 ≤ 6 | [pie.md](references/pie.md) |
+| `Rose` | 玫瑰图：角度表占比、半径表量级，类目 ≤ 8 且先排序 | [rose.md](references/rose.md) |
 | `Sunburst` | 两层以上层级占比，需要下钻观感 | [sunburst.md](references/sunburst.md) |
 | `Treemap` | 类目较多且带层级的面积占比 | [treemap.md](references/treemap.md) |
 | `Venn` | 2~3 个集合的交集大小 | [venn.md](references/venn.md) |
@@ -97,6 +100,7 @@
 
 | 组件 / API | 用途摘要 | 文件 |
 | --- | --- | --- |
+| `DecompositionTreeGraph` | 指标分解树：data 传单根节点逐层拆解总量，节点显示数值与占比 | [decomposition-tree-graph.md](references/decomposition-tree-graph.md) |
 | `FishboneDiagram` | 因果分析（人、机、料、法、环） | [fishbone-diagram.md](references/fishbone-diagram.md) |
 | `FlowGraph` | 流程编排、审批链路，节点有明确上下游方向 | [flow-graph.md](references/flow-graph.md) |
 | `Graph` | 通用关系图，data 传 nodes / edges，样式通过配置项与节点字段映射 | [graph.md](references/graph.md) |

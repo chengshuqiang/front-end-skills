@@ -8,6 +8,8 @@ summary: 等待异步组件或异步 setup 完成，期间展示 fallback 占位
 
 # `Suspense`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 组件树中存在异步依赖（`async setup` 或异步组件）时，先渲染 `#fallback`，就绪后渲染 `#default`。
 属于内置组件，用于统一处理首屏异步数据加载态。该组件在官方文档中仍标记为实验性，API 可能变化，使用前确认安装版本。

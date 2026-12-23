@@ -8,6 +8,8 @@ summary: 命令式底部动作面板，actions 项需含 key、text 并自行关
 
 # `ActionSheet.show({ actions })`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 在业务回调里直接弹出底部动作面板，不需要提前在 JSX 里挂载 `<ActionSheet>` 并维护 `visible`。适合散落在多处的「更多操作」场景：分享、切换账号、列表行操作。参数与组件式 `ActionSheet` 一致，`actions` 描述每个可选动作。
 

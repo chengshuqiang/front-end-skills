@@ -64,8 +64,6 @@ onChange(files) { this.setData({ files }); this.upload(files); }
 
 ```js
 // pages/invoice-file/index.js：选择后立即校验类型与大小
-import { Toast } from 'antd-mini/es/Toast';
-
 Page({
   data: { files: [] },
   onFilesChange(list) {
@@ -73,8 +71,8 @@ Page({
     const files = [];
     for (const f of list) {
       const ext = (f.name || '').split('.').pop().toLowerCase();
-      if (!allow.includes(ext)) { Toast.show({ content: `仅支持 ${allow.join('/')}`, duration: 2000 }); continue; }
-      if (f.size > 10 * 1024 * 1024) { Toast.show({ content: '单个文件不能超过 10MB', duration: 2000 }); continue; }
+      if (!allow.includes(ext)) { my.showToast({ content: `仅支持 ${allow.join('/')}`, duration: 2000 }); continue; }
+      if (f.size > 10 * 1024 * 1024) { my.showToast({ content: '单个文件不能超过 10MB', duration: 2000 }); continue; }
       files.push(f);
     }
     this.setData({ files });

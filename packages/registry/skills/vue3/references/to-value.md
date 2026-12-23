@@ -8,6 +8,8 @@ summary: 统一取普通值、ref 或 getter 的当前值，简化入参处理
 
 # `toValue`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 接收普通值、`ref` 或 getter 函数，统一返回其当前值，省去手写多层判断。
 属于响应式工具 API（Vue 3.3+），是编写宽松入参 composable 的推荐方式。

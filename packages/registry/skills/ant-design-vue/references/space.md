@@ -8,6 +8,8 @@ summary: 行内元素间距统一用 Space 的 size，方向用 direction 控制
 
 # `Space`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 为一组行内元素设置统一间距，解决手写 `margin` 导致首尾多余空白与间距不一致的问题。视觉上只是间距容器，不产生额外装饰。
 

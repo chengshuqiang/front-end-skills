@@ -8,6 +8,8 @@ summary: 文件上传用 before-upload 校验类型与大小，custom-request �
 
 # `Upload`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 选择并上传文件，展示进度与结果，解决附件、头像、批量导入等文件处理问题。视觉上是按钮或拖拽区加文件列表。
 

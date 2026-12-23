@@ -8,6 +8,8 @@ summary: 聚合包，一次引入统计图、关系图与地图，体积最大�
 
 # `@ant-design/charts`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 
 `@ant-design/charts` 是把 `@ant-design/plots`（统计图）、`@ant-design/graphs`（关系图）、`@ant-design/maps`（地图）三层能力合并导出的聚合包，`import { Line, Graph, ChoroplethMap } from '@ant-design/charts'` 即可同时拿到三类组件。它解决的是"同一页面既要统计图又要关系图/地图"的导入便利问题，代价是打包体积与依赖数量显著增加。

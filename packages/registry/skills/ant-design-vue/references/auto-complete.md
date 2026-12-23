@@ -8,6 +8,8 @@ summary: 输入联想下拉，v-model:value 绑文本，远程联想在 search �
 
 # `AutoComplete`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 在输入框下方提供候选词，帮助补全输入，同时仍允许录入任意自由文本。视觉上等同 `Input` 加浮动列表，与 `Select` 的区别是值可以是列表外的内容。
 

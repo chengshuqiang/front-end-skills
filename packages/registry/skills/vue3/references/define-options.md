@@ -8,6 +8,8 @@ summary: 在 script setup 中声明组件选项，如 name、inheritAttrs
 
 # `defineOptions`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 在 `<script setup>` 中声明 `name`、`inheritAttrs`、`customOptions` 等普通组件选项。
 属于 SFC 编译宏（Vue 3.3+），替代为声明一个选项而额外写 `<script>` 块的做法。

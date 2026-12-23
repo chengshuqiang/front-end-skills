@@ -8,6 +8,8 @@ summary: 统一图表主题配色与字号，内置 classic 与 classicDark 两�
 
 # `theme`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 
 `theme` 是全局外观配置，用 `{ type: 'classic' }` 或 `{ type: 'classicDark' }` 切换整套配色与文字样式。它影响色板、背景、坐标轴与图例的默认颜色，是让图表与产品设计系统（亮色/暗色）保持一致的最省事方式。在 config 里它属于"整图级"设置，优先级低于具体的 `scale.color` / `style`。

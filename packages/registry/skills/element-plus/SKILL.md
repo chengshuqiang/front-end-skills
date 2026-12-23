@@ -18,6 +18,13 @@ docs: https://element-plus.org/zh-CN/component/overview.html
 - 需要定制主题、切换暗色、配置国际化，或用按需引入减小产物体积。
 - 需要清理实例方法（表格勾选、树节点、表单重置）导致的状态残留。
 
+## 使用流程
+
+1. 先确认项目安装的包与主版本（查 `package.json` 与 lock 文件），不同大版本的 API 不通用。
+2. 在本 skill 的 [index.md](index.md) 按业务意图锁定条目，再打开对应的 `references/<file>.md`，不要一次性读全部。
+3. 按该条目的"关键 API / 使用规范"写代码；属性名、事件名、导出名以安装版本的官方文档为准，不凭记忆补参数。
+4. 完成后逐条对照本文件"自检清单"，并跑项目自身的类型检查、Lint 与构建。
+
 ## 通用规范
 
 1. **引入方式**：全量 `app.use(ElementPlus)` 与按需 `unplugin-vue-components` + `ElementPlusResolver` 只能二选一；按需模式下服务式 API 需额外 `import 'element-plus/es/components/message/style/css'`。
@@ -26,20 +33,20 @@ docs: https://element-plus.org/zh-CN/component/overview.html
 4. **状态**：请求的 `loading` 必须在 `finally` 中复位；按钮异步操作绑 `:loading`，避免重复提交；空态交给 `#empty` 插槽。
 5. **错误处理**：`form.validate()` 与 `ElMessageBox.confirm()` 失败即 reject，必须 `try/catch`，`catch` 里静默 `return`，不要 `catch` 后继续发请求。
 6. **表单一致性**：`el-form :model`、`el-form-item prop`、控件 `v-model` 三者字段名必须完全一致；动态必填在 `rules` 里用 validator 按条件判断，而不是靠 `v-if` 删掉表单项。
-7. **表格约定**：`row-key` 必填且业务唯一；服务端分页使用受控 `v-model:current-page`/`v-model:page-size`/`:total`；列宽优先 `min-width` 而非固定 `width`。
+7. **表格约定**：`row-key` 必填且业务唯一；服务端分页用受控 `:current-page`/`:page-size`/`:total`（或 `v-model` 绑定），分页事件里回写参数再请求；列宽优先 `min-width` 而非固定 `width`。
 8. **性能**：超过 1000 行改用 `TableV2`（虚拟滚动），超长下拉改用 `SelectV2`，大表单分步渲染；表格 `#default` 插槽内禁止做重计算。
 9. **主题**：只改 CSS 变量（`--el-color-primary`、`--el-border-radius-base`）或用 `ConfigProvider`；禁止覆盖 `.el-*` 内部类；暗色通过 `html.dark` 切换。
 10. **国际化与可访问性**：根节点包 `<el-config-provider :locale="zhCn">`（`zhCn` 来自 `element-plus/es/locale/lang/zh-cn`）；纯图标按钮必须补 `aria-label`。
 
 ## 组件 / API 目录
 
-共 97 个条目，已拆分为 `references/` 下的单文件：**先读 [index.md](index.md) 选型，再按需打开对应文件**，不要一次性读取全部。
+共 101 个条目，已拆分为 `references/` 下的单文件：**先读 [index.md](index.md) 选型，再按需打开对应文件**，不要一次性读取全部。
 
 | 分类 | 条目数 |
 | --- | --- |
-| 基础 / 布局 / 配置 | 10 |
-| 表单（Form） | 22 |
-| 数据展示 | 24 |
+| 基础 / 布局 / 配置 | 12 |
+| 表单（Form） | 23 |
+| 数据展示 | 25 |
 | 导航 | 12 |
 | 反馈 | 11 |
 | 指令与服务式 API | 6 |
@@ -59,7 +66,7 @@ import { ElMessage, ElMessageBox } from 'element-plus';
 const formRef = ref<FormInstance>(); // 模板引用必须标注实例类型
 const tableRef = ref<TableInstance>();
 const loading = ref(false);
-const rows = ref<Order[]>([]);
+const rows = ref<Order[]>([]); // Order 来自模块 type.ts，不在 .vue 里重复定义
 const total = ref(0);
 const query = reactive({ keyword: '', page: 1, size: 20 });
 const rules: FormRules = { keyword: [{ required: true, message: '请输入关键词', trigger: 'blur' }] };
@@ -80,12 +87,29 @@ async function submit() {
   await api.create({ ...query });
   ElMessage.success('创建成功');
   tableRef.value?.clearSelection(); // 刷新前清理旧勾选
-  fetchList();
+  await fetchList();
 }
 
 async function remove(id: string) {
-  try { await ElMessageBox.confirm('确认删除？', '提示', { type: 'warning' }); } catch { return; }
-  await api.remove(id); // 取消/关闭都会 reject，已在上一行捕获
+  try {
+    await ElMessageBox.confirm('确认删除？删除后不可恢复', '提示', { type: 'warning' });
+  } catch {
+    return; // 取消与右上角关闭都会 reject，必须捕获后直接返回
+  }
+  try {
+    await api.remove(id);
+    ElMessage.success('已删除');
+    query.page = 1; // 删除后回到第一页重查，避免当前页被删空
+    await fetchList();
+  } catch (error) {
+    ElMessage.error((error as Error).message); // 请求失败要给出可见反馈
+  }
+}
+
+function handlePaginationChange(page: number, size: number) {
+  query.page = size === query.size ? page : 1; // 改页大小回第一页，避免页码越界
+  query.size = size;
+  fetchList();
 }
 </script>
 
@@ -100,7 +124,13 @@ async function remove(id: string) {
       <template #default="{ row }"><el-button link type="danger" @click="remove(row.id)">删除</el-button></template>
     </el-table-column>
   </el-table>
-  <el-pagination v-model:current-page="query.page" v-model:page-size="query.size" :total="total" layout="total, prev, pager, next" @change="fetchList" />
+  <el-pagination
+    :current-page="query.page"
+    :page-size="query.size"
+    :total="total"
+    layout="total, sizes, prev, pager, next"
+    @change="handlePaginationChange"
+  />
 </template>
 ```
 

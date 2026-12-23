@@ -8,6 +8,8 @@ summary: 轻提示，Toast.show 必须传 duration 并在卸载前完成调用
 
 # `Toast`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 展示一条不打断操作的轻量提示：操作成功、失败原因、轻量警告。它以命令式 API 调用（`Toast.show`），无需在 JSX 里维护可见状态，适合散落在业务回调里的反馈。与之配套的还有 `Toast.clear()`（主动关闭）与 `Toast.show` 的配置项。
 

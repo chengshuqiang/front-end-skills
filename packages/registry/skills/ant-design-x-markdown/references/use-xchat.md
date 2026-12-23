@@ -8,6 +8,8 @@ summary: 把 useXChat 的消息状态映射到 XMarkdown 的 content 与 streami
 
 # `useXChat`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 
 `useXChat` 管理消息数组与请求状态，`XMarkdown` 只负责渲染正文，两者的接缝是 `status` 与 `message` 两个字段。接错了就会出现"已结束的消息还在流式""半截表格永远收不了尾""message 是对象时渲染直接报错"这类问题。

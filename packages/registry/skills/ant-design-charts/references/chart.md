@@ -8,6 +8,8 @@ summary: 直写 G2 原生 spec 的兜底入口，用于 plots 未封装的图形
 
 # `Chart`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 
 `Chart` 是 plots 提供的底层入口，直接把 G2 原生 spec（`mark` + `encode` + `scale` 等）交给渲染器，绕过封装组件的默认映射。它适合 plots 没有对应组件的图形，例如自定义 mark 组合、特殊的坐标变换、需要精细控制 layer 的场景。代价是没有组件级的类型提示与默认值，样式与交互全部要自己给。

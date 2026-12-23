@@ -8,6 +8,8 @@ summary: 独立分页器用受控 current 与 pageSize 配后端 total，在 cha
 
 # `Pagination`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 在数据超过一屏时提供翻页与每页条数控制，解决长列表浏览与分段请求的问题。视觉上是页码按钮加条数选择器。
 

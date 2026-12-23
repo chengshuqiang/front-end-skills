@@ -1,7 +1,7 @@
 # Ant Design X 目录
 
 > 选型索引：先在本文件确认「用哪个」，再打开 `references/<file>.md` 看该条目的完整规范。
-> 本 skill 何时使用：@ant-design/x 开发规范与用法：Bubble/Bubble.List、Sender、Conversations、Prompts、Welcome、Attachments、ThoughtChain、Suggestion、Actions、FileCard、Folder、CodeHighlighter、Mermai
+> 何时使用、通用规范、代码模板与自检清单见 [SKILL.md](SKILL.md)；本文件只负责"用哪个"，具体写法见对应 reference。
 
 ## 推理与工具
 
@@ -38,7 +38,7 @@
 
 | 组件 / API | 用途摘要 | 文件 |
 | --- | --- | --- |
-| `useXAgent({ request })` | 只管请求：request({ message }, { onUpdate, onSuccess, onError }) 里发请求，流式片段用 onUpdate(累计全量文本) 推… | [use-xagent-request.md](references/use-xagent-request.md) |
+| `useXAgent({ request })` | 只负责一次请求怎么发，把流式片段、成功与失败回传给上层，不保存消息 | [use-xagent-request.md](references/use-xagent-request.md) |
 | `useXChat({ agent })` | 只管会话状态：返回 messages、onRequest、setMessages、isRequesting | [use-xchat-agent.md](references/use-xchat-agent.md) |
 | `useXProvider` | 读取 XProvider 下发的主题与配置，供自定义包裹组件复用 | [use-xprovider.md](references/use-xprovider.md) |
 | `XProvider` | 全应用最外层唯一实例 | [xprovider.md](references/xprovider.md) |

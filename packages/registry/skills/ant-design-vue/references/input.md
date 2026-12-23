@@ -8,6 +8,8 @@ summary: 文本输入用 v-model:value 双向绑定，配 allow-clear 与 maxlen
 
 # `Input`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 接收单行文本、密码、搜索等键盘输入，解决数据录入的基本需求。视觉上是带边框的输入框，可带前后缀、图标与清除按钮。
 

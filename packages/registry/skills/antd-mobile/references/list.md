@@ -8,6 +8,8 @@ summary: 移动端最常用的行列表，用 prefix、description、extra、arr
 
 # `List` / `List.Item`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 移动端页面的基础结构单元：设置项、订单、通讯录、表单条目几乎都长成「左侧标题 + 右侧值 + 箭头」。`List` 提供统一的行高、行分隔线、分组标题，`List.Item` 用 `prefix`、`description`、`extra`、`arrow` 四个插槽覆盖绝大多数行场景。配合 `PullToRefresh`、`InfiniteScroll`、`SwipeAction` 构成标准列表页。
 

@@ -8,6 +8,8 @@ summary: 判断值是否为 readonly 或 shallowReadonly 创建的只读代理
 
 # `isReadonly`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 检测一个值是否为 `readonly` / `shallowReadonly` 产生的只读代理，用于库代码避免重复包装。
 属于响应式工具 API，常与 `isProxy`、`isReactive` 配合判断对象形态。

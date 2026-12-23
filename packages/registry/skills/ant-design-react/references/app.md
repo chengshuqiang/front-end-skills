@@ -8,6 +8,8 @@ summary: 应用级上下文容器，为全局提示提供主题与语言上下�
 
 # `App`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 在应用根部包一层上下文容器，使 `message`、`notification`、`modal` 能读取当前主题、语言与 `ConfigProvider` 配置。视觉上没有额外元素，只提供一份静态方法无法获得的上下文。
 

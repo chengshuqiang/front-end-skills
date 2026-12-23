@@ -8,6 +8,8 @@ summary: 折叠面板用 v-model:activeKey 受控，手风琴模式 accordion �
 
 # `Collapse`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 把多组内容收进可展开的面板，降低页面纵向长度，解决信息分组与按需查看的问题。视觉上是一列带箭头的标题条，展开后显示内容区。
 

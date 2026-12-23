@@ -8,6 +8,8 @@ summary: 堆叠、分组、百分比三种多系列排布模式，三者互斥�
 
 # `stack` / `group` / `percent`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 
 这三个键决定多系列柱/条/面积在坐标上的排布方式：`stack` 让系列在同一个基线上向上累加，`group` 让系列在类目内并排，`percent` 把累加结果归一化成占比。它们只在存在 `colorField`（1.x 为 `seriesField`）分组时才有意义，且三者互斥。选错会让图表语义完全改变。

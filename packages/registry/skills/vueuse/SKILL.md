@@ -18,12 +18,19 @@ docs: https://vueuse.org/functions.html
 - 需要判断某个能力该用 `@vueuse/core` 还是 `@vueuse/integrations`、`@vueuse/router`、`@vueuse/motion` 扩展包。
 - 需要评估 `useFetch`/`useAsyncState` 是否够用，还是应该引入 TanStack Query 等请求层。
 
+## 使用流程
+
+1. 先确认项目安装的包与主版本（查 `package.json` 与 lock 文件），不同大版本的 API 不通用。
+2. 在本 skill 的 [index.md](index.md) 按业务意图锁定条目，再打开对应的 `references/<file>.md`，不要一次性读全部。
+3. 按该条目的"关键 API / 使用规范"写代码；属性名、事件名、导出名以安装版本的官方文档为准，不凭记忆补参数。
+4. 完成后逐条对照本文件"自检清单"，并跑项目自身的类型检查、Lint 与构建。
+
 ## 通用规范
 
 1. **引入方式**：只从 `@vueuse/core` 具名导入；扩展能力分别来自 `@vueuse/integrations`、`@vueuse/router`、`@vueuse/motion`，禁止从 `@vueuse/core` 猜路径导入。
 2. **优先复用**：事件监听、定时器、观察器一律用 VueUse 实现（自带 `stop()`/自动清理），不要再手写 add/remove。
 3. **返回值处理**：解构时必须只取需要的部分（`const { height } = useElementSize(el)`），浮层/观察器类要显式接住 `stop`/`pause`。
-4. **SSR 安全**：涉及 `window`/`document`/`localStorage` 的 composable 都放在 `onMounted` 之后调用或使用其 `ssr` 选项，禁止在 `setup` 顶层直接读浏览器 API。
+4. **SSR 安全**：VueUse 的 composable 大多内置 `isClient` 守卫，可以直接在 `setup` 调用，不要为了"安全"统一挪到 `onMounted`（那样会丢失自动清理与初始值）；真正禁止的是在 `setup` 顶层直接访问 `window`/`document`/`localStorage`，这类自定义逻辑要先用 `isClient` 判断或放进 `onMounted`。
 5. **作用域**：在组件 `setup` 之外（工具函数、路由守卫、Pinia action）调用时必须显式 `effectScope()` 包裹并在合适时机 `stop()`。
 6. **类型**：给 `useTemplateRef`/`ref` 补泛型（`useTemplateRef<HTMLElement>('wrap')`），不用 `any` 承接返回值。
 7. **性能**：`useStorage` 不存大对象；`useIntersectionObserver`/`useResizeObserver` 一次即止场景触发后立即 `stop()`；高频回调必须再包一层 `useDebounceFn`。
@@ -33,21 +40,21 @@ docs: https://vueuse.org/functions.html
 
 ## 组件 / API 目录
 
-共 83 个条目，已拆分为 `references/` 下的单文件：**先读 [index.md](index.md) 选型，再按需打开对应文件**，不要一次性读取全部。
+共 91 个条目，已拆分为 `references/` 下的单文件：**先读 [index.md](index.md) 选型，再按需打开对应文件**，不要一次性读取全部。
 
 | 分类 | 条目数 |
 | --- | --- |
-| State 状态 | 7 |
+| State 状态 | 9 |
 | Elements 元素 | 8 |
-| Browser 浏览器 | 14 |
+| Browser 浏览器 | 17 |
 | Sensors 传感器 / 输入 | 12 |
-| Animation 动画 / 定时 | 4 |
+| Animation 动画 / 定时 | 5 |
 | Watch 监听 | 5 |
 | Reactivity 响应式 | 7 |
-| Component 组件 | 6 |
+| Component 组件 | 7 |
 | Array 数组 | 4 |
 | Time 时间 | 3 |
-| Utilities 工具 | 8 |
+| Utilities 工具 | 9 |
 | Network 网络 | 2 |
 | 扩展包 | 3 |
 
@@ -108,7 +115,7 @@ useEventListener(window, 'scroll', onScroll, { passive: true });
 | --- | --- | --- |
 | 页面切换后定时器/监听仍在跑 | 在组件外调用 composable，没有自动清理 | 用 `effectScope()` 包裹并 `stop()`，或改用 `useEventListener` |
 | 曝光埋点重复上报几十次 | `useIntersectionObserver` 触发后没停 | 回调内调用返回的 `stop()` |
-| SSR 报 `window is not defined` | 在 `setup` 顶层调用浏览器 API 类 composable | 放到 `onMounted` 内或用 `ssr` 选项 |
+| SSR 报 `window is not defined` | 在 `setup` 顶层直接访问 `window`/`document`，或引入的第三方库未做守卫 | 用 `isClient` 判断或移到 `onMounted`；VueUse composable 本身已内置 SSR 守卫 |
 | 搜索框首次进入不发请求 | `refDebounced` 初始值不触发 | 给 `watch` 加 `{ immediate: true }` |
 | 翻页时列表闪烁、显示旧数据 | 用 `useAsyncState` 做分页列表 | 改显式 loading + 递增序号丢弃过期响应 |
 | 存了 5000 条数据后页面卡顿 | `useStorage` 同步序列化 localStorage | 改 `useIDBKeyval`，或只存 id 列表 |
@@ -121,7 +128,7 @@ useEventListener(window, 'scroll', onScroll, { passive: true });
 
 - [ ] 事件监听统一用 `useEventListener`，没有手写 add/remove
 - [ ] 所有观察器（intersection/resize/mutation）都有 `stop()` 路径
-- [ ] SSR 项目确认浏览器 API 都在 `onMounted` 之后调用
+- [ ] SSR 项目确认 `setup` 顶层没有直接访问 `window`/`document`/`localStorage`（VueUse 自身已做守卫）
 - [ ] `useStorage` 未存大对象，大数组已改用 `useIDBKeyval`
 - [ ] 组件外调用 composable 时用 `effectScope` 管理生命周期
 - [ ] 分页列表与需要缓存的请求未误用 `useAsyncState`/`useFetch`

@@ -8,6 +8,8 @@ summary: 在组件内向所有后代注入依赖，替代多层 props 透传
 
 # `provide`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 在组件 `setup` 中注册一份依赖，任意深度的后代都能用 `inject` 读取。
 属于组合式 API 中的依赖注入提供端，与 `inject` 配对，解决跨多层传参的问题。

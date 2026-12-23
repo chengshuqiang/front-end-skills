@@ -8,6 +8,8 @@ summary: 在组件外以应用上下文执行回调，使 inject 能取到应用
 
 # `app.runWithContext`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 在组件 `setup` 之外执行回调，并把当前应用上下文设为活动上下文，让内部的 `inject` 正常工作。
 属于全局 API，Vue 3.3+ 新增，用于 store、路由守卫、插件工厂这类拿不到组件实例的场景。

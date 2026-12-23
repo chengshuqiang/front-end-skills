@@ -8,6 +8,8 @@ summary: 在入口以函数方式预设全局 prefixCls、主题与图标前缀�
 
 # `ConfigProvider.config()`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 在应用挂载前以编程方式设置全局配置，解决「渲染树之外也要生效」的场景，例如统一类名前缀或主题变量。它不返回组件，只是写入全局默认值，后续 `ConfigProvider` 未显式传值时读取这些默认值。
 

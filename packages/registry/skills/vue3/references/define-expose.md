@@ -8,6 +8,8 @@ summary: 显式暴露组件实例上的方法与属性，供父级模板引用�
 
 # `defineExpose`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 在 `<script setup>` 中显式声明哪些成员可以通过模板引用从父组件访问。
 属于 SFC 编译宏，因为 `script setup` 默认是封闭的，不调用它父级拿不到任何内部成员。

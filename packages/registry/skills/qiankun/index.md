@@ -1,11 +1,13 @@
 # qiankun 微前端 目录
 
 > 选型索引：先在本文件确认「用哪个」，再打开 `references/<file>.md` 看该条目的完整规范。
-> 本 skill 何时使用：qiankun 微前端开发规范：registerMicroApps/start/loadMicroApp/prefetchApps/initGlobalState 等 API 的调用顺序与参数约束、生命周期钩子（beforeLoad/beforeMount/afterMount/beforeUnmount/afterU
+> 何时使用、通用规范、代码模板与自检清单见 [SKILL.md](SKILL.md)；本文件只负责"用哪个"，具体写法见对应 reference。
 
-## 适用场景
+## 使用顺序
 
-本文规定基座与子应用各自必须遵守的契约、API 调用顺序与禁区。未列出的配置项以安装版本官方文档为准，不要凭记忆传参。
+1. 在下方分类中按业务意图锁定条目。
+2. 打开该条目对应的 `references/<file>.md`，按"用途 / 何时使用 / 关键 API / 使用规范 / 反例 / 示例"实施。
+3. 完成后对照 [SKILL.md](SKILL.md) 的自检清单逐条确认。
 
 ## 路由与资源路径
 
@@ -16,6 +18,7 @@
 | `container` | 基座内承载子应用的容器选择器或 DOM | [container.md](references/container.md) |
 | `devServer CORS` | 子应用开发服务器必须 headers: { 'Access-Control-Allow-Origin': '*' } | [dev-server-cors.md](references/dev-server-cors.md) |
 | `entry` | 子应用入口地址：开发用 //localhost:8081，生产用 CDN 绝对地址 | [entry.md](references/entry.md) |
+| `getPublicPath` / `getTemplate` | start 的 2.x 高级选项：改写资源基础路径（返回值必须以 / 结尾）、幂等注入 HTML 模板内容 | [get-public-path-get-template.md](references/get-public-path-get-template.md) |
 | `publicPath` | 生产填部署绝对路径，开发填 devServer 根路径，并结合注入变量兜底 | [public-path.md](references/public-path.md) |
 
 ## 异常与工具 API

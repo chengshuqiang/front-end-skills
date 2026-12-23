@@ -8,6 +8,8 @@ summary: 读取 CSS Modules 编译后的类名映射，用于 setup 中拼接类
 
 # `useCssModule`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 返回 `<style module>` 编译出的「原始类名 → 哈希类名」映射，让脚本里也能安全使用样式类。
 属于组合式 API 中的组件实例工具，模板中可直接写 `:class="$style.title"`，脚本里则用它。

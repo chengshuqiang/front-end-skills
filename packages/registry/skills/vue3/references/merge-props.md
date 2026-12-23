@@ -8,6 +8,8 @@ summary: 合并多组 props，class/style 叠加、事件依次调用而非覆�
 
 # `mergeProps`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 把多个 props 对象合并成一个，`class` 与 `style` 会拼接，`onXxx` 事件合并为依次调用，其余属性后者覆盖前者。
 属于全局 API 中的渲染辅助函数，典型场景是把默认属性与透传属性安全合并。

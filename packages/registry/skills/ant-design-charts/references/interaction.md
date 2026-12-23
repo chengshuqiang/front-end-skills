@@ -8,6 +8,8 @@ summary: 声明式开启提示、框选高亮、缩放平移等交互，替代�
 
 # `interaction`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 
 `interaction` 是 2.x（G2 5）声明交互的配置入口，用对象或数组开启内置交互：`tooltip`（提示框）、`brushXHighlight` / `brushYHighlight`（框选高亮）、`elementHighlight`（悬浮高亮同组元素）、缩放平移等。它把过去需要手写事件监听的交互变成配置，同时也决定了大图上的性能开销。

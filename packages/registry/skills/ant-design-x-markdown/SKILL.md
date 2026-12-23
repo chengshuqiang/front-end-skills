@@ -16,6 +16,13 @@ docs: https://x.ant.design/components/x-markdown-cn
 - 需要给代码块加高亮、复制、行号，或按需渲染 Mermaid / 公式。
 - 排查"半截代码块闪动""表格错位""XSS""长会话滚动卡顿"。
 
+## 使用流程
+
+1. 先确认项目安装的包与主版本（查 `package.json` 与 lock 文件），不同大版本的 API 不通用。
+2. 在本 skill 的 [index.md](index.md) 按业务意图锁定条目，再打开对应的 `references/<file>.md`，不要一次性读全部。
+3. 按该条目的"关键 API / 使用规范"写代码；属性名、事件名、导出名以安装版本的官方文档为准，不凭记忆补参数。
+4. 完成后逐条对照本文件"自检清单"，并跑项目自身的类型检查、Lint 与构建。
+
 ## 通用规范
 1. **引入与版本**：主组件 `import { XMarkdown } from '@ant-design/x-markdown'`；该包迭代较快，props 名称以项目实际安装版本为准，改代码前先核对 `package.json` 与对应版本文档。
 2. **数据源**：`content` 只接受**原始 Markdown 字符串**；已经是 HTML 的内容不要再过一次 Markdown 渲染，也不要反向注入。
@@ -46,7 +53,7 @@ docs: https://x.ant.design/components/x-markdown-cn
 ```tsx
 // 模板 1：稳定的 components 映射——代码块高亮 + 链接安全 + 表格横向滚动
 import { XMarkdown } from '@ant-design/x-markdown';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 interface CodeProps {
   inline?: boolean;
@@ -55,10 +62,19 @@ interface CodeProps {
 }
 
 // 模块级函数：身份稳定，避免每次渲染 remount
-function CodeBlock({ inline, className, children }: CodeProps) {
+function Pre({ children }: { children?: React.ReactNode }) {
+  // 用 div 接管块级容器：复制栏这类 div 不能放进原生 pre，否则是非法嵌套
+  return <div className="md-code">{children}</div>;
+}
+
+function Code({ inline, className, children }: CodeProps) {
   const [copied, setCopied] = useState(false);
+  const timer = useRef<number | null>(null);
   const language = /language-(\w+)/.exec(className ?? '')?.[1];
   const code = String(children).replace(/\n$/, '');
+
+  // 卸载时清掉复位定时器，避免对已卸载组件 setState
+  useEffect(() => () => { if (timer.current) window.clearTimeout(timer.current); }, []);
 
   if (inline) return <code className="md-inline-code">{children}</code>;
 
@@ -74,11 +90,11 @@ function CodeBlock({ inline, className, children }: CodeProps) {
       el.remove();
     }
     setCopied(true);
-    setTimeout(() => setCopied(false), 1500);
+    timer.current = window.setTimeout(() => setCopied(false), 1500);
   }
 
   return (
-    <div className="md-code">
+    <>
       <div className="md-code__bar">
         <span>{language ?? 'text'}</span>
         <button aria-label="复制代码" onClick={copy}>{copied ? '已复制' : '复制'}</button>
@@ -87,7 +103,7 @@ function CodeBlock({ inline, className, children }: CodeProps) {
         {/* 语言未知时直接输出文本，不做高亮 */}
         <code className={className}>{code}</code>
       </pre>
-    </div>
+    </>
   );
 }
 
@@ -111,7 +127,8 @@ function Table({ children }: { children?: React.ReactNode }) {
   );
 }
 
-const mdComponents = { code: CodeBlock, a: SafeLink, table: Table };
+// pre 负责块级容器，code 区分行内与块级，避免嵌套出非法结构
+const mdComponents = { pre: Pre, code: Code, a: SafeLink, table: Table };
 
 export function Answer({ text, streaming }: { text: string; streaming: boolean }) {
   return <XMarkdown content={text} streaming={streaming} components={mdComponents} />;

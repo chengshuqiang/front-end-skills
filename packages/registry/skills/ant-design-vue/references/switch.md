@@ -8,6 +8,8 @@ summary: 开关用 v-model:checked 绑定布尔，业务值映射用 checked-val
 
 # `Switch`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 在开启与关闭两种状态间即时切换，解决「改动立即生效」的设置项交互。视觉上是圆形滑动开关。
 

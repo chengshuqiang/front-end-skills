@@ -8,6 +8,8 @@ summary: 控制入场、更新、退出三个阶段的动画类型与时长，�
 
 # `animate`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 
 `animate` 是 2.x（G2 5）的动画配置入口，接收一个对象，按 `enter` / `update` / `exit` 三个阶段指定动画类型与时长，例如 `{ enter: { type: 'growInX' } }`。它只影响图形出现与变化的过程，不参与编码，所以关掉它不会改变任何数据结论。1.x 中对应的是组件级布尔属性 `animation`。

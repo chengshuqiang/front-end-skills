@@ -16,6 +16,13 @@ docs: https://echarts.apache.org/zh/option.html
 - 需要确认某个 `option` 键或实例方法怎么用、按什么顺序调用。
 - 排查空白图表、图例/tooltip 不显示、切换页面内存上涨、resize 错乱。
 
+## 使用流程
+
+1. 先确认项目安装的包与主版本（查 `package.json` 与 lock 文件），不同大版本的 API 不通用。
+2. 在本 skill 的 [index.md](index.md) 按业务意图锁定条目，再打开对应的 `references/<file>.md`，不要一次性读全部。
+3. 按该条目的"关键 API / 使用规范"写代码；属性名、事件名、导出名以安装版本的官方文档为准，不凭记忆补参数。
+4. 完成后逐条对照本文件"自检清单"，并跑项目自身的类型检查、Lint 与构建。
+
 ## 通用规范
 1. **引入**：生产代码走 `echarts/core` + `echarts.use([...])` 按需注册；只有原型/一次性脚本才 `import * as echarts from 'echarts'`（全量包约数 MB）。
 2. **注册顺序**：所有 `echarts.use()` 必须在 `init()` 之前执行；组件（`TooltipComponent`、`LegendComponent`、`MarkLineComponent`…）与图表（`LineChart`…）分属两个入口，任何一个漏注册都会静默空白。
@@ -24,13 +31,13 @@ docs: https://echarts.apache.org/zh/option.html
 5. **生命周期**：`init` → `setOption` →（数据变化）`setOption` → `resize` → 卸载 `dispose`；`dispose` 后不得再调用任何实例方法。
 6. **尺寸**：容器必须有确定高度（`height` 不能是 `auto`），`init` 前确认 `clientHeight > 0`；用 `ResizeObserver` 监听容器而不是只监听 `window`。
 7. **数据加工**：能声明式就不手写循环——优先 `dataset` + `transform`（`filter`/`sort`/`boxplot`/`ecStat:*`），前端只做展示层映射。
-8. **性能**：单系列超过 1 万点开 `large` + `sampling: 'lttb'` 并关动画；高频刷新用 `lazyUpdate: true` 或节流，禁止每次 `setOption` 全量重建。
+8. **性能**：大数据要按系列类型分别处理——散点等支持 `large` 的系列开 `large: true`，折线配 `sampling: 'lttb'`，柱状/饼图则靠降采样与聚合控制点数；高频刷新用 `lazyUpdate: true` 或节流，必要时关闭动画，禁止每次 `setOption` 全量重建。
 9. **主题**：`init` 的 `theme` 不可变，切换主题必须 `dispose()` 后重建；自定义主题用 `registerTheme` 在 `init` 之前注册。
 10. **SSR / 可访问性**：服务端不出 canvas，用 `echarts/ssr` 渲染 SVG 字符串或仅客户端挂载；面向公众的图表开 `aria.enabled` 提供读屏描述。
 
 ## 组件 / API 目录
 
-共 67 个条目，已拆分为 `references/` 下的单文件：**先读 [index.md](index.md) 选型，再按需打开对应文件**，不要一次性读取全部。
+共 70 个条目，已拆分为 `references/` 下的单文件：**先读 [index.md](index.md) 选型，再按需打开对应文件**，不要一次性读取全部。
 
 | 分类 | 条目数 |
 | --- | --- |
@@ -39,8 +46,8 @@ docs: https://echarts.apache.org/zh/option.html
 | 图表类型：统计 / 金融 | 4 |
 | 图表类型：扩展包 | 4 |
 | option 组件：坐标系与布局 | 7 |
-| option 组件：数据与交互 | 16 |
-| 实例 API | 15 |
+| option 组件：数据与交互 | 18 |
+| 实例 API | 16 |
 
 完整清单与文件映射见 [index.md](index.md)。
 
@@ -69,41 +76,46 @@ echarts.use([
 import { useEffect, useRef } from 'react';
 import * as echarts from 'echarts/core';
 
-export function useChart(option: echarts.EChartsCoreOption) {
+export function Chart({ option, height = 320 }: { option: echarts.EChartsCoreOption; height?: number }) {
   const domRef = useRef<HTMLDivElement | null>(null);
-  const chartRef = useRef<echarts.ECharts | null>(null);   // 不要放进 state，避免被深度代理
+  const chartRef = useRef<echarts.EChartsType | null>(null); // 不要放进 state，避免被深度代理
 
+  // 只初始化一次；容器首次渲染可能还是 0 高，交给 ResizeObserver 兜住
   useEffect(() => {
-    if (!domRef.current || domRef.current.clientHeight === 0) return;
-    const chart = echarts.init(domRef.current, undefined, { renderer: 'canvas' });
-    chartRef.current = chart;
+    const dom = domRef.current;
+    if (!dom) return;
 
-    // 监听容器而不是 window：侧栏折叠、Tab 切换也要跟随
-    const observer = new ResizeObserver(() => chart.resize());
-    observer.observe(domRef.current);
+    const ensureChart = () => {
+      if (dom.clientHeight === 0) return;          // 尺寸为 0 时初始化会得到空画布
+      if (chartRef.current) {
+        chartRef.current.resize();                 // 已初始化则只跟随尺寸变化
+        return;
+      }
+      const chart = echarts.init(dom, undefined, { renderer: 'canvas' });
+      const handleClick = (params: echarts.ECElementEvent) => console.log(params.dataIndex);
+      chart.on('click', handleClick);              // 事件只注册一次
+      chartRef.current = chart;
+      chart.setOption(option, { notMerge: true });
+    };
 
-    // 事件只注册一次，handler 用命名函数以便 off
-    const handleClick = (params: echarts.ECElementEvent) => console.log(params.dataIndex);
-    chart.on('click', handleClick);
+    ensureChart();
+    const observer = new ResizeObserver(ensureChart); // 监听容器而不是 window
+    observer.observe(dom);
 
     return () => {
       observer.disconnect();
-      chart.off('click', handleClick);
-      chart.dispose();                                     // 不 dispose 必泄漏
+      chartRef.current?.dispose();                 // 不 dispose 必泄漏
       chartRef.current = null;
     };
   }, []);
 
   useEffect(() => {
-    // 系列结构变化用 notMerge，避免旧系列残留
+    // 系列结构变化用 notMerge，避免旧系列残留；实例还没建好时数据由初始化分支写入
     chartRef.current?.setOption(option, { notMerge: true });
   }, [option]);
 
-  return domRef;
+  return <div ref={domRef} style={{ width: '100%', height }} />;
 }
-
-// 使用：容器必须有确定高度
-// <div ref={useChart(option)} style={{ width: '100%', height: 320 }} />
 ```
 
 ## 常见错误对照
@@ -127,5 +139,5 @@ export function useChart(option: echarts.EChartsCoreOption) {
 - [ ] 卸载时 `dispose`，事件用命名 handler 并可 `off`
 - [ ] 容器尺寸变化触发 `resize`（`ResizeObserver`）
 - [ ] 结构变化用 `notMerge`/`replaceMerge`，追加数据用 `appendData`
-- [ ] 大数据开 `large` + `sampling` 并关闭动画
+- [ ] 大数据按系列类型处理（`large` / `sampling` 只对支持的系列生效），并评估关闭动画
 - [ ] 主题切换走"销毁 + 重建"，未改 `init` 后的配置

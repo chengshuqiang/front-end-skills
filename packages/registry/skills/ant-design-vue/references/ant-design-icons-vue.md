@@ -8,6 +8,8 @@ summary: 图标独立包的用法，按名称具名导入或动态渲染，尺�
 
 # `@ant-design/icons-vue`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 提供 ant-design-vue 的全量线性图标，解决界面功能可视化表达的问题。图标是 Vue 组件，输出内联 SVG，颜色继承 `currentColor`。
 

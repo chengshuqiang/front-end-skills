@@ -23,7 +23,7 @@ summary: 自定义浮层容器，visible 与 onClose 受控、position 定方向
 - 左右抽屉形式的快捷面板。
 
 **不用**
-- 简单二次确认：改用 `Dialog.confirm`。
+- 简单二次确认：改用 `Dialog` 二次确认（`visible` + `footer` 按钮），或用原生 `my.confirm`。
 - 大量动作选择：改用 `ActionSheet`。
 
 ## 关键 API
@@ -41,7 +41,7 @@ summary: 自定义浮层容器，visible 与 onClose 受控、position 定方向
 1. `usingComponents` 写 `"ant-popup": "antd-mini/es/Popup/index"`，浮层内用到的组件在同页一并声明。
 2. `visible` 必须受控并处理三条关闭路径（蒙层、关闭按钮、取消按钮），缺一处用户会被困在浮层里。
 3. 浮层内状态要在关闭时重置：表单值、临时选择、滚动位置，否则"上次选的还在"。
-4. 不要嵌套浮层确认框：需要二次确认时先关 `Popup` 再 `Dialog.confirm`，两层蒙层在部分机型上手势失灵。
+4. 不要嵌套浮层确认框：需要二次确认时先关 `Popup`，再用受控 `Dialog`（`visible` + `footer` 按钮）或 `my.confirm` 弹确认，两层蒙层在部分机型上手势失灵。
 5. 底部浮层内容自带安全区留白或内层追加 `SafeArea`，否则 iPhone 上最后一排按钮贴边。
 6. 内容超过一屏时用内部 `scroll-view` 并给固定高度（如 `70vh`）；页面 `onUnload` 前置 false；两端动画时长与层级不同需回归。
 

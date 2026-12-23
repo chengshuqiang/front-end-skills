@@ -8,6 +8,8 @@ summary: 轮播 Banner 与横滑内容，用 autoplay、loop、indicator 控制�
 
 # `Swiper`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 横向轮播容器，用于首页 Banner、活动位、引导页、图片集横滑浏览。支持自动播放、循环、指示器与受控索引。子项用 `Swiper.Item` 包裹，内容完全自定义。它是移动端「一屏展示多份内容」的标准方案。
 

@@ -8,6 +8,8 @@ summary: 模态框用 v-model:open 受控，提交期间 confirm-loading 防重�
 
 # `Modal`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 在页面之上叠加一层需要用户处理的内容（确认、表单、说明），阻止用户继续操作背后页面。视觉上是居中卡片加半透明遮罩。
 

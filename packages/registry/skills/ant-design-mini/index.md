@@ -1,25 +1,27 @@
 # Ant Design Mini 目录
 
 > 选型索引：先在本文件确认「用哪个」，再打开 `references/<file>.md` 看该条目的完整规范。
-> 本 skill 何时使用：Ant Design Mini 小程序开发规范：Button/Form/Input/Picker/Popup/Dialog/Toast/List/Card/Tabs/TabBar/Steps/Filter/ImageUploader 等组件的选型与写法约束、usingComponents 声明与 antd-mini/e
+> 何时使用、通用规范、代码模板与自检清单见 [SKILL.md](SKILL.md)；本文件只负责"用哪个"，具体写法见对应 reference。
 
-## 适用场景
+## 使用顺序
 
-本文规定每个组件"什么时候用、怎么声明、怎么传值、什么不能写"。小程序端组件属性名偶有版本差异，不确定处按"以安装版本为准"核对官方文档。
+1. 在下方分类中按业务意图锁定条目。
+2. 打开该条目对应的 `references/<file>.md`，按"用途 / 何时使用 / 关键 API / 使用规范 / 反例 / 示例"实施。
+3. 完成后对照 [SKILL.md](SKILL.md) 的自检清单逐条确认。
 
 ## 反馈
 
 | 组件 / API | 用途摘要 | 文件 |
 | --- | --- | --- |
-| `ActionSheet` | 底部动作列表，actions 每项带文本与回调 | [action-sheet.md](references/action-sheet.md) |
-| `Dialog` | 二次确认，Dialog.confirm 命令式或 visible 受控 | [dialog.md](references/dialog.md) |
+| `ActionSheet` | 底部动作列表，actions 每项带文本，危险动作再走二次确认 | [action-sheet.md](references/action-sheet.md) |
+| `Dialog` | 二次确认对话框，受控组件：visible + footer 按钮，或支付宝原生 my.confirm | [dialog.md](references/dialog.md) |
 | `Loading` | 行内/整块加载指示 | [loading.md](references/loading.md) |
 | `Mask` | 自定义遮罩（引导、自定义浮层配合） | [mask.md](references/mask.md) |
 | `Modal` | 带标题与内容的模态框，visible 受控 | [modal.md](references/modal.md) |
 | `Popover` | 气泡说明、快捷操作，点击触发 | [popover.md](references/popover.md) |
 | `Popup` | 自定义浮层（筛选、详情半屏），visible + onClose 受控，position 选方向 | [popup.md](references/popup.md) |
 | `SwipeAction` | 列表行滑动操作，左右各限制 1~2 个动作 | [swipe-action.md](references/swipe-action.md) |
-| `Toast` | 操作结果轻提示，Toast.show({ content, duration }) 必须给时长 | [toast.md](references/toast.md) |
+| `Toast` | 轻提示：受控组件用 visible + duration，轻量场景用 my.showToast | [toast.md](references/toast.md) |
 
 ## 数据展示
 
@@ -42,14 +44,14 @@
 
 | 组件 / API | 用途摘要 | 文件 |
 | --- | --- | --- |
-| `Button` | 主操作用 type="primary"，次要 type="default"/ghost，危险操作加 danger | [button.md](references/button.md) |
+| `Button` | 主操作用 type="primary"，次要 type="default"/text，危险操作叠 danger 布尔属性 | [button.md](references/button.md) |
 | `ConfigProvider` | 统一主题与语言，能力有限，仅在安装版本支持时使用 | [config-provider.md](references/config-provider.md) |
 | `Container` | 页面通用内容容器，负责统一内边距与背景 | [container.md](references/container.md) |
 | `Divider` | 内容分隔，direction 控制横竖 | [divider.md](references/divider.md) |
 | `Footer` | 底部说明、版权、协议入口 | [footer.md](references/footer.md) |
 | `Icon` | 用 type 取内置图标，size/color 与文字基线对齐 | [icon.md](references/icon.md) |
 | `SafeArea` | iPhone 底部安全区占位，放在固定底栏之后 | [safe-area.md](references/safe-area.md) |
-| `Terms` | 登录/支付前的协议勾选，未勾选时禁用主按钮并在点击时 Toast 提示 | [terms.md](references/terms.md) |
+| `Terms` | 登录/支付前的协议勾选，未勾选时点击主按钮用 my.showToast 提示 | [terms.md](references/terms.md) |
 | `WhiteSpace` | 统一垂直留白，size 分级 | [white-space.md](references/white-space.md) |
 
 ## 数据录入
@@ -60,7 +62,7 @@
 | `Checkbox` / `CheckboxGroup` | 多选，整组用 CheckboxGroup 的 value + onChange 受控 | [checkbox.md](references/checkbox.md) |
 | `DatePicker` | 日期选择，visible 受控 + 确认回填，精度按业务选到日/月/时 | [date-picker.md](references/date-picker.md) |
 | `FilePicker` | 非图片文件选择，限制类型与数量 | [file-picker.md](references/file-picker.md) |
-| `Form` / `Form.Item` | Form 上声明 form（唯一标识字符串）与 rules，Form.Item 用 name 绑定字段、label 显示标题、required 显示必填星号 | [form.md](references/form.md) |
+| `Form` / `Form.Item` | Form 上声明 rules 与 initialValues，FormItem 用 name 绑定字段、label 显示标题、required 显示必填星号 | [form.md](references/form.md) |
 | `ImageUploader` | 图片上传，maxCount 限制数量，上传实现通过属性注入（以安装版本为准） | [image-uploader.md](references/image-uploader.md) |
 | `Input` | 单行输入，value + onChange 受控，按内容选 type（文本/数字/密码）唤起对应键盘 | [input.md](references/input.md) |
 | `NumberKeyboard` | 金额、验证码数字键盘，visible 受控，按键回调累加到字段 | [number-keyboard.md](references/number-keyboard.md) |
@@ -100,12 +102,12 @@
 
 | 组件 / API | 用途摘要 | 文件 |
 | --- | --- | --- |
-| `form` | Form 的 form 属性给一个唯一字符串，form.submit() 靠它定位实例 | [form-1.md](references/form-1.md) |
-| `form.reset()` | 重置表单（关闭弹层、切换 tab 时） | [form-reset.md](references/form-reset.md) |
-| `form.submit()` | 在自定义按钮或键盘确认时主动触发校验 + 提交 | [form-submit.md](references/form-submit.md) |
-| `具体实例方法` | 不同安装版本提供的方法略有差异，以安装版本文档为准 | [item.md](references/item.md) |
-| `onFinish` / `onFinishFailed` | onFinish 里发请求（已校验通过），onFinishFailed 里打日志或定位首个错误 | [on-finish.md](references/on-finish.md) |
-| `rules` | 声明式校验：[{ required: true, message: '请输入姓名' }]，规则与字段名对应 | [rules.md](references/rules.md) |
+| `表单实例引用` | 用组件 ref 取 Form 实例（this.formRef / this.$refs），实例方法都从它调用 | [form-1.md](references/form-1.md) |
+| `reset()` | 实例重置方法，清空字段与校验状态（关闭弹层、切换 tab 时） | [form-reset.md](references/form-reset.md) |
+| `submit()` | 实例提交方法，返回 Promise，校验通过得到表单值、失败抛错 | [form-submit.md](references/form-submit.md) |
+| `具体实例方法` | 实例方法清单（submit/reset/取值/设值/规则）随版本略有差异，以安装版本文档为准 | [item.md](references/item.md) |
+| `校验结果处理` | submit 抛错后定位首个错误字段，配合 FormItem 的 help/validateStatus 展示 | [on-finish.md](references/on-finish.md) |
+| `rules` | 声明式校验：[{ required: true, message: '请输入姓名' }]，规则 key 与字段 name 对应 | [rules.md](references/rules.md) |
 
 ## 性能与分包
 
@@ -120,6 +122,6 @@
 
 | 组件 / API | 用途摘要 | 文件 |
 | --- | --- | --- |
-| `JS 按路径导入` | 需要命令式能力或在逻辑里引用组件方法时用 import { Button } from 'antd-mini/es/Button | [js.md](references/js.md) |
+| `JS 按路径导入` | 只用于工具与混入，如 import { createForm } from 'antd-mini/es/Form/form'；组件本身靠 usingComponents | [js.md](references/js.md) |
 | `npm 构建` | 支付宝 IDE「npm 构建」、微信「工具 → 构建 npm」，构建后 miniprogram_npm 才会生成 | [npm.md](references/npm.md) |
 | `usingComponents` | 页面级声明："ant-button": "antd-mini/es/Button/index"，自定义标签名统一加前缀便于全局搜索 | [using-components.md](references/using-components.md) |

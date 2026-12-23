@@ -8,6 +8,8 @@ summary: 组件内部实现用的受控封装 hook，业务代码禁止直接依
 
 # `usePropsValue` / `useMutationObserver`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 `antd-mobile` 内部用于统一「受控 / 非受控」两种模式的工具 hook：`usePropsValue` 把 `value` / `defaultValue` / `onChange` 三件套收敛成一个 `[state, setState]`，`useMutationObserver` 用于监听 DOM 变化（如尺寸、属性变动）。它们只在组件库内部实现里使用，不属于对外 API。列出它们是为了明确「业务侧不要依赖」这条边界。
 

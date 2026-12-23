@@ -8,6 +8,8 @@ summary: 横向条形对比，类目名长或类目数量多时优先于 Column
 
 # `Bar`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 
 `Bar` 用横向条长表示同一指标在不同类目上的大小，视觉上等价于把 `Column` 转置。它的价值在于标签空间：横向排列的类目文字可以完整左对齐展示，不必斜排或省略。数据形态是"一个维度字段 + 一个数值字段"，多系列时再加一个分系列字段。
@@ -28,7 +30,7 @@ summary: 横向条形对比，类目名长或类目数量多时优先于 Column
 | --- | --- | --- |
 | `xField` | 类目（维度）字段 | `Bar` 中仍写在 `xField`，绘制时自动转置为纵向类目 |
 | `yField` | 数值字段 | 条长即该值大小，建议配合 `scale` 锁定值域 |
-| `colorField` | 2.x 分系列字段 | 1.x 为 `seriesField`，2.x 写 `seriesField` 不生效 |
+| `colorField` | 2.x 分系列字段 | 1.x 为 `seriesField`；2.x 推荐 `colorField`，部分图表仍兼容 `seriesField` |
 | `stack` / `group` / `percent` | 堆叠 / 分组 / 百分比 | 三者互斥，只能选一个 |
 
 ## 使用规范

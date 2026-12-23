@@ -8,6 +8,8 @@ summary: 声明 v-model 双向绑定，自动生成 prop 与 update 事件
 
 # `defineModel`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 一行代码声明一个可读写的 `v-model` 绑定，自动生成对应的 prop 与 `update:` 事件。
 属于 SFC 编译宏（Vue 3.4+），替代「手写 props + emit('update:modelValue')」的样板代码。

@@ -8,6 +8,8 @@ summary: 服务端渲染期间预取首屏数据，需返回 Promise 才会被�
 
 # `onServerPrefetch`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 在服务端渲染该组件时执行异步数据预取，渲染会等待 Promise 完成后才输出 HTML。
 属于只有 SSR 才会触发的生命周期钩子，用于避免首屏出现「先空后填」的闪烁。

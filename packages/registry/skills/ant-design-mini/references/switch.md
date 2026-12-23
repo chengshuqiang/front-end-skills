@@ -24,7 +24,7 @@ summary: 即时生效开关，checked 配 onChange，请求失败必须回滚避
 
 **不用**
 - "保存后生效"的表单配置：改用 `Checkbox`，开关会让用户以为已生效。
-- 危险能力关闭（关闭账号保护）：改用 `Dialog.confirm` 二次确认后再置位。
+- 危险能力关闭（关闭账号保护）：先用受控 `Dialog`（`visible` + `footer` 按钮）或原生 `my.confirm` 二次确认，再置位。
 
 ## 关键 API
 
@@ -65,8 +65,6 @@ onChange(checked) { this.setData({ pushEnabled: checked }); my.request({ url: '/
 
 ```js
 // pages/settings/index.js：乐观更新 + 失败回滚 + 防并发
-import { Toast } from 'antd-mini/es/Toast';
-
 Page({
   data: { pushEnabled: false, pushPending: false },
   async onPushChange(checked) {
@@ -77,10 +75,20 @@ Page({
       await my.request({ url: '/api/push', method: 'POST', data: { enabled: checked } });
     } catch (e) {
       this.setData({ pushEnabled: prev });      // 失败回滚
-      Toast.show({ content: '设置失败，请重试', duration: 2000 });
+      my.showToast({ content: '设置失败，请重试', duration: 2000 });
     } finally {
       this.setData({ pushPending: false });
     }
   },
+});
+```
+
+```js
+// 危险能力关闭：二次确认后再置位（支付宝原生确认框，不引入组件）
+my.confirm({
+  title: '关闭账号保护',
+  content: '关闭后异地登录不再提醒',
+  confirmButtonText: '关闭',
+  success: (res) => { if (res.confirm) this.setData({ protectEnabled: false }); },
 });
 ```

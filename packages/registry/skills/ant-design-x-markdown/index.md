@@ -1,7 +1,7 @@
 # Ant Design X Markdown 目录
 
 > 选型索引：先在本文件确认「用哪个」，再打开 `references/<file>.md` 看该条目的完整规范。
-> 本 skill 何时使用：@ant-design/x-markdown 开发规范：XMarkdown 组件的 streaming 流式容错、components 标签映射（code/pre/table/a/img/标题/列表/段落/引用）的写法与安全约束、代码块高亮与复制、表格与链接图片安全、性能与滚动策略、与 Bubble 和 useXCha
+> 何时使用、通用规范、代码模板与自检清单见 [SKILL.md](SKILL.md)；本文件只负责"用哪个"，具体写法见对应 reference。
 
 ## 集成
 

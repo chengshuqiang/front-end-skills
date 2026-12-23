@@ -18,6 +18,13 @@ docs: https://antdv.com/components/overview-cn
 - 需要配置主题（`theme.token`/`algorithm`）、国际化（`locale`）、按需引入与图标引入。
 - 排查 `v-model:value` 不生效、校验不触发、message 无主题上下文等问题。
 
+## 使用流程
+
+1. 先确认项目安装的包与主版本（查 `package.json` 与 lock 文件），不同大版本的 API 不通用。
+2. 在本 skill 的 [index.md](index.md) 按业务意图锁定条目，再打开对应的 `references/<file>.md`，不要一次性读全部。
+3. 按该条目的"关键 API / 使用规范"写代码；属性名、事件名、导出名以安装版本的官方文档为准，不凭记忆补参数。
+4. 完成后逐条对照本文件"自检清单"，并跑项目自身的类型检查、Lint 与构建。
+
 ## 通用规范
 
 1. **引入方式**：全量注册与按需 `unplugin-vue-components` + `AntDesignVueResolver` 只能二选一；按需时配 `importStyle` 与 `resolveIcons`，避免样式重复或缺失。
@@ -86,8 +93,9 @@ async function submit() {
 }
 
 function handleTableChange(pag: { current?: number; pageSize?: number }) {
-  pagination.current = pag.current ?? 1;
-  pagination.pageSize = pag.pageSize ?? 10;
+  const sizeChanged = pag.pageSize !== undefined && pag.pageSize !== pagination.pageSize;
+  pagination.current = sizeChanged ? 1 : (pag.current ?? 1); // 改页大小回第一页，避免越界
+  pagination.pageSize = pag.pageSize ?? pagination.pageSize;
   fetchList(); // 分页状态回写后再请求
 }
 

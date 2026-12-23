@@ -3,14 +3,16 @@ skill: ant-design-charts
 title: colorField
 category: G2 配置项：数据与图形映射
 names: [colorField]
-summary: 2.x 的分系列颜色字段，决定图例与配色分组，替代 1.x 的 seriesField
+summary: 2.x 的分系列颜色字段，决定图例与配色分组，对应 1.x 的 seriesField
 ---
 
 # `colorField`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 
-`colorField` 是 2.x（G2 5）中把某个字段映射到颜色通道的配置，等价于 1.x 的 `seriesField`。它同时决定三件事：图形按该字段拆成多个视觉分组、图例按该字段生成、配色按该字段的类目数分配。在 config 里，它是"多系列"的唯一开关，没有它时所有图形同色。
+`colorField` 是 2.x（G2 5）中把某个字段映射到颜色通道的配置，与 1.x 的 `seriesField` 语义相近，但会额外绑定颜色通道。它同时决定三件事：图形按该字段拆成多个视觉分组、图例按该字段生成、配色按该字段的类目数分配。在 config 里，它是"多系列"的唯一开关，没有它时所有图形同色。
 
 ## 何时使用 / 何时不用
 
@@ -25,7 +27,7 @@ summary: 2.x 的分系列颜色字段，决定图例与配色分组，替代 1.x
 
 | 配置项 | 说明与取值 | 默认值或注意事项 |
 | --- | --- | --- |
-| `colorField` | 字段名字符串或函数 | 2.x 写法；1.x 用 `seriesField`，2.x 写 `seriesField` 不生效 |
+| `colorField` | 字段名字符串或函数 | 2.x 写法；1.x 用 `seriesField`；2.x 推荐 `colorField`（额外映射颜色通道） |
 | 字段值 | 该字段应为离散类目 | 连续数值会被当离散分组，得到大量颜色 |
 | `scale.color.range` | 覆盖默认色板 | 长度要与类目数匹配，短了会循环取色 |
 | `legend` | 图例位置与形态 | 图例由 `colorField` 自动生成，不需要手写数据 |
@@ -33,7 +35,7 @@ summary: 2.x 的分系列颜色字段，决定图例与配色分组，替代 1.x
 
 ## 使用规范
 
-1. 2.x 只用 `colorField`，1.x 只用 `seriesField`；两套混写时 2.x 会忽略 `seriesField`，得到全同色图。
+1. 一份配置只保留一种分组键：2.x 推荐 `colorField`，1.x 只用 `seriesField`；分组字段缺失或与 `data` 的键不一致时会得到全同色图。
 2. 分类数控制在 8 个以内；超过请先做 TOP N + "其他"，或者改用 `Bar` 分组而不是上色。
 3. 固定色板 `scale.color.range`，保证筛选、翻页后同一类目的颜色不漂移。
 4. 不要把数值字段直接当 `colorField`：连续值会被拆成几十个类目，图例炸开。

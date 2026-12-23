@@ -24,7 +24,7 @@ summary: 气泡提示与快捷操作浮层，点击触发而非 hover，贴边�
 
 **不用**
 - 动作超过 4 个：改用 `ActionSheet` 或 `Popup`。
-- 需要用户确认或输入：改用 `Dialog` / `Popup`。
+- 需要用户确认或输入：改用 `Dialog` 二次确认（`visible` + `footer` 按钮）或 `Popup`。
 
 ## 关键 API
 

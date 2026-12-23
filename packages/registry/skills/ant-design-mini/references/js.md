@@ -3,7 +3,7 @@ skill: ant-design-mini
 title: JS 按路径导入
 category: 引入方式
 names: [JS 按路径导入]
-summary: 需要命令式能力时按 antd-mini/es/组件名 具名导入，禁止从包根整包引入
+summary: 按 antd-mini/es 路径导入的只有工具与混入（如 createForm），组件本身靠 usingComponents 声明，禁止整包引入
 ---
 
 # `JS 按路径导入`
@@ -13,77 +13,99 @@ summary: 需要命令式能力时按 antd-mini/es/组件名 具名导入，禁�
 
 ## 用途
 
-在 JS 逻辑里使用组件的命令式能力（`Toast.show`、`Dialog.confirm`）或引用组件的静态方法时，按 `antd-mini/es/组件名` 具名导入。路径导入能让构建工具只打包用到的组件，避免整包进入主包。
+需要在小程序 JS 逻辑里复用的只有**工具函数与混入**：格式化、单位换算、表单实例混入（如 `createForm`）。业务组件（`Button`、`Toast`、`Dialog` 等）不是 JS 模块，它们在模板里通过 `usingComponents` 声明、靠属性与受控 `visible` 驱动，因此不需要也不应该 `import { Button } from 'antd-mini/es/Button'`。
 
 ## 何时使用 / 何时不用
 
 **用**
-- 需要命令式弹层能力（`Toast`、`Dialog`）。
-- 需要在 JS 中引用组件暴露的实例方法或常量。
-- 需要在自定义封装（工具函数）里调用组件能力。
+- 需要在自定义组件里复用 `Form` 的实例能力：`import { createForm } from 'antd-mini/es/Form/form'`。
+- 需要在多处复用同一份工具逻辑，且该逻辑本身以路径形式从 `antd-mini/es/...` 导出。
+- 需要在工具文件里读取组件常量（导出名以安装版本源码为准）。
 
 **不用**
+- 想在 JS 里调起弹层或提示：`Toast`、`Dialog` 都是受控组件，没有命令式方法，改用模板 + `visible` 或原生 `my.showToast` / `my.confirm`。
 - 只在模板里用组件：只写 `usingComponents` 即可，不需要 JS 导入。
-- 想导入整包统一入口：禁止，会显著增大包体积。
+- 想导入整包统一入口（`antd-mini`）：禁止，会把所有组件打进主包。
 
 ## 关键 API
 
 | `属性 / 事件` | `说明与取值` | `默认值或注意事项` |
 | --- | --- | --- |
-| `import { Toast } from 'antd-mini/es/Toast'` | 按组件路径具名导入 | 路径不带 `/index` |
-| `import { Dialog } from 'antd-mini/es/Dialog'` | 命令式确认框 | 同上 |
-| 导出名 | 与组件名一致 | 具体导出名以安装版本为准 |
+| `import { createForm } from 'antd-mini/es/Form/form'` | 表单实例混入，用于自定义组件里持有 Form 实例 | 仅在需要自建表单容器时用 |
+| `antd-mini/es/组件名/index` | 组件路径，只出现在 `usingComponents` | 不写进 JS import |
+| 其他 es 子路径导出 | 工具/常量，导出名以安装版本源码为准 | 升级后先确认路径是否仍在 |
+| `antd-mini`（包根） | 整包入口 | 禁止，显著增大包体积 |
 
 ## 使用规范
 
-1. 路径统一写 `antd-mini/es/组件名`（模板里才用 `es/组件名/index`），两者不要混写，混写会解析失败。
+1. 组件用 `usingComponents`（`antd-mini/es/Xxx/index`），JS import 只保留工具与混入，两类路径不要混写、也不要把组件写进 import。
 2. 禁止 `import { Button } from 'antd-mini'` 整包引入：会把所有组件打进主包，首屏明显变慢。
 3. 不要从 `lib` 目录导入：构建产物路径不稳定，升级后可能变动。
-4. 导入后确认导出名：命令式对象在不同版本中的导出形式可能不同，以安装版本为准。
+4. 导入后先确认导出名：`es` 目录下的导出形式随版本变化，以安装版本源码为准，不凭记忆写。
 5. 只在真正使用该能力的页面/工具文件里导入，避免公共文件导入后被所有页面连带引入。
-6. 命令式调用要配合生命周期：页面 `onUnload` 后不再调用，跳转前先关闭提示；升级后若构建报错，优先检查导入路径是否仍存在。
+6. 微信端 `antd-mini` 为 beta，`es` 路径可解析但部分导出未对齐，跨端项目要在两端分别构建并回归；升级后若构建报错，优先检查导入路径是否仍存在。
 
 ## 反例
 
 ```js
 // 错误：整包引入，所有组件进入主包
-import { Toast, Dialog } from 'antd-mini';
+import { Button } from 'antd-mini';
 ```
 
 ```js
 // 错误：从 lib 目录导入，升级后路径可能不存在
-import { Toast } from 'antd-mini/lib/Toast';
+import { createForm } from 'antd-mini/lib/Form/form';
 ```
 
 ## 示例
 
 ```js
-// pages/order/index.js：按路径导入命令式能力
-import { Toast } from 'antd-mini/es/Toast';
-import { Dialog } from 'antd-mini/es/Dialog';
+// components/address-form/index.js：自定义组件里用 createForm 混入拿表单实例
+import { createForm } from 'antd-mini/es/Form/form';
 
-Page({
-  data: { unloaded: false },
-  onDeleteTap(e) {
-    const id = e.currentTarget.dataset.id;
-    Dialog.confirm({
-      title: '删除订单', content: '删除后不可恢复，确认删除？', confirmText: '删除',
-      onConfirm: () => this.doDelete(id),
-    });
+Component({
+  mixins: [createForm()],          // 混入签名与实例挂载方式以安装版本为准
+
+  data: {
+    rules: {
+      receiver: [{ required: true, message: '请输入收货人姓名' }],
+    },
   },
-  async doDelete(id) {
-    try {
-      await my.request({ url: `/api/order/${id}`, method: 'DELETE' });
-      if (this.data.unloaded) return;
-      Toast.show({ content: '已删除', duration: 2000 });
-    } catch (err) {
-      if (this.data.unloaded) return;
-      Toast.show({ content: '删除失败，请重试', duration: 2000 });
-    }
-  },
-  onUnload() {
-    this.data.unloaded = true;
-    Toast.hide();
+
+  methods: {
+    async onSubmit() {
+      try {
+        const values = await this.formRef.submit();
+        await my.request({ url: '/api/address', method: 'POST', data: values });
+        my.showToast({ content: '已保存', duration: 2000 });
+      } catch (err) {
+        // 校验失败的错误已展示在对应 FormItem 下方
+        my.showToast({ content: '保存失败，请检查后重试', duration: 2000 });
+      }
+    },
   },
 });
+```
+
+```xml
+<!-- components/address-form/index.axml：组件声明走 usingComponents，不在 JS 里 import -->
+<ant-form rules="{{rules}}" ref="formRef">
+  <ant-form-item name="receiver" label="收货人" required message="请输入收货人姓名">
+    <ant-input placeholder="请输入收货人姓名" />
+  </ant-form-item>
+  <ant-button type="primary" inline="{{false}}" onTap="onSubmit">保存</ant-button>
+</ant-form>
+```
+
+```json
+// components/address-form/index.json
+{
+  "styleIsolation": "apply-shared",
+  "usingComponents": {
+    "ant-form": "antd-mini/es/Form/index",
+    "ant-form-item": "antd-mini/es/Form/FormItem/index",
+    "ant-input": "antd-mini/es/Input/index",
+    "ant-button": "antd-mini/es/Button/index"
+  }
+}
 ```

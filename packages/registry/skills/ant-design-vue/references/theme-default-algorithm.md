@@ -8,6 +8,8 @@ summary: 主题算法通过 ConfigProvider 的 theme.algorithm 传入，可传�
 
 # `theme.defaultAlgorithm` / `darkAlgorithm` / `compactAlgorithm`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 以算法方式批量生成设计 token，解决手写大量颜色变量才能实现暗色或紧凑模式的问题。算法接收种子 token，输出完整变量表。
 

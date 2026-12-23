@@ -8,6 +8,8 @@ summary: 把 Vue 组件转换为原生自定义元素类，供非 Vue 页面直�
 
 # `defineCustomElement`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 把 Vue 组件定义包装成符合 Web Components 规范的自定义元素类，注册后可脱离 Vue 运行时使用。
 属于全局 API 的跨框架桥接能力，props 映射为 attribute/property，事件以原生 `CustomEvent` 派发。

@@ -23,7 +23,7 @@ summary: 底部动作列表弹层，actions 每项声明文案与状态，破坏
 - 动作数量超过 2 个且不适合常驻页面。
 
 **不用**
-- 只有"确认 / 取消"两选一：改用 `Dialog.confirm`。
+- 只有"确认 / 取消"两选一：改用 `Dialog` 二次确认（`visible` + `footer` 按钮），或用原生 `my.confirm`。
 - 需要展示大段内容或表单：改用 `Popup`。
 
 ## 关键 API
@@ -39,11 +39,12 @@ summary: 底部动作列表弹层，actions 每项声明文案与状态，破坏
 ## 使用规范
 
 1. `usingComponents` 写 `"ant-action-sheet": "antd-mini/es/ActionSheet/index"`，与使用页同包声明。
-2. 破坏性动作（删除、解绑）要标危险色并再弹 `Dialog.confirm`，一次点击即删除几乎必然被误触。
+2. 破坏性动作（删除、解绑）要标危险色并再走一次二次确认（受控 `Dialog` 的 `visible` + `footer` 按钮，或原生 `my.confirm`），一次点击即删除几乎必然被误触。
 3. 顺序按使用频率排列：高频在前、危险动作放最后。
 4. `onAction` 里先关闭弹层再执行业务，动作慢时弹层会一直停在屏幕上。
 5. 不要在 `onAction` 里同时发起请求与跳转：用 `await` 串行，否则跳转后请求被中断。
 6. `visible` 关闭路径覆盖取消、蒙层、动作点击三处；页面 `onUnload` 前置 false；底部弹层需确认最后一项不被 Home 条遮挡。
+7. 微信端的 `antd-mini` 支持为 beta：事件写法为 `bindactiontap` / `bindclose`，二次确认改用 `wx.showModal`，双端都要真机回归。
 
 ## 反例
 
@@ -62,8 +63,6 @@ summary: 底部动作列表弹层，actions 每项声明文案与状态，破坏
 
 ```js
 // pages/detail/index.js：先关弹层，再按动作分发
-import { Dialog } from 'antd-mini/es/Dialog';
-
 Page({
   data: {
     sheetVisible: false,
@@ -75,12 +74,21 @@ Page({
     const { text } = e;                       // 具体字段以安装版本为准
     this.setData({ sheetVisible: false });    // 先关闭弹层
     if (text === '删除') {
-      Dialog.confirm({ title: '确认删除', content: '删除后不可恢复', onConfirm: () => this.doDelete() });
+      // 二次确认用支付宝原生确认框，不引入受控 Dialog 时最轻
+      my.confirm({
+        title: '确认删除',
+        content: '删除后不可恢复',
+        confirmButtonText: '删除',
+        success: (res) => { if (res.confirm) this.doDelete(); },
+      });
       return;
     }
     if (text === '分享') this.doShare();
   },
-  doDelete() { my.request({ url: '/api/item/delete', method: 'POST' }); },
+  doDelete() {
+    my.request({ url: '/api/item/delete', method: 'POST' })
+      .then(() => my.showToast({ content: '已删除', duration: 2000 }));
+  },
   doShare() { /* 分享逻辑 */ },
 });
 ```

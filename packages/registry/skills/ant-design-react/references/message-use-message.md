@@ -8,6 +8,8 @@ summary: 无 App 容器时获取带上下文的反馈实例与 contextHolder
 
 # `message.useMessage()` / `notification.useNotification()` / `Modal.useModal()`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 在不想使用 `App` 包裹时，通过 hook 拿到带上下文的反馈实例。每个 hook 返回「API 对象 + 必须渲染的 contextHolder」，由 contextHolder 承接主题与语言。
 

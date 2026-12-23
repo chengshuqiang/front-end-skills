@@ -24,7 +24,7 @@ summary: 自定义半透明遮罩层，用于引导与自定义浮层，能用 P
 
 **不用**
 - 标准底部弹层、居中弹窗：直接用 `Popup` / `Dialog` / `Modal`，它们已含遮罩。
-- 需要阻塞式确认：改用 `Dialog.confirm`。
+- 需要阻塞式确认：改用 `Dialog` 二次确认（`visible` + `footer` 按钮），或用原生 `my.confirm`。
 - 仅为了让页面变暗：没有交互目的时不要加遮罩。
 
 ## 关键 API

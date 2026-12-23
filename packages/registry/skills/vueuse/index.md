@@ -1,7 +1,7 @@
 # VueUse 目录
 
 > 选型索引：先在本文件确认「用哪个」，再打开 `references/<file>.md` 看该条目的完整规范。
-> 本 skill 何时使用：VueUse 开发规范与 composable 用法：State/Elements/Browser/Sensors/Animation/Watch/Reactivity/Component/Array/Time/Utilities/Network 各分类常用组合式函数（useStorage、useElementSize
+> 何时使用、通用规范、代码模板与自检清单见 [SKILL.md](SKILL.md)；本文件只负责"用哪个"，具体写法见对应 reference。
 
 ## Reactivity 响应式
 
@@ -26,6 +26,7 @@
 | `useEventBus` | 弱耦合的跨组件通知用它，on 后必须 off（或用 useEventBus 返回的 on 自动解绑版本） | [use-event-bus.md](references/use-event-bus.md) |
 | `useMemoize` | 相同入参需要复用计算结果（列表项转换、解析）时用，支持 cacheKey | [use-memoize.md](references/use-memoize.md) |
 | `useOffsetPagination` | 只需页码与偏移量计算时用它，解构 currentPage/pageCount/next/prev | [use-offset-pagination.md](references/use-offset-pagination.md) |
+| `useStepper` | 分步流程用 index/current/isFirst/isLast/goTo 驱动，跳转前仍要自己校验 | [use-stepper.md](references/use-stepper.md) |
 | `useTimeoutPoll` / `useToNumber` / `useToString` | 定时轮询用 useTimeoutPoll，字符串数字互转用 useToNumber/useToString | [use-timeout-poll.md](references/use-timeout-poll.md) |
 
 ## State 状态
@@ -35,6 +36,8 @@
 | `createGlobalState` / `createInjectionState` / `createSharedComposable` | 跨组件共享单例用 createGlobalState | [create-global-state.md](references/create-global-state.md) |
 | `provideLocal` / `injectLocal` | 需要在不破坏 SSR 的前提下做就近 provide/inject 时用 | [provide-local.md](references/provide-local.md) |
 | `useAsyncState` | 单次异步任务（详情加载、初始化）用它，解构 state/isLoading/error/execute | [use-async-state.md](references/use-async-state.md) |
+| `useCloned` | 编辑草稿用副本：clone 保留 Date 需自定义，取消 reset、确定 sync | [use-cloned.md](references/use-cloned.md) |
+| `useCounter` | 带 min/max 的计数器，用 inc/dec/set/reset 改值，别直接改 ref 绕过边界 | [use-counter.md](references/use-counter.md) |
 | `useLastChanged` | 需要展示"最后更新时间"或据此节流重算时用，返回变更时间戳 ref | [use-last-changed.md](references/use-last-changed.md) |
 | `useRefHistory` / `useDebouncedRefHistory` / `useThrottledRefHistory` / `useManualRefHistory` | 需要撤销重做时用，返回 history/undo/redo/canUndo | [use-ref-history.md](references/use-ref-history.md) |
 | `useStorageAsync` / `useIDBKeyval` | 需要异步持久化或存储大对象时用 useStorageAsync | [use-storage-async.md](references/use-storage-async.md) |
@@ -47,6 +50,7 @@
 | `createReusableTemplate` | 需要在同一组件内复用一段模板时用它，返回 [DefineTemplate, ReuseTemplate] | [create-reusable-template.md](references/create-reusable-template.md) |
 | `createTemplatePromise` | 用模板渲染 Promise 型弹窗（如自定义确认框）时用 | [create-template-promise.md](references/create-template-promise.md) |
 | `tryOnMounted` / `tryOnBeforeMount` / `tryOnBeforeUnmount` / `tryOnUnmounted` / `tryOnScopeDispose` | 在可能脱离组件上下文（composable、库代码）的位置安全注册钩子 | [try-on-mounted.md](references/try-on-mounted.md) |
+| `useConfirmDialog` | 自定义确认框的流程 hooks：reveal/confirm/cancel + onConfirm，回调只注册一次 | [use-confirm-dialog.md](references/use-confirm-dialog.md) |
 | `useMounted` / `useAttrs` / `useId` | 判断是否已挂载（避免 SSR 水合不一致）用 useMounted，透传属性用 useAttrs，稳定 id 用 useId | [use-mounted.md](references/use-mounted.md) |
 | `useTemplateRefsList` / `templateRef` / `useCurrentElement` | 动态列表的模板引用集合用 useTemplateRefsList，字符串引用用 templateRef，取当前组件根元素用 useCurrentElement | [use-template-refs-list.md](references/use-template-refs-list.md) |
 | `useVirtualList` | 长列表虚拟滚动用它，传入原始列表并解构 list/containerProps/wrapperProps | [use-virtual-list.md](references/use-virtual-list.md) |
@@ -94,6 +98,7 @@
 
 | 组件 / API | 用途摘要 | 文件 |
 | --- | --- | --- |
+| `useBroadcastChannel` | 多标签页同步用 post + data 监听，注意会收到自己发的消息，先判 isSupported | [use-broadcast-channel.md](references/use-broadcast-channel.md) |
 | `useBreakpoints` / `useMediaQuery` | 响应式断点用 useBreakpoints（greater('md')），单条件用 useMediaQuery | [use-breakpoints.md](references/use-breakpoints.md) |
 | `useBrowserLocation` / `usePerformanceObserver` / `useMemory` | 读地址、采集性能指标、读内存信息用它 | [use-browser-location.md](references/use-browser-location.md) |
 | `useClipboard` / `useClipboardItems` | 复制文本用 useClipboard({ legacy: true })，读 isSupported 决定是否显示按钮，copy() 后看 copied | [use-clipboard.md](references/use-clipboard.md) |
@@ -103,10 +108,12 @@
 | `useFullscreen` / `useTextDirection` | 全屏播放/演示用 useFullscreen，enter()/exit()/isFullscreen | [use-fullscreen.md](references/use-fullscreen.md) |
 | `useImage` / `useMediaControls` / `useWebNotification` | 图片加载状态、音视频控制、系统通知用它 | [use-image.md](references/use-image.md) |
 | `usePermission` / `useBluetooth` / `useShare` / `useEyeDropper` | 能力检测类，先读 isSupported，再决定按钮是否可用 | [use-permission.md](references/use-permission.md) |
+| `useScreenOrientation` | 横竖屏与角度，锁定方向需全屏且在用户手势中调用并 catch | [use-screen-orientation.md](references/use-screen-orientation.md) |
 | `usePreferredLanguages` / `usePreferredContrast` | 读语言偏好做默认语言、读对比度偏好切高对比主题 | [use-preferred-languages.md](references/use-preferred-languages.md) |
 | `useTextSelection` / `useObjectUrl` / `useFileDialog` | 选中文本工具条、预览本地文件用 useObjectUrl（自动 revokeObjectURL）、选择文件用 useFileDialog | [use-text-selection.md](references/use-text-selection.md) |
 | `useTitle` / `useFavicon` | 路由级页面标题、动态角标图标用它 | [use-title.md](references/use-title.md) |
 | `useToggle` | 布尔开关（弹窗显隐）用它，const [open, toggle] = useToggle() | [use-toggle.md](references/use-toggle.md) |
+| `useUrlSearchParams` | 筛选/分页同步到地址栏，值全是字符串要显式转型，配合 removeNullishValues 清理空值 | [use-url-search-params.md](references/use-url-search-params.md) |
 | `useWebWorker` / `useWebWorkerFn` / `useFileSystemAccess` | 重计算丢到 Worker 用 useWebWorkerFn，需要复用 worker 实例用 useWebWorker | [use-web-worker.md](references/use-web-worker.md) |
 
 ## Time 时间
@@ -132,6 +139,7 @@
 | `useNow` / `useTimestamp` | 实时时钟、相对时间刷新用 useNow({ interval: 1000 })，只要时间戳用 useTimestamp | [use-now.md](references/use-now.md) |
 | `useRafFn` / `useTransition` / `useAnimate` | 逐帧动画用 useRafFn，数值补间用 useTransition，Web Animations 用 useAnimate | [use-raf-fn.md](references/use-raf-fn.md) |
 | `useTimeout` / `useTimeoutFn` | 延时执行用 useTimeoutFn（返回 start/stop），只读倒计时用 useTimeout | [use-timeout.md](references/use-timeout.md) |
+| `useTween` | 生成 0~1 补间进度（duration 用毫秒），再插值到 transform/opacity | [use-tween.md](references/use-tween.md) |
 
 ## 扩展包
 

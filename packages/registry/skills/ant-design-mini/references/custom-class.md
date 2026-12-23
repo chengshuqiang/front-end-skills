@@ -63,7 +63,8 @@ summary: 用组件属性传业务类名覆盖样式，配合 styleIsolation 生�
 
 ```xml
 <!-- pages/order/index.axml -->
-<ant-button type="primary" size="large" htmlType="submit" custom-class="order-submit">提交订单</ant-button>
+<ant-button type="primary" inline="{{false}}" custom-class="order-submit"
+  loading="{{submitting}}" onTap="onSubmit">提交订单</ant-button>
 ```
 
 ```json

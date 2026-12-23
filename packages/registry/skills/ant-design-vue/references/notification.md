@@ -8,6 +8,8 @@ summary: 右上角通知提示，用 open 传 message 与 description，异步�
 
 # `Notification`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 在页面角落展示带标题、描述与操作按钮的异步结果，解决「message 太轻、Alert 又不适合跨页面」的信息传达。视觉上是右上角堆叠的卡片提示。
 

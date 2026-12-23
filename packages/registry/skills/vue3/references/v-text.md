@@ -8,6 +8,8 @@ summary: 以 textContent 写入纯文本，自动转义且覆盖元素原有内�
 
 # `v-text`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 把表达式结果作为纯文本写入元素的 `textContent`，内容会被自动转义，不会解析成 HTML。
 属于内置指令，与插值的区别是它会覆盖元素内的全部子节点。

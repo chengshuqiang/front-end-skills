@@ -8,6 +8,8 @@ summary: 把子树渲染到其他 DOM 位置，用于弹层规避层级与裁剪
 
 # `Teleport`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 把组件的某段模板渲染到指定 DOM 容器中，逻辑上仍属于当前组件树。
 属于内置组件，解决弹窗被父级 `overflow: hidden`、`z-index` 层叠上下文裁剪的问题。

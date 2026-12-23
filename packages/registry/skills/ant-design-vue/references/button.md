@@ -8,6 +8,8 @@ summary: 触发即时操作的基础按钮，用 type 表达层级、loading 表
 
 # `Button`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 承载「点击即执行」的动作入口，通过 `type` / `danger` / `size` 表达操作层级，通过 `loading` / `disabled` 表达不可用状态。视觉上是带圆角、可含图标与文字的按钮，是页面里唯一需要用户主动触发的控件。
 

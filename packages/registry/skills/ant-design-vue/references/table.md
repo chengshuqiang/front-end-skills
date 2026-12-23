@@ -8,6 +8,8 @@ summary: 表格用 columns 与 dataSource 配 row-key，服务端分页在 chang
 
 # `Table`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 以行列形式展示结构化数据，支持排序、筛选、分页、选择与展开，解决多字段对比与批量操作的需求。视觉上是有表头的网格，可固定表头与操作列。
 

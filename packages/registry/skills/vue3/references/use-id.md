@@ -8,6 +8,8 @@ summary: 生成服务端与客户端一致的唯一 id，用于表单与无障�
 
 # `useId`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 生成一个在服务端与客户端渲染中保持一致的唯一 id，避免 hydration 不匹配。
 属于组合式 API 中的组件实例工具（Vue 3.5+），用于 `label for`、`aria-describedby` 等关联属性。

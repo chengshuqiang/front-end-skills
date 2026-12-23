@@ -8,6 +8,8 @@ summary: 声明组件 props 及其类型，是 script setup 中接收父级数�
 
 # `defineProps`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 在 `<script setup>` 中声明组件接收的 props，并拿到只读的 `props` 对象。
 属于 SFC 编译宏，类型声明会同时用于运行时校验与 TypeScript 推导，默认值需配合 `withDefaults`。

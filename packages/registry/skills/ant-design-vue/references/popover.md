@@ -8,6 +8,8 @@ summary: 富内容浮层用 content 配 title 插槽，trigger 与 placement 显
 
 # `Popover`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 在元素旁浮出比 Tooltip 更丰富的内容（说明、快捷操作、简要详情），解决页面空间不足的问题。视觉上是带箭头的小卡片浮层。
 

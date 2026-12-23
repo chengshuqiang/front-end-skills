@@ -8,6 +8,8 @@ summary: 日期选择，v-model:value 配 valueFormat 明确输出字符串格�
 
 # `DatePicker`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 让用户从日历面板中选择日期或日期区间，解决时间字段的规范录入问题。视觉上是带日历图标的输入框，点击展开浮层面板。
 

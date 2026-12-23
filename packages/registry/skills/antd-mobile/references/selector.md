@@ -8,6 +8,8 @@ summary: 标签式单选与多选，options 配 columns 做筛选与偏好选择
 
 # `Selector`
 
+> 返回目录：[index.md](../index.md)
+
 ## 用途
 把候选项渲染成可点击的标签块，支持单选与多选（`multiple`）、多列排布（`columns`）。相比 `Radio` / `Checkbox`，它的点击目标更大、视觉更醒目，适合筛选条件、偏好设置、规格选择这类需要「一眼看到所有选项并快速点选」的场景。
 

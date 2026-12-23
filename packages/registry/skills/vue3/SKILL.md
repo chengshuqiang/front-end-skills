@@ -18,6 +18,13 @@ docs: https://cn.vuejs.org/api/
 - 需要确认某个内置组件（`Transition`/`Suspense`/`Teleport`）、内置指令或全局 API 的正确用法。
 - 排查"数据改了视图不更新"、"重复渲染"、"内存泄漏"类问题。
 
+## 使用流程
+
+1. 先确认项目安装的包与主版本（查 `package.json` 与 lock 文件），不同大版本的 API 不通用。
+2. 在本 skill 的 [index.md](index.md) 按业务意图锁定条目，再打开对应的 `references/<file>.md`，不要一次性读全部。
+3. 按该条目的"关键 API / 使用规范"写代码；属性名、事件名、导出名以安装版本的官方文档为准，不凭记忆补参数。
+4. 完成后逐条对照本文件"自检清单"，并跑项目自身的类型检查、Lint 与构建。
+
 ## 通用规范
 
 1. **组件写法**：新组件统一 `<script setup lang="ts">` + `<style scoped>`；不再写 `setup()` 返回对象与 `components` 选项。
@@ -27,24 +34,24 @@ docs: https://cn.vuejs.org/api/
 5. **状态归属**：局部状态留在组件内；跨层级用 `provide/inject`；跨页面共享才用 Pinia，不要用事件总线。
 6. **副作用清理**：定时器、事件监听、`ResizeObserver`、WebSocket、图表实例必须在 `onBeforeUnmount` 或 `onScopeDispose` 中释放。
 7. **异步规范**：所有 `await` 之后的响应式赋值都要考虑竞态与卸载（模块级序号判断或 `effectScope` 停止）。
-8. **性能**：`v-for` 必须有业务唯一 key；`v-if` 与 `v-for` 不同级；大对象用 `shallowRef`/`markRaw`，长列表用 `v-memo` 或虚拟滚动。
+8. **性能**：`v-for` 必须有业务唯一 key；不要在同一个元素上同时用 `v-if` 与 `v-for`（先用 `computed` 过滤数据）；大对象用 `shallowRef`/`markRaw`，长列表用 `v-memo` 或虚拟滚动。
 9. **可访问性**：语义标签优先（`button`/`label`/`nav`），图标按钮补 `aria-label`，`useId()` 生成 `id` 关联 `for`/`aria-describedby`。
 10. **自检**：提交前确认无 `console.log`、无未使用导入、`vue-tsc` 类型检查通过、SFC 单文件不超过 400 行。
 
 ## 组件 / API 目录
 
-共 96 个条目，已拆分为 `references/` 下的单文件：**先读 [index.md](index.md) 选型，再按需打开对应文件**，不要一次性读取全部。
+共 103 个条目，已拆分为 `references/` 下的单文件：**先读 [index.md](index.md) 选型，再按需打开对应文件**，不要一次性读取全部。
 
 | 分类 | 条目数 |
 | --- | --- |
 | 响应式：核心 | 11 |
-| 响应式：工具 | 14 |
-| 组合式：组件实例 | 11 |
+| 响应式：工具 | 16 |
+| 组合式：组件实例 | 12 |
 | SFC 宏 | 8 |
 | 生命周期 | 12 |
 | 内置组件 | 7 |
 | 内置指令 | 15 |
-| 全局 API | 18 |
+| 全局 API | 22 |
 
 完整清单与文件映射见 [index.md](index.md)。
 
@@ -128,7 +135,7 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize));
 - [ ] 没有直接赋值 props，双向绑定用 `defineModel` 或 `update:` 事件
 - [ ] `watch` 源明确，异步回调有竞态或卸载保护
 - [ ] 所有副作用（定时器、监听、观察器）都在卸载钩子中清理
-- [ ] `v-for` 使用业务唯一 key，`v-if` 与 `v-for` 未写在同级
+- [ ] `v-for` 使用业务唯一 key，未在同一元素上同时使用 `v-if` 与 `v-for`
 - [ ] 大对象/第三方实例使用 `shallowRef` 或 `markRaw`，未进深层响应式
 - [ ] `v-html` 只渲染可信内容，图标按钮有 `aria-label`
 - [ ] `vue-tsc` 类型检查通过，无未使用导入与 `console.log` 残留
