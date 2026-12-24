@@ -1,6 +1,6 @@
 {
   "name": "@csqcsq/copy-skills",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "把前端生态 skill 一键安装到 Claude Code / Cursor / Trae / WorkBuddy",
   "type": "module",
   "license": "MIT",
