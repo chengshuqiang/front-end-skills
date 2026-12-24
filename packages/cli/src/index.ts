@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { readFileSync } from 'node:fs';
+import { readFileSync, realpathSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -450,6 +450,11 @@ export async function main(argv: string[] = process.argv.slice(2)): Promise<numb
 
     if (parsed.command === 'list') return runList(registry, ctx);
     if (parsed.command === 'remove') return runRemove(parsed, registry, ctx);
+    if (parsed.skills.length === 0 && parsed.targets.length === 0 && parsed.scope === null && !parsed.yes) {
+      out.log(style.dim('未指定 skill 与目标端，进入交互模式；按 Ctrl+C 取消，或改用 fes add all -t all -g -y'));
+      out.log(style.dim('查看全部用法：fes --help'));
+      out.log();
+    }
     return await runAdd(parsed, registry, ctx);
   } catch (error) {
     if (error instanceof PromptCanceledError) {
@@ -462,10 +467,25 @@ export async function main(argv: string[] = process.argv.slice(2)): Promise<numb
   }
 }
 
-const invokedDirectly =
-  process.argv[1] !== undefined && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+/**
+ * 判断当前文件是否被当作程序入口执行。
+ * 全局安装（尤其是 nvm 这类通过符号链接暴露的 node 目录）时，argv[1] 是链接路径，
+ * 而 ESM 的 import.meta.url 已被解析成真实路径，直接比字符串会失配导致静默退出，
+ * 因此两边都取 realpath，Windows 下再按大小写不敏感比较。
+ */
+function isEntryPoint(): boolean {
+  const entry = process.argv[1];
+  if (!entry) return false;
+  try {
+    const a = realpathSync(entry);
+    const b = realpathSync(fileURLToPath(import.meta.url));
+    return process.platform === 'win32' ? a.toLowerCase() === b.toLowerCase() : a === b;
+  } catch {
+    return false;
+  }
+}
 
-if (invokedDirectly) {
+if (isEntryPoint()) {
   main()
     .then((code) => {
       process.exitCode = code;
