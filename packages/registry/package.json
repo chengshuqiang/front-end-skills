@@ -1,6 +1,6 @@
 {
   "name": "@csqcsq/skills",
-  "version": "1.0.2",
+  "version": "1.0.6",
   "description": "前端技能仓库：每个 skill 一个目录，含 SKILL.md 与 frontmatter 元信息",
   "type": "module",
   "license": "MIT",
