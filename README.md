@@ -36,7 +36,7 @@ AI 编码助手写前端代码时最常见的三类错误：
 先全局安装命令（只需一次），之后统一用 `fes`（别名 `frontend-skills`）：
 
 ```bash
-npm i -g @csqcsq/copy-skills    # 或 pnpm add -g @csqcsq/copy-skills
+npm i -g @csqcsq/copy-skills-cli    # 或 pnpm add -g @csqcsq/copy-skills-cli
 ```
 
 ```bash
@@ -198,6 +198,8 @@ pnpm skills:list # 构建 CLI 后列出 skill 与安装状态
 - frontmatter 缺字段、`name` 与目录名不一致、`name` 不是小写连字符、`description` 少于 40 或超过 1024 字符。
 - 缺 `version`、`version` 不是 `N.x` 形式，或与 README「内容清单」登记的版本不一致；README 登记了没有对应目录的 skill。
 - `rules/` 下的规范缺一级标题或文件名不合规。
+
+发布到 npm 的完整流程、2FA 处理与常见错误见 [PUBLISHING.md](PUBLISHING.md)。
 
 ## 新增一个 skill
 
