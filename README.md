@@ -6,7 +6,7 @@
 
 AI 编码助手写前端代码时最常见的三类错误：
 
-1. **猜 API**：给 Vue 组件写 `htmlType`、给 YTable 传不存在的 `request`、给 ECharts 配错属性名。
+1. **猜 API**：给 Vue 组件写 `htmlType`、给表格传不存在的 `request` 属性、给 ECharts 配错属性名。
 2. **跨库套模板**：把 React 的 `useModal` 用法套到 Vue 版本，把 antd-mobile 的 `Toast.success` 当成真实导出。
 3. **只记主干**：知道 `Table` 怎么用，但不知道 `TableV2`、`SelectV2`、`Image` 预览、`ConfigProvider` 主题切换的边界条件。
 
@@ -181,7 +181,7 @@ skill：Claude Code / Trae / WorkBuddy 使用「目录 + `SKILL.md`」，Cursor 
 | 文件 | 内容 |
 | --- | --- |
 | `rules/code-placement.md` | 常量 / 类型 / 工具 / 组件的放置位置：先检索再新建，单模块进模块内、多模块进公共层，禁止跨模块引用 |
-| `rules/yss-ai-skills.md` | YSS UI 业务开发规则：任务到必读 skill 的映射、禁止猜 API、可编辑表格与导出下载的 Hard Stops |
+| `rules/frontend-business-rules.md` | 前端业务开发规则：先查文档禁止猜 API、样式与设计 Token、大数字段与 Blob 下载、表格与表单校验 |
 
 ## 开发与校验
 
